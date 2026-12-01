@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aahan &middot; Maths homework &middot; 1 December 2026</title>
+<!-- 1 Dec 2026, Y5 W51 Autumn Review. Dasha set this live at the end of the lesson: «we haven't completed squares and cubes,
+     multiplication by ten, hundred and thousand, and fractions; this is what I'll give you as a homework».
+     So the sheet is EXACTLY Stations 4, 5 and 6 of Whiteboard_Cards_2026_W51_Autumn_Review.html (deck cards 05, 06, 07),
+     same items, same order, each station's own routine:
+     Block 1 Station 4: squares to 100 from memory (ten boxes), 2³ vs 3² (both, then tap), 125 is __ cubed + __³ = 125.
+     Block 2 Station 5: 6.2 × 100, 450 ÷ 1000, 0.07 × 10: direction (tap) -> columns -> the number. Strip = the deck's own svg,
+       recoloured, empty (answers nothing).
+     Block 3 Station 6: 3/4 = ?/20 (machine, numerator); 4/9 vs 2/3 (common denominator, machine, both converted, tap the bigger);
+       17/4 (wholes hiding, left over, mixed number); 2 4/9 + 1 7/9 (wholes, machine or none, fraction parts, extra whole, final).
+     No worked examples, no reminders, nothing added.
+     Choice positions (correct option, in printed order): q2p 2 | r1d 1, r2d 2, r3d 1 | f2p 2. The 1-2-1 in block 2 is fixed by the
+     deck's own order (×, ÷, ×) and the left arrow button has to sit on the left.
+     Typed fractions: the visible boxes are kept as typed; the inline script writes "n over d" / "w and n over d" into a hidden
+     store that is marked, shown on the step's data-field twin. Nothing on the page prints a result. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1b1712; --cream: #fff4dc; --paper: #fffaf0; --gold: #f3b43d; --gold-soft: #fde3a7;
+  --orange: #e2562b; --teal: #22a39f; --teal-soft: #e3f5f4; --muted: #6b5f4e;
+}
+@page { size: A4; margin: 9mm 11mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font: 17px/1.5 'Rubik', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: var(--cream);
+  max-width: 1120px; margin: 0 auto; padding: 22px 18px 40px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.display { font-family: 'Luckiest Guy', 'Arial Black', 'Rubik', sans-serif; font-weight: 400; letter-spacing: .02em; }
+.nw { white-space: nowrap; }
+.prt, .prt-block { display: none; }
+.stores { display: none !important; }
+[hidden] { display: none !important; }
+
+/* banner */
+.banner { position: relative; height: 150px; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink); margin-bottom: 26px; background: var(--teal); }
+.banner .digits { position: absolute; inset: -14px -10px auto -10px; font-size: 118px; line-height: .9; color: rgba(255,255,255,.17); white-space: nowrap; letter-spacing: .14em; }
+.banner .digits.two { top: 76px; left: -50px; color: rgba(27,23,18,.12); }
+.banner .label { position: absolute; left: 18px; bottom: 16px; background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; padding: 8px 16px 6px; box-shadow: 4px 4px 0 var(--ink); }
+.banner .kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--orange); }
+.banner h1 { font-size: 34px; line-height: 1.05; }
+.banner .date { position: absolute; right: 16px; top: 14px; background: var(--ink); color: var(--gold); font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+
+/* cards: three registers, items regular, instruction bold, notes small */
+section { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 18px 22px 22px; margin-bottom: 28px; }
+h2 { display: flex; align-items: center; gap: 12px; font-family: 'Luckiest Guy', 'Arial Black', sans-serif; font-weight: 400; letter-spacing: .02em; font-size: 22px; line-height: 1.1; margin-bottom: 10px; break-after: avoid; page-break-after: avoid; }
+.badge { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 22px; padding-top: 3px; }
+.instruction { font-size: 23px; line-height: 1.35; font-weight: 700; margin-bottom: 4px; text-wrap: pretty; }
+.note { font-size: 14.5px; line-height: 1.4; color: var(--muted); margin-bottom: 14px; text-wrap: pretty; }
+.qnum { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+.arr { color: var(--muted); font-weight: 700; }
+.q { break-inside: avoid; page-break-inside: avoid; }
+.sym { font-family: 'Rubik', 'Segoe UI', Arial, sans-serif; font-weight: 800; }
+.cube { margin-left: 4px; }
+sup { font-size: .62em; line-height: 0; vertical-align: .62em; font-weight: 700; }
+
+/* vertical fractions: numerator over a bar over denominator, typed ones too */
+.vfrac { display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center; vertical-align: middle; text-align: center; line-height: 1.05; white-space: nowrap; margin: .12em .15em; min-width: 1.05em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vfrac > .vn { display: block; padding: 0 .14em .10em; border-bottom: .09em solid currentColor; min-height: 1em; line-height: 1.05; }
+.vfrac > .vd { display: block; padding: .10em .14em 0; min-height: 1em; line-height: 1.05; }
+.vfrac input, .vfrac input.hw-field { width: 2.3em; min-width: 0 !important; height: 1.35em; min-height: 0 !important; padding: 0 2px !important; font: inherit; font-size: .9em; text-align: center; margin: .05em 0; }
+.mixed { display: inline-flex; align-items: center; gap: 4px; }
+.wnum { font-weight: 700; font-size: 1.05em; vertical-align: middle; }
+.wb { display: inline-flex; align-items: center; }
+input.num, input.num.hw-field { width: 3.2em; min-width: 0 !important; height: 1.6em; min-height: 0 !important; padding: 0 4px !important; font: inherit; font-weight: 700; text-align: center; vertical-align: middle; }
+input.num.wide, input.num.wide.hw-field { width: 4.6em; }
+input.whole, input.whole.hw-field { width: 2.1em; min-width: 0 !important; height: 1.5em; min-height: 0 !important; padding: 0 2px !important; font: inherit; font-weight: 700; text-align: center; vertical-align: middle; }
+
+/* rows: number, prompt, then the steps in reading order */
+.rows { display: flex; flex-direction: column; gap: 14px; }
+.row { display: grid; grid-template-columns: 34px minmax(170px, auto) minmax(0, 1fr); justify-content: start; align-items: center; gap: 8px 22px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px 12px; font-size: 22px; }
+.row .prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.steps { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; }
+.step { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.step > small { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); text-align: center; line-height: 1.15; }
+.step > .hw-mark.hw-mark-blk { display: block; margin: 2px 0 0; font-size: 13px; max-width: 11em; text-align: center; white-space: normal; line-height: 1.2; }
+.inl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.seg { display: inline-flex; align-items: flex-end; gap: 10px 18px; white-space: nowrap; }
+.seg > .arr { padding-bottom: .35em; }
+.brk { flex-basis: 100%; height: 0; }
+
+/* tap choices: the chosen value lives in a hidden select (hw.js saves, checks and prints it) */
+.pick { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pickb { font: inherit; font-size: 20px; font-weight: 600; color: var(--ink); background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); padding: 4px 14px; min-width: 70px; min-height: 54px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.pickb.on { background: var(--gold); box-shadow: 1px 1px 0 var(--ink); transform: translate(2px, 2px); }
+.pick > .hw-mark.hw-mark-blk { display: block; width: 100%; flex-basis: 100%; margin: 2px 0 0; font-size: 13px; white-space: normal; text-align: center; }
+
+/* block 1: the square numbers */
+.sqgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; grid-column: 1 / -1; }
+.sq { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--teal-soft); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 4px 8px; }
+.sq .calc { font-size: .8em; font-weight: 500; white-space: nowrap; }
+.sq input.num, .sq input.num.hw-field { width: 100%; max-width: 3.4em; }
+.sq > .hw-mark { margin: 0; }
+
+/* block 2: the place value strip beside the instruction */
+.head2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; margin-bottom: 14px; }
+.head2 .txt { flex: 1 1 520px; }
+.head2 .note { margin-bottom: 0; }
+.strip { flex: 0 1 430px; }
+.strip svg { display: block; width: 100%; height: auto; }
+
+/* Emailed PDF only (hw.js gives the export body the class hw-pdf-mode). */
+body.hw-pdf-mode section { padding: 12px 18px 14px; margin-bottom: 18px; }
+body.hw-pdf-mode .banner { height: 110px; margin-bottom: 16px; }
+body.hw-pdf-mode .rows { gap: 8px; }
+body.hw-pdf-mode .row { padding: 5px 12px 6px; }
+
+/* Laptop and big screens: whole width, big type (Dasha, 1 Nov 2026). PDF export and phones keep their own sizes. */
+@media screen and (min-width:900px) {
+  body { max-width: 1640px; padding: 28px 48px 56px; font-size: 24px; }
+  .banner { height: 190px; }
+  .banner .digits { font-size: 150px; }
+  .banner .digits.two { top: 96px; }
+  .banner .kicker { font-size: 17px; }
+  .banner h1 { font-size: 44px; }
+  .banner .date { font-size: 18px; padding: 6px 14px; }
+  section { padding: 26px 34px 32px; margin-bottom: 36px; }
+  h2 { font-size: 28px; margin-bottom: 14px; }
+  .badge { width: 50px; height: 50px; font-size: 27px; }
+  .instruction { font-size: 38px; line-height: 1.25; margin-bottom: 8px; }
+  .note { font-size: 22px; margin-bottom: 20px; }
+  .qnum { width: 40px; height: 40px; font-size: 20px; }
+  .rows { gap: 18px; }
+  .row { font-size: 30px; padding: 14px 22px 16px; gap: 12px 40px; grid-template-columns: 48px minmax(200px, auto) minmax(0, 1fr); }
+  .steps { gap: 14px 28px; }
+  .step > small { font-size: 15px; }
+  .step > .hw-mark.hw-mark-blk, .pick > .hw-mark.hw-mark-blk { font-size: 18px; }
+  .hw-mark { font-size: 20px; }
+  input.num, input.num.hw-field, input.whole, input.whole.hw-field, .vfrac input, .vfrac input.hw-field { font-size: 28px; }
+  .vfrac input, .vfrac input.hw-field { height: 1.5em; }
+  .pickb { font-size: 28px; min-height: 70px; min-width: 96px; padding: 6px 20px; }
+  .pick { gap: 16px; }
+  .sqgrid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 14px; }
+  .sq .calc { font-size: 26px; }
+  .head2 { gap: 10px 48px; margin-bottom: 20px; }
+  .strip { flex-basis: 470px; }
+}
+@media screen and (max-width: 760px) {
+  .row { grid-template-columns: auto 1fr; }
+  .row > .steps, .row > .sqgrid { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 560px) {
+  body { padding: 16px 12px 36px; }
+  .banner { height: 140px; }
+  .banner .label { right: 16px; bottom: 14px; }
+  .banner h1 { font-size: 26px; }
+  .banner .date { top: 10px; font-size: 12px; }
+  section { padding: 16px 14px 18px; box-shadow: 4px 4px 0 var(--ink); }
+  h2 { font-size: 20px; }
+  .instruction { font-size: 20px; }
+  .row { font-size: 20px; padding: 10px 10px 12px; }
+  .steps { gap: 10px 14px; }
+  .pickb { font-size: 17px; min-height: 48px; padding: 4px 10px; }
+  .sqgrid { gap: 6px; }
+}
+@media print {
+  html, body { background: #fff; }
+  body { padding: 0 8px 6px 0; max-width: none; font-size: 12px; line-height: 1.3; }
+  .scr, .scr-block { display: none !important; }
+  .prt { display: inline; }
+  .prt-block { display: block; }
+  .banner { height: 50px; margin-bottom: 8px; box-shadow: 4px 4px 0 var(--ink); }
+  .banner .digits { font-size: 50px; }
+  .banner .digits.two { top: 26px; }
+  .banner .label { bottom: 5px; padding: 3px 12px 2px; }
+  .banner .kicker { font-size: 9px; }
+  .banner h1 { font-size: 19px; }
+  .banner .date { font-size: 10.5px; top: 8px; }
+  section { padding: 7px 12px 10px; margin-bottom: 10px; box-shadow: 4px 4px 0 var(--ink); break-inside: avoid; page-break-inside: avoid; }
+  h2 { font-size: 15px; margin-bottom: 3px; gap: 8px; }
+  .badge { width: 24px; height: 24px; font-size: 13px; }
+  .instruction { font-size: 14px; margin-bottom: 1px; }
+  .note { font-size: 10px; margin-bottom: 5px; }
+  .qnum { width: 20px; height: 20px; font-size: 10.5px; }
+  input { border: 1.5px solid var(--ink) !important; border-radius: 6px !important; background: #fff !important; }
+  input::placeholder { color: transparent; }
+  .rows { gap: 6px; }
+  .row { grid-template-columns: 22px auto 1fr; font-size: 13px; padding: 4px 8px 5px; gap: 3px 12px; border-width: 1.5px; }
+  .steps { gap: 3px 14px; }
+  .step > small { font-size: 7.5px; letter-spacing: .02em; }
+  .pickb { font-size: 11px; min-height: 0; min-width: 0; padding: 1px 6px; box-shadow: none; border-width: 1.5px; border-radius: 8px; }
+  .pick { gap: 6px; }
+  .sqgrid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+  .sq { padding: 3px 2px 4px; border-width: 1.5px; }
+  .sq .calc { font-size: 10.5px; }
+  .head2 { margin-bottom: 5px; gap: 4px 18px; }
+  .strip { flex-basis: 260px; }
+}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="aahan" data-sheet="aahan maths 2026-12-01 2026-12-01" data-sheet-id="aahan-2026-12-01-aahan-maths-2026-12-01">
+<div id="sheet">
+
+<div class="banner">
+  <div class="digits display" aria-hidden="true">&times; &divide; = &times; &divide; = &times; &divide; =</div>
+  <div class="digits two display" aria-hidden="true">&divide; = &times; &divide; = &times; &divide; = &times;</div>
+  <span class="date">1 December 2026</span>
+  <div class="label">
+    <div class="kicker">Autumn review: stations 4 to 6</div>
+    <h1 class="display">Aahan's maths</h1>
+  </div>
+</div>
+
+<!-- ===================== BLOCK 1: Station 4 ===================== -->
+<section id="squares">
+  <header>
+  <h2><span class="badge">1</span> Squares and cubes</h2>
+  <p class="instruction"><span class="scr">Type the number only, not the <span class="nw">calculation.</span></span><span class="prt">Write the number only, not the <span class="nw">calculation.</span></span></p>
+  </header>
+  <div class="rows">
+    <div class="row q">
+      <span class="qnum">1</span>
+      <span class="prompt">The square numbers up to 100, from&nbsp;memory.</span>
+      <div class="sqgrid">
+        <label class="sq"><span class="calc">1<sup>2</sup></span><input class="hw-field num" data-k="q1s1" data-label="1.1 square numbers: 1 × 1" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">2<sup>2</sup></span><input class="hw-field num" data-k="q1s2" data-label="1.1 square numbers: 2 × 2" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">3<sup>2</sup></span><input class="hw-field num" data-k="q1s3" data-label="1.1 square numbers: 3 × 3" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">4<sup>2</sup></span><input class="hw-field num" data-k="q1s4" data-label="1.1 square numbers: 4 × 4" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">5<sup>2</sup></span><input class="hw-field num" data-k="q1s5" data-label="1.1 square numbers: 5 × 5" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">6<sup>2</sup></span><input class="hw-field num" data-k="q1s6" data-label="1.1 square numbers: 6 × 6" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">7<sup>2</sup></span><input class="hw-field num" data-k="q1s7" data-label="1.1 square numbers: 7 × 7" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">8<sup>2</sup></span><input class="hw-field num" data-k="q1s8" data-label="1.1 square numbers: 8 × 8" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">9<sup>2</sup></span><input class="hw-field num" data-k="q1s9" data-label="1.1 square numbers: 9 × 9" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+        <label class="sq"><span class="calc">10<sup>2</sup></span><input class="hw-field num" data-k="q1s10" data-label="1.1 square numbers: 10 × 10" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+      </div>
+    </div>
+    <div class="row q">
+      <span class="qnum">2</span>
+      <span class="prompt">Which is bigger: 2³ or 3²? Work out&nbsp;both.</span>
+      <span class="steps">
+        <span class="inl">2³ = <input class="hw-field num" data-k="q2a" data-label="1.2 two cubed" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Two cubed"></span>
+        <span class="inl">3² = <input class="hw-field num" data-k="q2b" data-label="1.2 three squared" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Three squared"></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step"><small>Bigger</small><span class="pick" data-field="q2p" data-store="q2p"><button type="button" class="pickb" data-v="2³" aria-label="Two cubed">2³</button><button type="button" class="pickb" data-v="3²" aria-label="Three squared">3²</button></span></span></span>
+      </span>
+    </div>
+    <div class="row q">
+      <span class="qnum">3</span>
+      <span class="prompt"><span class="inl">125 is <input class="hw-field num" data-k="q3a" data-label="1.3 125 is ___ cubed" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="125 is this number cubed"> cubed.</span></span>
+      <span class="steps">
+        <span class="step"><small>The short way</small><span class="inl"><span><input class="hw-field num" data-k="q3b" data-label="1.3 the short way: ___³ = 125" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="The number that is cubed"><span class="cube">³</span></span> = 125</span></span>
+      </span>
+    </div>
+  </div>
+  <div class="stores" hidden>
+    <select data-k="q2p" data-label="1.2 which is bigger" class="hw-field"><option value="">Choose</option><option value="2³">2³</option><option value="3²">3²</option></select>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 2: Station 5 ===================== -->
+<section id="tens">
+  <div class="head2">
+    <div class="txt">
+      <h2><span class="badge">2</span> <span class="sym">&times;</span> and <span class="sym">&divide;</span> by 10, 100, 1000</h2>
+      <p class="instruction">Direction first, then columns, then the&nbsp;number.</p>
+      <p class="note">The digits slide through the strip. The point stays&nbsp;pinned.</p>
+    </div>
+    <!-- The deck's own place value strip (card 06), recoloured. Empty: it answers no item. -->
+    <div class="strip" aria-hidden="true"><svg viewBox="0 0 560 78" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="40" stroke="#1b1712" stroke-width="2" width="62" x="10" y="30"/><text fill="#1b1712" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="41" y="22">Th</text><rect fill="#fff" height="40" stroke="#1b1712" stroke-width="2" width="62" x="78" y="30"/><text fill="#1b1712" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="109" y="22">H</text><rect fill="#fff" height="40" stroke="#1b1712" stroke-width="2" width="62" x="146" y="30"/><text fill="#1b1712" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="177" y="22">T</text><rect fill="#fff" height="40" stroke="#1b1712" stroke-width="2" width="62" x="214" y="30"/><text fill="#1b1712" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="245" y="22">O</text><circle cx="296" cy="52" fill="#e2562b" r="7"/><text fill="#e2562b" font-family="Rubik, Segoe UI, Arial" font-size="12.5" font-weight="800" text-anchor="middle" x="296" y="24">PINNED</text><rect fill="#e3f5f4" height="40" stroke="#1b1712" stroke-width="2" width="62" x="310" y="30"/><text fill="#22a39f" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="341" y="22">t</text><rect fill="#e3f5f4" height="40" stroke="#1b1712" stroke-width="2" width="62" x="378" y="30"/><text fill="#22a39f" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="409" y="22">h</text><rect fill="#e3f5f4" height="40" stroke="#1b1712" stroke-width="2" width="62" x="446" y="30"/><text fill="#22a39f" font-family="Rubik, Segoe UI, Arial" font-size="15" font-weight="800" text-anchor="middle" x="477" y="22">th</text></svg></div>
+  </div>
+  <div class="rows">
+    <div class="row q">
+      <span class="qnum">1</span>
+      <span class="prompt">6.2 &times; 100</span>
+      <span class="steps">
+        <span class="step"><small>The digits move</small><span class="pick" data-field="r1d" data-store="r1d"><button type="button" class="pickb" data-v="digits move left" aria-label="The digits move left">&larr; Left</button><button type="button" class="pickb" data-v="digits move right" aria-label="The digits move right">Right &rarr;</button></span></span>
+        <span class="step"><small>Columns</small><input class="hw-field num" data-k="r1c" data-label="2.1 6.2 × 100: how many columns" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="How many columns"></span>
+        <span class="step"><small>The number</small><span class="inl">= <input class="hw-field num wide" data-k="r1a" data-label="2.1 6.2 × 100 =" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="6.2 times 100 equals"></span></span>
+      </span>
+    </div>
+    <div class="row q">
+      <span class="qnum">2</span>
+      <span class="prompt">450 &divide; 1000</span>
+      <span class="steps">
+        <span class="step"><small>The digits move</small><span class="pick" data-field="r2d" data-store="r2d"><button type="button" class="pickb" data-v="digits move left" aria-label="The digits move left">&larr; Left</button><button type="button" class="pickb" data-v="digits move right" aria-label="The digits move right">Right &rarr;</button></span></span>
+        <span class="step"><small>Columns</small><input class="hw-field num" data-k="r2c" data-label="2.2 450 ÷ 1000: how many columns" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="How many columns"></span>
+        <span class="step"><small>The number</small><span class="inl">= <input class="hw-field num wide" data-k="r2a" data-label="2.2 450 ÷ 1000 =" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="450 divided by 1000 equals"></span></span>
+      </span>
+    </div>
+    <div class="row q">
+      <span class="qnum">3</span>
+      <span class="prompt">0.07 &times; 10</span>
+      <span class="steps">
+        <span class="step"><small>The digits move</small><span class="pick" data-field="r3d" data-store="r3d"><button type="button" class="pickb" data-v="digits move left" aria-label="The digits move left">&larr; Left</button><button type="button" class="pickb" data-v="digits move right" aria-label="The digits move right">Right &rarr;</button></span></span>
+        <span class="step"><small>Columns</small><input class="hw-field num" data-k="r3c" data-label="2.3 0.07 × 10: how many columns" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="How many columns"></span>
+        <span class="step"><small>The number</small><span class="inl">= <input class="hw-field num wide" data-k="r3a" data-label="2.3 0.07 × 10 =" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="0.07 times 10 equals"></span></span>
+      </span>
+    </div>
+  </div>
+  <div class="stores" hidden>
+    <select data-k="r1d" data-label="2.1 6.2 × 100: direction" class="hw-field"><option value="">Choose</option><option value="digits move left">digits move left</option><option value="digits move right">digits move right</option></select>
+    <select data-k="r2d" data-label="2.2 450 ÷ 1000: direction" class="hw-field"><option value="">Choose</option><option value="digits move left">digits move left</option><option value="digits move right">digits move right</option></select>
+    <select data-k="r3d" data-label="2.3 0.07 × 10: direction" class="hw-field"><option value="">Choose</option><option value="digits move left">digits move left</option><option value="digits move right">digits move right</option></select>
+  </div>
+</section>
+
+<!-- ===================== BLOCK 3: Station 6 ===================== -->
+<section id="fractions">
+  <header>
+  <h2><span class="badge">3</span> Fractions</h2>
+  <p class="instruction">Fill in the steps from left to&nbsp;right.</p>
+  <p class="note">A fraction has two boxes: the numerator on top, the denominator&nbsp;below.</p>
+  </header>
+  <div class="rows">
+    <!-- 1: 3/4 = ?/20 -->
+    <div class="row q">
+      <span class="qnum">1</span>
+      <span class="prompt"><span class="vfrac"><span class="vn">3</span><span class="vd">4</span></span> = <span class="vfrac"><span class="vn">?</span><span class="vd">20</span></span></span>
+      <span class="steps">
+        <span class="step"><small>Machine</small><span class="inl">&times; <input class="hw-field num" data-k="f1m" data-label="3.1 three quarters = ?/20: the machine ×" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Machine, multiply by"></span></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step fx" data-field="f1" data-store="f1"><small>New name</small><span class="inl">= <span class="vfrac"><span class="vn" data-field="f1n"><input class="hw-field n" data-k="f1n" data-label="3.1 three quarters = ?/20: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-d="20">20</span></span></span></span></span>
+      </span>
+    </div>
+    <!-- 2: 4/9 or 2/3 -->
+    <div class="row q">
+      <span class="qnum">2</span>
+      <span class="prompt">Which is bigger: <span class="nw"><span class="vfrac"><span class="vn">4</span><span class="vd">9</span></span> or <span class="vfrac"><span class="vn">2</span><span class="vd">3</span></span>?</span></span>
+      <span class="steps">
+        <span class="step"><small>Common<br>denominator</small><input class="hw-field num" data-k="f2c" data-label="3.2 four ninths or two thirds: common denominator" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Common denominator"></span>
+        <span class="step"><small>Machine for<br>two thirds</small><span class="inl">&times; <input class="hw-field num" data-k="f2m" data-label="3.2 four ninths or two thirds: the machine ×" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Machine, multiply by"></span></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step fx" data-field="f2a" data-store="f2a"><small>Then</small><span class="inl"><span class="vfrac"><span class="vn">4</span><span class="vd">9</span></span> = <span class="vfrac"><span class="vn" data-field="f2an"><input class="hw-field n" data-k="f2an" data-label="3.2 four ninths, new name: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-field="f2ad"><input class="hw-field d" data-k="f2ad" data-label="3.2 four ninths, new name: denominator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Denominator"></span></span></span></span></span>
+        <span class="seg"><span class="arr">vs</span><span class="step fx" data-field="f2b" data-store="f2b"><small>&nbsp;</small><span class="inl"><span class="vfrac"><span class="vn">2</span><span class="vd">3</span></span> = <span class="vfrac"><span class="vn" data-field="f2bn"><input class="hw-field n" data-k="f2bn" data-label="3.2 two thirds, new name: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-field="f2bd"><input class="hw-field d" data-k="f2bd" data-label="3.2 two thirds, new name: denominator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Denominator"></span></span></span></span></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step"><small>Bigger</small><span class="pick" data-field="f2p" data-store="f2p"><button type="button" class="pickb" data-v="four ninths" aria-label="Four ninths"><span class="vfrac"><span class="vn">4</span><span class="vd">9</span></span></button><button type="button" class="pickb" data-v="two thirds" aria-label="Two thirds"><span class="vfrac"><span class="vn">2</span><span class="vd">3</span></span></button></span></span></span>
+      </span>
+    </div>
+    <!-- 3: second name of 17/4 -->
+    <div class="row q">
+      <span class="qnum">3</span>
+      <span class="prompt">The second name of&nbsp;<span class="vfrac"><span class="vn">17</span><span class="vd">4</span></span></span>
+      <span class="steps">
+        <span class="step"><small>Wholes<br>hiding</small><input class="hw-field num" data-k="f3h" data-label="3.3 seventeen quarters: wholes hiding" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Wholes hiding"></span>
+        <span class="step"><small>Left<br>over</small><input class="hw-field num" data-k="f3l" data-label="3.3 seventeen quarters: left over" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Left over"></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step fx" data-field="f3" data-store="f3"><small>Mixed<br>number</small><span class="inl">= <span class="mixed"><span class="wb" data-field="f3w"><input class="hw-field whole w" data-k="f3w" data-label="3.3 seventeen quarters as a mixed number: whole (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Whole number"></span><span class="vfrac"><span class="vn" data-field="f3n"><input class="hw-field n" data-k="f3n" data-label="3.3 seventeen quarters as a mixed number: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-field="f3d"><input class="hw-field d" data-k="f3d" data-label="3.3 seventeen quarters as a mixed number: denominator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Denominator"></span></span></span></span></span></span>
+      </span>
+    </div>
+    <!-- 4: 2 4/9 + 1 7/9 -->
+    <div class="row q">
+      <span class="qnum">4</span>
+      <span class="prompt"><span class="nw"><span class="mixed"><span class="wnum">2</span><span class="vfrac"><span class="vn">4</span><span class="vd">9</span></span></span> + <span class="mixed"><span class="wnum">1</span><span class="vfrac"><span class="vn">7</span><span class="vd">9</span></span></span></span></span>
+      <span class="steps">
+        <span class="step"><small>Wholes</small><input class="hw-field num" data-k="f4w" data-label="3.4 2 4/9 + 1 7/9: wholes" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Wholes"></span>
+        <span class="step"><small>Machine &times;<br>a number, or none</small><input class="hw-field num wide" data-k="f4m" data-label="3.4 2 4/9 + 1 7/9: machine (a number, or none)" autocomplete="off" spellcheck="false" aria-label="Machine: a number, or none"></span>
+        <span class="step fx" data-field="f4p" data-store="f4p"><small>Fraction<br>parts</small><span class="vfrac"><span class="vn" data-field="f4pn"><input class="hw-field n" data-k="f4pn" data-label="3.4 fraction parts added: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-field="f4pd"><input class="hw-field d" data-k="f4pd" data-label="3.4 fraction parts added: denominator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Denominator"></span></span></span>
+        <span class="step"><small>Extra<br>whole</small><input class="hw-field num" data-k="f4x" data-label="3.4 2 4/9 + 1 7/9: extra whole" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Extra whole"></span>
+        <span class="seg"><span class="arr">&rarr;</span><span class="step fx" data-field="f4f" data-store="f4f"><small>Final</small><span class="inl">= <span class="mixed"><span class="wb" data-field="f4fw"><input class="hw-field whole w" data-k="f4fw" data-label="3.4 final mixed number: whole (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Whole number"></span><span class="vfrac"><span class="vn" data-field="f4fn"><input class="hw-field n" data-k="f4fn" data-label="3.4 final mixed number: numerator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Numerator"></span><span class="vd" data-field="f4fd"><input class="hw-field d" data-k="f4fd" data-label="3.4 final mixed number: denominator (as typed)" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Denominator"></span></span></span></span></span></span>
+      </span>
+    </div>
+  </div>
+  <div class="stores" hidden>
+    <input data-k="f1" data-label="3.1 three quarters = ?/20 (checked)" class="hw-field">
+    <input data-k="f2a" data-label="3.2 four ninths, new name (checked)" class="hw-field">
+    <input data-k="f2b" data-label="3.2 two thirds, new name (checked)" class="hw-field">
+    <select data-k="f2p" data-label="3.2 which is bigger" class="hw-field"><option value="">Choose</option><option value="four ninths">four ninths</option><option value="two thirds">two thirds</option></select>
+    <input data-k="f3" data-label="3.3 seventeen quarters as a mixed number (checked)" class="hw-field">
+    <input data-k="f4p" data-label="3.4 fraction parts added (checked)" class="hw-field">
+    <input data-k="f4f" data-label="3.4 final mixed number (checked)" class="hw-field">
+  </div>
+</section>
+
+<script>
+/* Tap choices: the chosen value is kept in a hidden select; tap it again to undo. */
+(function () {
+  function init() {
+    document.querySelectorAll(".pick[data-store]").forEach(function (g) {
+      var s = document.querySelector('.stores [data-k=' + g.dataset.store + ']'), bs = [].slice.call(g.querySelectorAll(".pickb"));
+      if (!s) return;
+      function show() { bs.forEach(function (b) { var on = b.dataset.v === s.value; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+      bs.forEach(function (b) {
+        b.addEventListener("click", function () {
+          s.value = s.value === b.dataset.v ? "" : b.dataset.v;
+          s.dispatchEvent(new Event("change", { bubbles: true })); show();
+        });
+      });
+      s.addEventListener("change", show); show();
+    });
+  }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+
+/* Typed fractions: copy what he typed into the hidden store as "n over d" or "w and n over d".
+   Nothing is computed or corrected here; the store is only his own typing, in one line. */
+(function () {
+  function v(el) { return el ? String(el.value || "").trim() : ""; }
+  function init() {
+    document.querySelectorAll(".fx[data-store]").forEach(function (box) {
+      var store = document.querySelector('.stores [data-k=' + box.dataset.store + ']');
+      var w = box.querySelector("input.w"), n = box.querySelector("input.n"), d = box.querySelector("input.d");
+      var fixed = box.querySelector(".vd[data-d]");
+      if (!store) return;
+      function sync() {
+        var W = v(w), N = v(n), D = d ? v(d) : (fixed ? fixed.dataset.d : "");
+        var any = W || N || (d && D);
+        var val = any ? (w ? (W || "?") + " and " : "") + (N || "?") + " over " + (D || "?") : "";
+        if (store.value !== val) { store.value = val; store.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      [w, n, d].forEach(function (el) { if (el) { el.addEventListener("input", sync); el.addEventListener("change", sync); } });
+      sync();
+    });
+  }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJxMXMxIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMSJ9LCAicTFzMiI6IHsidCI6ICJleGFjdCIsICJhIjogIjQifSwgInExczMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI5In0sICJxMXM0IjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTYifSwgInExczUiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyNSJ9LCAicTFzNiI6IHsidCI6ICJleGFjdCIsICJhIjogIjM2In0sICJxMXM3IjogeyJ0IjogImV4YWN0IiwgImEiOiAiNDkifSwgInExczgiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI2NCJ9LCAicTFzOSI6IHsidCI6ICJleGFjdCIsICJhIjogIjgxIn0sICJxMXMxMCI6IHsidCI6ICJleGFjdCIsICJhIjogIjEwMCJ9LCAicTJhIjogeyJ0IjogImV4YWN0IiwgImEiOiAiOCJ9LCAicTJiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiOSJ9LCAicTJwIjogeyJ0IjogImV4YWN0IiwgImEiOiAiM8KyIn0sICJxM2EiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI1IiwgImFsdGVybmF0aXZlcyI6IFsiNSIsICJmaXZlIl19LCAicTNiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNSJ9LCAicjFkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiZGlnaXRzIG1vdmUgbGVmdCJ9LCAicjFjIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMiIsICJhbHRlcm5hdGl2ZXMiOiBbIjIiLCAidHdvIiwgIjIgY29sdW1ucyIsICIyIGNvbHVtbiIsICJ0d28gY29sdW1ucyIsICJ0d28gY29sdW1uIiwgIjIgcGxhY2VzIiwgIjIgcGxhY2UiXX0sICJyMWEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI2MjAiLCAiYWx0ZXJuYXRpdmVzIjogWyI2MjAiLCAiNjIwLjAiLCAiNjIwLjAwIl19LCAicjJkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiZGlnaXRzIG1vdmUgcmlnaHQifSwgInIyYyI6IHsidCI6ICJleGFjdCIsICJhIjogIjMiLCAiYWx0ZXJuYXRpdmVzIjogWyIzIiwgInRocmVlIiwgIjMgY29sdW1ucyIsICIzIGNvbHVtbiIsICJ0aHJlZSBjb2x1bW5zIiwgInRocmVlIGNvbHVtbiIsICIzIHBsYWNlcyIsICIzIHBsYWNlIl19LCAicjJhIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMC40NSIsICJhbHRlcm5hdGl2ZXMiOiBbIjAuNDUiLCAiLjQ1IiwgIjAuNDUwIiwgIjAuNDUwMCIsICIuNDUwIl19LCAicjNkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiZGlnaXRzIG1vdmUgbGVmdCJ9LCAicjNjIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMSIsICJhbHRlcm5hdGl2ZXMiOiBbIjEiLCAib25lIiwgIjEgY29sdW1ucyIsICIxIGNvbHVtbiIsICJvbmUgY29sdW1ucyIsICJvbmUgY29sdW1uIiwgIjEgcGxhY2VzIiwgIjEgcGxhY2UiXX0sICJyM2EiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIwLjciLCAiYWx0ZXJuYXRpdmVzIjogWyIwLjciLCAiLjciLCAiMC43MCIsICIuNzAiLCAiMC43MDAiXX0sICJmMW0iOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI1In0sICJmMW4iOiB7InQiOiAib3BlbiJ9LCAiZjEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIxNSBvdmVyIDIwIn0sICJmMmMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI5IiwgImFsdGVybmF0aXZlcyI6IFsiOSIsICIxOCIsICIyNyIsICIzNiIsICI0NSJdfSwgImYybSI6IHsidCI6ICJleGFjdCIsICJhIjogIjMiLCAiYWx0ZXJuYXRpdmVzIjogWyIzIiwgIngzIiwgIsOXMyIsICIqMyIsICIyIGFuZCA2IiwgIjYgYW5kIDIiLCAiMiIsICI2Il19LCAiZjJhbiI6IHsidCI6ICJvcGVuIn0sICJmMmFkIjogeyJ0IjogIm9wZW4ifSwgImYyYm4iOiB7InQiOiAib3BlbiJ9LCAiZjJiZCI6IHsidCI6ICJvcGVuIn0sICJmMmEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI0IG92ZXIgOSIsICJhbHRlcm5hdGl2ZXMiOiBbIjQgb3ZlciA5IiwgIjggb3ZlciAxOCIsICIxMiBvdmVyIDI3IiwgIjE2IG92ZXIgMzYiLCAiMjAgb3ZlciA0NSJdfSwgImYyYiI6IHsidCI6ICJleGFjdCIsICJhIjogIjYgb3ZlciA5IiwgImFsdGVybmF0aXZlcyI6IFsiNiBvdmVyIDkiLCAiMTIgb3ZlciAxOCIsICIxOCBvdmVyIDI3IiwgIjI0IG92ZXIgMzYiLCAiMzAgb3ZlciA0NSJdfSwgImYycCI6IHsidCI6ICJleGFjdCIsICJhIjogInR3byB0aGlyZHMifSwgImYzaCI6IHsidCI6ICJleGFjdCIsICJhIjogIjQifSwgImYzbCI6IHsidCI6ICJleGFjdCIsICJhIjogIjEiLCAiYWx0ZXJuYXRpdmVzIjogWyIxIiwgIjEvNCIsICJvbmUiXX0sICJmM3ciOiB7InQiOiAib3BlbiJ9LCAiZjNuIjogeyJ0IjogIm9wZW4ifSwgImYzZCI6IHsidCI6ICJvcGVuIn0sICJmMyI6IHsidCI6ICJleGFjdCIsICJhIjogIjQgYW5kIDEgb3ZlciA0In0sICJmNHciOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIzIn0sICJmNG0iOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJub25lIiwgImFsdGVybmF0aXZlcyI6IFsibm9uZSIsICJubyIsICJub25lIG5lZWRlZCIsICJubyBtYWNoaW5lIiwgIm5vdGhpbmciLCAiMSIsICJ4MSIsICLDlzEiLCAiKjEiXX0sICJmNHBuIjogeyJ0IjogIm9wZW4ifSwgImY0cGQiOiB7InQiOiAib3BlbiJ9LCAiZjRmdyI6IHsidCI6ICJvcGVuIn0sICJmNGZuIjogeyJ0IjogIm9wZW4ifSwgImY0ZmQiOiB7InQiOiAib3BlbiJ9LCAiZjRwIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTEgb3ZlciA5IiwgImFsdGVybmF0aXZlcyI6IFsiMTEgb3ZlciA5IiwgIjIgb3ZlciA5Il19LCAiZjR4IjogeyJ0IjogImV4YWN0IiwgImEiOiAiMSIsICJhbHRlcm5hdGl2ZXMiOiBbIjEiLCAib25lIl19LCAiZjRmIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNCBhbmQgMiBvdmVyIDkifX0=</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

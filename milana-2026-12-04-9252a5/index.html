@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milana: Homework 4 December 2026</title>
+<!-- Lesson 4 Dec 2026 (free conversation). NEW today: got used to (an event or a change: when I was in America, after a month) vs I'm used to (a general state, how I am now); same contrast for got scared (one moment) vs I'm scared of (in general). Ex 1: tile builder, form chunks carry the subject so the two forms take the same number of places (no count leak); forms by item: 'm used to, got used to, got scared, 'm scared of; one spare per item = the other form. Ex 2: typed verb part in the gap, cue on every item; forms: 'm, got, got, 'm, told, got, 's (no run of 3, no alternation); item 5 = told + person (shaky, taught 25 Nov). Key accepts 'm/am and an added subject. Ex 3: three own answers, open. Models (Oxford rain, big dog, door slam) answer no item. Privacy: no boyfriend, no drinking, no series content, no relatives' names. About 15 minutes. -->
+<style>
+  :root {
+    --ink:#2d2949; --accent:#60529c; --accent2:#8c72bf; --muted:#5d5870; --border:#d0c8e7;
+    --wash:#f2effa; --model:#f8f7fc; --night:#302744; --pink:#f6b5d6; --line:#aaa3c1; --lilac:#d5c9ff; --field:#1d4ed8;
+  }
+  @page { size: A4; margin: 10mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; line-height: 1.4; color: var(--ink);
+    background: #f7f5fc; max-width: 1080px; margin: auto; padding: 16px 16px 24px;
+  }
+  p { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  .prt { display: none; }
+
+  /* header: Starlight */
+  header.top {
+    position: relative; overflow: hidden; border-radius: 10px; background: var(--night); color: #fff;
+    padding: 18px 24px 20px; margin-bottom: 18px; min-height: 120px;
+  }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: #e3c5f1; position: relative; z-index: 1; }
+  header.top h1 { font-family: Arial, sans-serif; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -1px; position: relative; z-index: 1; margin-top: 2px; }
+  header.top .sub { font-size: 15px; color: #e2dcec; margin-top: 6px; position: relative; z-index: 1; }
+  .header-art { position: absolute; right: 0; top: 0; height: 100%; width: auto; }
+
+  /* cards */
+  .ex-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
+  .ex-header {
+    background: var(--wash); border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    padding: 8px 16px; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent);
+    break-after: avoid; page-break-after: avoid;
+  }
+  .ex-body { padding: 14px 18px 16px; }
+  .ctx { font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+  .instr { font-size: 25px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
+  .note { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+  .example-box {
+    background: var(--model); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;
+    padding: 8px 14px; margin-bottom: 14px; font-size: 18px; line-height: 1.5;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .example-box .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .example-box b { color: var(--accent); }
+  .example-box .tag { color: var(--muted); font-size: .8em; font-style: italic; white-space: nowrap; }
+  .example-box .ln { display: block; }
+  .example-box .who { font-size: .75em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+  .q { padding: 9px 0; border-bottom: 1px dashed var(--border); page-break-inside: avoid; break-inside: avoid; }
+  .q:last-child { border-bottom: 0; }
+  .n {
+    flex: 0 0 auto; display: inline-block; width: 28px; height: 28px; line-height: 26px; text-align: center;
+    border: 1.5px solid var(--accent); border-radius: 5px; color: var(--accent); font-size: 14px; font-weight: 700;
+  }
+  .sent { font-size: 20px; line-height: 1.75; }
+
+  .fix { font-size: 20px; }
+  /* (unused dialogue styles kept harmless) */
+  .dlg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+  .dlg .lily { grid-column: 2; }
+  .say { display: inline-block; min-width: 3.4em; font-size: .7em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .tom { font-size: 20px; line-height: 1.5; }
+  .lily { font-size: 20px; line-height: 1.75; }
+  .lily .no { font-weight: 700; color: var(--accent); }
+  input.gapin {
+    display: inline-block; width: 8.2em; font: inherit; font-weight: 700; color: var(--field); text-align: left;
+    padding: 2px 10px; margin: 0 3px; border: 2px solid var(--accent2); border-radius: 8px; background: #fbfaff; vertical-align: baseline;
+  }
+  .ending { margin-top: 10px; font-size: 18px; color: var(--muted); font-style: italic; }
+
+  /* dropdown in the gap (Ex 2) */
+  select.pick {
+    font: inherit; font-weight: 700; color: var(--field); padding: 3px 8px; margin: 0 2px; min-width: 7em;
+    border: 2px solid var(--accent2); border-radius: 8px; background: #fbfaff; vertical-align: baseline;
+  }
+  .gap { display: none; }
+  .bb { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .bb .q { display: flex; align-items: baseline; gap: 12px; }
+
+  /* Ex 3 story */
+  .story .q { display: flex; align-items: baseline; gap: 12px; }
+
+  /* ===== TAP-PLACE CSS (Tools/hw_snippets/tap_place.html), Starlight palette ===== */
+  .tp-bank { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border: 2px dashed var(--border); border-radius: 12px; min-height: 60px; margin: 0 0 12px; background: #fcfbff; }
+  .tp-tile {
+    font: inherit; font-size: 17px; font-weight: 700; color: var(--ink); background: #fff;
+    border: 2px solid var(--accent2); border-radius: 10px; padding: 6px 12px; min-height: 44px;
+    cursor: pointer; text-align: left; line-height: 1.25;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  .tp-tile.picked { background: var(--wash); border-color: var(--accent); box-shadow: 0 0 0 3px var(--lilac); }
+  .tp-tile.dragging { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .tp-zone { display: inline-flex; vertical-align: middle; min-width: 150px; min-height: 40px; border: 2px solid var(--accent2); border-radius: 10px; padding: 1px; background: #fff; cursor: pointer; }
+  .tp-zone.ready { border-color: var(--accent); background: #fbfaff; box-shadow: 0 0 0 2px var(--lilac); }
+  .tp-zone.over { border-color: var(--accent); background: var(--wash); }
+  .tp-slot { display: inline-flex; flex-wrap: wrap; gap: 6px; min-height: 34px; align-items: center; }
+  .tp-zone .tp-tile { color: var(--field); border-width: 0; background: transparent; padding: 1px 8px; min-height: 32px; line-height: 1.3; }
+  .tp-says { display: block; }
+  .tp-bank .tp-says { display: none; }
+  .tp-stores { display: none !important; }
+  @media print { .tp-tile.picked { box-shadow: none; } }
+  /* ===== TAP-PLACE CSS end ===== */
+
+
+  /* Ex 1 two columns on a wide screen, read top to bottom */
+  .ts { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .ts .q { display: flex; align-items: baseline; gap: 12px; }
+  .rule { font-size: 17px; color: var(--ink); margin-bottom: 12px; }
+  .rule b { color: var(--accent); }
+  /* Ex 2 builds */
+  .build { padding: 10px 0 14px; border-bottom: 1px dashed var(--border); page-break-inside: avoid; break-inside: avoid; }
+  .build .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .build .sit { font-size: 20px; line-height: 1.4; }
+  .places { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .places .tp-zone { min-width: 110px; }
+  .places .dot { font-size: 22px; font-weight: 700; }
+  .build .tp-bank { margin: 0 0 10px; }
+  .own { padding-top: 14px; page-break-inside: avoid; break-inside: avoid; }
+  .own .qq { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  section div.ownbox { min-height: 70px !important; font-size: 20px; }
+  .fixq { display: flex; align-items: baseline; gap: 12px; }
+  .fixbody { flex: 1 1 auto; min-width: 0; }
+  .fixbody .sent { margin-bottom: 6px; }
+  section div.ownbox { min-height: 70px !important; }
+  /* Ex 3 chat */
+  .chat .q { display: flex; align-items: baseline; gap: 12px; }
+  .chat .q.nogap .n { visibility: hidden; }
+  .chat .who { display: inline-block; min-width: 3.6em; font-size: .7em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+
+  body.hw-pdf-mode .rule { font-size: 13px; margin-bottom: 6px; }
+  body.hw-pdf-mode .build .sit { font-size: 15px; }
+  body.hw-pdf-mode .places .tp-zone { min-width: 60px; }
+  body.hw-pdf-mode .fix { font-size: 15px; }
+  body.hw-pdf-mode .own .qq { font-size: 15px; }
+  body.hw-pdf-mode section div.ownbox { font-size: 15px; min-height: 50px !important; }
+
+  /* Dasha's emailed PDF (hw.js renders in an 800px frame with body.hw-pdf-mode) */
+  body.hw-pdf-mode header.top { min-height: 0; padding: 10px 18px 12px; margin-bottom: 10px; }
+  body.hw-pdf-mode header.top h1 { font-size: 28px; }
+  body.hw-pdf-mode .instr { font-size: 19px; }
+  body.hw-pdf-mode .ctx { font-size: 14px; }
+  body.hw-pdf-mode .note { font-size: 12.5px; margin-bottom: 7px; }
+  body.hw-pdf-mode .example-box { font-size: 14px; padding: 5px 12px; margin-bottom: 8px; }
+  body.hw-pdf-mode .sent, body.hw-pdf-mode .tom, body.hw-pdf-mode .lily { font-size: 15px; line-height: 1.6; }
+  body.hw-pdf-mode .ending { font-size: 13px; }
+  body.hw-pdf-mode .q { padding: 5px 0; }
+  body.hw-pdf-mode input.gapin { font-size: 15px; min-height: 0; }
+  body.hw-pdf-mode select.pick { font-size: 14px; min-height: 0; min-width: 0; }
+  body.hw-pdf-mode .tp-tile { font-size: 13px; min-height: 0; }
+  body.hw-pdf-mode .tp-zone { min-height: 0; min-width: 80px; }
+  body.hw-pdf-mode .tp-slot { min-height: 22px; }
+
+  @media (max-width: 620px) {
+    body { padding: 10px 10px 18px; }
+    header.top { padding: 14px 16px 16px; }
+    header.top h1 { font-size: 32px; }
+    .header-art { opacity: .55; }
+    .ex-body { padding: 12px 12px 14px; }
+    .instr { font-size: 22px; }
+    .sent, .tom, .lily { font-size: 18px; }
+    .tp-tile { font-size: 16px; }
+    select.hw-field, select.pick { min-width: 0; }
+  }
+
+  /* whole screen, big type (Dasha, 1 Nov 2026) */
+  @media screen and (min-width:900px) {
+    body { max-width: 1640px; padding: 28px 48px 48px; font-size: 26px; }
+    header.top { min-height: 190px; padding: 30px 40px 30px; margin-bottom: 30px; border-radius: 14px; }
+    .eyebrow { font-size: 18px; }
+    header.top h1 { font-size: 62px; }
+    header.top .sub { font-size: 24px; margin-top: 10px; }
+    .ex-card { margin-bottom: 32px; border-radius: 14px; }
+    .ex-header { font-size: 20px; padding: 12px 28px; }
+    .ex-body { padding: 28px 40px 32px; }
+    .ctx { font-size: 27px; margin-bottom: 6px; }
+    .instr { font-size: 40px; margin-bottom: 8px; }
+    .note { font-size: 23px; margin-bottom: 20px; }
+    .example-box { font-size: 28px; padding: 14px 24px; margin-bottom: 24px; }
+    .example-box .label { font-size: 17px; }
+    .n { width: 44px; height: 44px; line-height: 41px; font-size: 22px; }
+    .q { padding: 14px 0; }
+    .sent { font-size: 30px; line-height: 1.6; }
+    .hw-mark { font-size: 22px; }
+    .dlg { grid-template-columns: 44px minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px 20px; }
+    .dlg .lily { grid-column: auto; }
+    .tom, .lily { font-size: 29px; line-height: 1.6; }
+    input.gapin { width: 6.8em; }
+    input.gapin { font-size: 28px; min-height: 54px; padding: 4px 14px; border-width: 3px; }
+    .ending { font-size: 27px; margin-top: 16px; }
+    select.pick { font-size: 28px; min-height: 54px; padding: 4px 14px; border-width: 3px; }
+    .bb { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; gap: 0 48px; }
+    .bb .q:nth-child(2) { border-bottom: 0; }
+    .tp-bank { gap: 14px 16px; padding: 14px 18px; margin-bottom: 18px; }
+    .tp-tile { font-size: 28px; padding: 6px 20px; min-height: 58px; border-width: 3px; }
+    .tp-zone { min-width: 260px; min-height: 60px; border-width: 3px; }
+    select.pick { min-width: 6.5em; }
+    .tp-slot { min-height: 52px; }
+    .tp-zone .tp-tile { font-size: 28px; min-height: 50px; }
+
+    .ts { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 56px; }
+    .ts .q:nth-child(5) { border-bottom: 0; }
+    .rule { font-size: 26px; margin-bottom: 20px; }
+    .build { padding: 18px 0 24px; }
+    .build .sit { font-size: 30px; }
+    .places { gap: 12px 16px; }
+    .places .tp-zone { min-width: 170px; }
+    .places .dot { font-size: 34px; }
+    .fix { font-size: 30px; }
+    .own .qq { font-size: 32px; }
+    section div.ownbox { min-height: 96px !important; font-size: 28px; }
+  }
+
+  @media screen and (min-width:900px) and (max-width:1499px) {
+    .ts { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+    .ts .q:nth-child(5) { border-bottom: 1px dashed var(--border); }
+  }
+  @media print {
+    .scr { display: none !important; }
+    .prt { display: inline !important; }
+    body { font-size: 12.5px; padding: 0; max-width: none; background: #fff; }
+    header.top { min-height: 0; padding: 6px 16px 7px; margin-bottom: 6px; border-radius: 6px; }
+    .eyebrow { font-size: 8.5px; }
+    header.top h1 { font-size: 24px; }
+    header.top .sub { font-size: 10.5px; margin-top: 3px; }
+    .ex-card { margin-bottom: 6px; border-radius: 5px; page-break-inside: avoid; break-inside: avoid; }
+    .ex-header { font-size: 9.5px; padding: 4px 12px; }
+    .ex-body { padding: 6px 12px 7px; }
+    .ctx { font-size: 11.5px; margin-bottom: 0; }
+    .instr { font-size: 15px; margin-bottom: 1px; }
+    .note { font-size: 10.5px; margin-bottom: 4px; }
+    .example-box { font-size: 11.5px; padding: 3px 10px; margin-bottom: 4px; line-height: 1.35; }
+    .example-box .label { font-size: 8.5px; margin-bottom: 0; }
+    .n { width: 18px; height: 18px; line-height: 16px; font-size: 10px; border-radius: 4px; }
+    .q { padding: 2px 0; }
+    .sent, .tom, .lily { font-size: 12px; line-height: 1.55; }
+    .dlg { grid-template-columns: 18px minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0 10px; }
+    .dlg .lily { grid-column: auto; }
+    .ending { font-size: 11px; margin-top: 3px; }
+    input.gapin { font-size: 12px; border: 0; border-bottom: 1.2px solid var(--ink); border-radius: 0; padding: 0 4px; background: #fff; min-height: 0; height: 5mm; width: 26mm; }
+    input.gapin::placeholder { color: transparent; }
+    .opts { color: var(--muted); font-size: 10.5px; margin: 0 0 0 3px; }
+    select.pick { display: none !important; }
+    .gap { display: inline-block !important; min-width: 22mm; border-bottom: 1.2px solid var(--ink); }
+    .bb { grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .tp-bank.scr-bank { display: none !important; }
+    .prt-bank { display: block !important; font-size: 11.5px; font-weight: 700; color: var(--accent); border: 1.2px dashed var(--border); border-radius: 6px; padding: 2px 8px; margin-bottom: 4px; }
+    .tp-zone { min-width: 30mm; min-height: 0; border: 0; border-bottom: 1.2px solid var(--ink); border-radius: 0; padding: 0; background: none; }
+    .tp-slot { min-height: 14px; }
+
+    .ts { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+    .rule { font-size: 11px; margin-bottom: 3px; }
+    .build { padding: 3px 0 4px; }
+    .build .head { margin-bottom: 2px; }
+    .build .sit { font-size: 12px; }
+    .places .tp-zone { min-width: 18mm; }
+    .places .dot { font-size: 12px; }
+    .fix { font-size: 12px; }
+    .own { padding-top: 4px; }
+    .own .qq { font-size: 12.5px; }
+    section div.ownbox { min-height: 12mm !important; font-size: 12px; border: 0; border-bottom: 1.2px solid var(--ink); }
+  }
+
+  /* 4 Dec additions */
+  .cue { color: var(--muted); font-style: italic; font-size: .85em; white-space: nowrap; }
+  .ex2 .q { display: flex; align-items: baseline; gap: 12px; }
+  .ex2 .ex-in { display: inline-block; font-weight: 700; color: var(--field); border: 2px solid var(--accent2); border-radius: 8px; padding: 0 10px; background: #fbfaff; }
+  .wq { padding: 12px 0 16px; border-bottom: 1px dashed var(--border); page-break-inside: avoid; break-inside: avoid; }
+  .wq:last-child { border-bottom: 0; }
+  .wq .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 2px; }
+  .wq .qq { font-size: 22px; font-weight: 400; }
+  .start { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
+  .start i { color: var(--ink); }
+  section div.wbox { min-height: 96px !important; font-size: 20px; }
+  body.hw-pdf-mode .wq .qq { font-size: 15px; }
+  body.hw-pdf-mode .start { font-size: 12.5px; }
+  body.hw-pdf-mode section div.wbox { font-size: 15px; min-height: 60px !important; }
+  @media screen and (min-width:900px) {
+    .wq .qq { font-size: 30px; }
+    .start { font-size: 24px; margin-bottom: 10px; }
+    section div.wbox { min-height: 130px !important; font-size: 28px; }
+    .ex2 .sent { font-size: 30px; }
+    input.gapin { width: 8.4em; }
+  }
+  @media print {
+    .wq { padding: 3px 0 4px; }
+    .wq .qq { font-size: 12.5px; }
+    .start { font-size: 10.5px; margin-bottom: 2px; }
+    section div.wbox { min-height: 16mm !important; font-size: 12px; border: 0; border-bottom: 1.2px solid var(--ink); }
+    input.gapin { width: 30mm; }
+  }
+@media print{.build .places{flex-wrap:wrap}.build .places .tp-zone{flex:1 1 46%;min-width:46%}}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Milana" data-sheet="English 2026-12-04" data-sheet-id="milana-2026-12-04-english">
+<div id="sheet">
+
+
+<header class="top">
+  <svg class="header-art" viewBox="0 0 192 100" fill="none" aria-hidden="true">
+    <path d="M105 -8L28 106M143 -8L66 106M181 -8L104 106M219 -8L142 106" stroke="#b0a1e9" stroke-opacity=".18" stroke-width="14"/>
+    <ellipse cx="141" cy="46" rx="61" ry="22" transform="rotate(-28 141 46)" stroke="#d1b8f8" stroke-width=".7"/>
+    <path d="M129 10L135 34L156 24L143 44L167 53L143 58L152 81L133 66L121 89L121 64L96 67L115 52L96 37L121 40Z" fill="#d5c9ff"/>
+    <path d="M129 26L134 43L149 47L134 53L129 70L124 54L109 48L124 43Z" fill="white"/>
+    <path d="M174 11L177 19L185 22L177 25L174 33L171 25L163 22L171 19Z" fill="#f6b5d6"/>
+    <path d="M74 70L77 78L85 81L77 84L74 92L71 84L63 81L71 78Z" fill="#f6b5d6"/>
+    <g fill="#fff"><circle cx="91" cy="23" r="1.4"/><circle cx="176" cy="77" r="1.5"/><circle cx="106" cy="84" r="1"/><circle cx="57" cy="44" r="1.2"/></g>
+  </svg>
+  <div class="eyebrow">English &middot; Homework</div>
+  <h1>Milana</h1>
+  <div class="sub">4 December 2026 &middot; got used to, I&rsquo;m used to &middot; got scared, I&rsquo;m scared&nbsp;of</div>
+</header>
+
+<section class="ex-card">
+  <div class="ex-header">Exercise 1: build the sentence</div>
+  <div class="ex-body">
+    <p class="instr">Build the&nbsp;sentence.</p>
+    <p class="note"><span class="scr">Tap a card, then tap a place. One card is&nbsp;spare.</span><span class="prt">Write the cards in order on the lines. One card is&nbsp;spare.</span></p>
+    <p class="rule"><b>got used to</b>, <b>got scared</b>: one moment or a change (when&hellip;, after&hellip;) &middot; <b>&rsquo;m used to</b>, <b>&rsquo;m scared of</b>: how I am now, in&nbsp;general</p>
+    <div class="example-box">
+      <span class="label">Like this</span>
+      <span class="ln">When I moved to a new flat, I <b>got used to</b> the noise. Now I<b>&rsquo;m used to</b>&nbsp;it.</span>
+      <span class="ln">I <b>got scared</b> when a big dog ran at me. I<b>&rsquo;m scared of</b> big&nbsp;dogs.</span>
+    </div>
+    <div class="build tp"><div class="head"><span class="n">1</span><p class="sit">Lily lives in Abu Dhabi.</p></div><div class="tp-bank scr-bank"><button type="button" class="tp-tile" data-value="the heat,">the heat,</button><button type="button" class="tp-tile" data-value="she got used to">she got used to</button><button type="button" class="tp-tile" data-value="so 40 degrees is OK for her">so 40 degrees is OK for her</button><button type="button" class="tp-tile" data-value="Now">Now</button><button type="button" class="tp-tile" data-value="she&#x27;s used to">she&rsquo;s used to</button></div><div class="prt-bank prt">the heat, &middot; she got used to &middot; so 40 degrees is OK for her &middot; Now &middot; she&rsquo;s used to</div><div class="places"><span class="tp-zone" data-store="b1a" data-field="b1a" role="button" aria-label="Sentence 1, place 1"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b1b" data-field="b1b" role="button" aria-label="Sentence 1, place 2"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b1c" data-field="b1c" role="button" aria-label="Sentence 1, place 3"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b1d" data-field="b1d" role="button" aria-label="Sentence 1, place 4"><span class="tp-slot"></span></span><span class="dot">.</span></div><div class="tp-stores" hidden><select data-k="b1a" data-label="1.1 Lily lives in Abu Dhabi. Place 1" class="hw-field"><option value=""></option><option value="the heat,">the heat,</option><option value="she got used to">she got used to</option><option value="so 40 degrees is OK for her">so 40 degrees is OK for her</option><option value="Now">Now</option><option value="she&#x27;s used to">she&#x27;s used to</option></select><select data-k="b1b" data-label="1.1 Lily lives in Abu Dhabi. Place 2" class="hw-field"><option value=""></option><option value="the heat,">the heat,</option><option value="she got used to">she got used to</option><option value="so 40 degrees is OK for her">so 40 degrees is OK for her</option><option value="Now">Now</option><option value="she&#x27;s used to">she&#x27;s used to</option></select><select data-k="b1c" data-label="1.1 Lily lives in Abu Dhabi. Place 3" class="hw-field"><option value=""></option><option value="the heat,">the heat,</option><option value="she got used to">she got used to</option><option value="so 40 degrees is OK for her">so 40 degrees is OK for her</option><option value="Now">Now</option><option value="she&#x27;s used to">she&#x27;s used to</option></select><select data-k="b1d" data-label="1.1 Lily lives in Abu Dhabi. Place 4" class="hw-field"><option value=""></option><option value="the heat,">the heat,</option><option value="she got used to">she got used to</option><option value="so 40 degrees is OK for her">so 40 degrees is OK for her</option><option value="Now">Now</option><option value="she&#x27;s used to">she&#x27;s used to</option></select></div></div><div class="build tp"><div class="head"><span class="n">2</span><p class="sit">Two months at a school in San Diego.</p></div><div class="tp-bank scr-bank"><button type="button" class="tp-tile" data-value="I&#x27;m used to">I&rsquo;m used to</button><button type="button" class="tp-tile" data-value="my new school">my new school</button><button type="button" class="tp-tile" data-value="After a month,">After a month,</button><button type="button" class="tp-tile" data-value="and my host family">and my host family</button><button type="button" class="tp-tile" data-value="I got used to">I got used to</button></div><div class="prt-bank prt">I&rsquo;m used to &middot; my new school &middot; After a month, &middot; and my host family &middot; I got used to</div><div class="places"><span class="tp-zone" data-store="b2a" data-field="b2a" role="button" aria-label="Sentence 2, place 1"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b2b" data-field="b2b" role="button" aria-label="Sentence 2, place 2"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b2c" data-field="b2c" role="button" aria-label="Sentence 2, place 3"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b2d" data-field="b2d" role="button" aria-label="Sentence 2, place 4"><span class="tp-slot"></span></span><span class="dot">.</span></div><div class="tp-stores" hidden><select data-k="b2a" data-label="1.2 Two months at a school in San Diego. Place 1" class="hw-field"><option value=""></option><option value="I&#x27;m used to">I&#x27;m used to</option><option value="my new school">my new school</option><option value="After a month,">After a month,</option><option value="and my host family">and my host family</option><option value="I got used to">I got used to</option></select><select data-k="b2b" data-label="1.2 Two months at a school in San Diego. Place 2" class="hw-field"><option value=""></option><option value="I&#x27;m used to">I&#x27;m used to</option><option value="my new school">my new school</option><option value="After a month,">After a month,</option><option value="and my host family">and my host family</option><option value="I got used to">I got used to</option></select><select data-k="b2c" data-label="1.2 Two months at a school in San Diego. Place 3" class="hw-field"><option value=""></option><option value="I&#x27;m used to">I&#x27;m used to</option><option value="my new school">my new school</option><option value="After a month,">After a month,</option><option value="and my host family">and my host family</option><option value="I got used to">I got used to</option></select><select data-k="b2d" data-label="1.2 Two months at a school in San Diego. Place 4" class="hw-field"><option value=""></option><option value="I&#x27;m used to">I&#x27;m used to</option><option value="my new school">my new school</option><option value="After a month,">After a month,</option><option value="and my host family">and my host family</option><option value="I got used to">I got used to</option></select></div></div><div class="build tp"><div class="head"><span class="n">3</span><p class="sit">Tom was at home alone last night.</p></div><div class="tp-bank scr-bank"><button type="button" class="tp-tile" data-value="and called">and called</button><button type="button" class="tp-tile" data-value="he&#x27;s scared of">he&rsquo;s scared of</button><button type="button" class="tp-tile" data-value="his friend">his friend</button><button type="button" class="tp-tile" data-value="he got scared">he got scared</button><button type="button" class="tp-tile" data-value="When the lights went off,">When the lights went off,</button></div><div class="prt-bank prt">and called &middot; he&rsquo;s scared of &middot; his friend &middot; he got scared &middot; When the lights went off,</div><div class="places"><span class="tp-zone" data-store="b3a" data-field="b3a" role="button" aria-label="Sentence 3, place 1"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b3b" data-field="b3b" role="button" aria-label="Sentence 3, place 2"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b3c" data-field="b3c" role="button" aria-label="Sentence 3, place 3"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b3d" data-field="b3d" role="button" aria-label="Sentence 3, place 4"><span class="tp-slot"></span></span><span class="dot">.</span></div><div class="tp-stores" hidden><select data-k="b3a" data-label="1.3 Tom was at home alone last night. Place 1" class="hw-field"><option value=""></option><option value="and called">and called</option><option value="he&#x27;s scared of">he&#x27;s scared of</option><option value="his friend">his friend</option><option value="he got scared">he got scared</option><option value="When the lights went off,">When the lights went off,</option></select><select data-k="b3b" data-label="1.3 Tom was at home alone last night. Place 2" class="hw-field"><option value=""></option><option value="and called">and called</option><option value="he&#x27;s scared of">he&#x27;s scared of</option><option value="his friend">his friend</option><option value="he got scared">he got scared</option><option value="When the lights went off,">When the lights went off,</option></select><select data-k="b3c" data-label="1.3 Tom was at home alone last night. Place 3" class="hw-field"><option value=""></option><option value="and called">and called</option><option value="he&#x27;s scared of">he&#x27;s scared of</option><option value="his friend">his friend</option><option value="he got scared">he got scared</option><option value="When the lights went off,">When the lights went off,</option></select><select data-k="b3d" data-label="1.3 Tom was at home alone last night. Place 4" class="hw-field"><option value=""></option><option value="and called">and called</option><option value="he&#x27;s scared of">he&#x27;s scared of</option><option value="his friend">his friend</option><option value="he got scared">he got scared</option><option value="When the lights went off,">When the lights went off,</option></select></div></div><div class="build tp"><div class="head"><span class="n">4</span><p class="sit">Your family loves kiting, but you don&rsquo;t like the sea.</p></div><div class="tp-bank scr-bank"><button type="button" class="tp-tile" data-value="so I prefer pools">so I prefer pools</button><button type="button" class="tp-tile" data-value="In general,">In general,</button><button type="button" class="tp-tile" data-value="I got scared">I got scared</button><button type="button" class="tp-tile" data-value="sea animals,">sea animals,</button><button type="button" class="tp-tile" data-value="I&#x27;m scared of">I&rsquo;m scared of</button></div><div class="prt-bank prt">so I prefer pools &middot; In general, &middot; I got scared &middot; sea animals, &middot; I&rsquo;m scared of</div><div class="places"><span class="tp-zone" data-store="b4a" data-field="b4a" role="button" aria-label="Sentence 4, place 1"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b4b" data-field="b4b" role="button" aria-label="Sentence 4, place 2"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b4c" data-field="b4c" role="button" aria-label="Sentence 4, place 3"><span class="tp-slot"></span></span><span class="tp-zone" data-store="b4d" data-field="b4d" role="button" aria-label="Sentence 4, place 4"><span class="tp-slot"></span></span><span class="dot">.</span></div><div class="tp-stores" hidden><select data-k="b4a" data-label="1.4 Your family loves kiting, but you don&#x27;t like the sea. Place 1" class="hw-field"><option value=""></option><option value="so I prefer pools">so I prefer pools</option><option value="In general,">In general,</option><option value="I got scared">I got scared</option><option value="sea animals,">sea animals,</option><option value="I&#x27;m scared of">I&#x27;m scared of</option></select><select data-k="b4b" data-label="1.4 Your family loves kiting, but you don&#x27;t like the sea. Place 2" class="hw-field"><option value=""></option><option value="so I prefer pools">so I prefer pools</option><option value="In general,">In general,</option><option value="I got scared">I got scared</option><option value="sea animals,">sea animals,</option><option value="I&#x27;m scared of">I&#x27;m scared of</option></select><select data-k="b4c" data-label="1.4 Your family loves kiting, but you don&#x27;t like the sea. Place 3" class="hw-field"><option value=""></option><option value="so I prefer pools">so I prefer pools</option><option value="In general,">In general,</option><option value="I got scared">I got scared</option><option value="sea animals,">sea animals,</option><option value="I&#x27;m scared of">I&#x27;m scared of</option></select><select data-k="b4d" data-label="1.4 Your family loves kiting, but you don&#x27;t like the sea. Place 4" class="hw-field"><option value=""></option><option value="so I prefer pools">so I prefer pools</option><option value="In general,">In general,</option><option value="I got scared">I got scared</option><option value="sea animals,">sea animals,</option><option value="I&#x27;m scared of">I&#x27;m scared of</option></select></div></div>
+  </div>
+</section>
+
+<section class="ex-card ex2">
+  <div class="ex-header">Exercise 2: the missing words</div>
+  <div class="ex-body">
+    <p class="instr">Write the missing&nbsp;words.</p>
+    <p class="note">The word in brackets helps you. Look at when it&nbsp;happens.</p>
+    <div class="example-box">
+      <span class="label">Like this</span>
+      <span class="ln">When the door slammed at night, I <span class="ex-in">got scared</span>. <span class="cue">(scared)</span></span>
+    </div>
+    <div class="q"><span class="n">1</span><p class="sent">I got a new phone for my birthday. It felt strange at first, but now&nbsp;I <input type="text" class="hw-field gapin" data-norm="ap" data-k="g1" data-label="2.1 I got a new phone for my birthday. It felt strange at first, but now I ___ it. (used to)" aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> it. <span class="cue">(used to)</span></p></div><div class="q"><span class="n">2</span><p class="sent">When Lily was in Spain, dinner was at ten at night. After a few days,&nbsp;she <input type="text" class="hw-field gapin" data-norm="ap" data-k="g2" data-label="2.2 When Lily was in Spain, dinner was at ten at night. After a few days, she ___ it. (used to)" aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> it. <span class="cue">(used to)</span></p></div><div class="q"><span class="n">3</span><p class="sent">Yesterday Tom and his friend watched a thriller, and&nbsp;they <input type="text" class="hw-field gapin" data-norm="ap" data-k="g3" data-label="2.3 Yesterday Tom and his friend watched a thriller, and they ___ at the end. (scared)" aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> at the end. <span class="cue">(scared)</span></p></div><div class="q"><span class="n">4</span><p class="sent">Real people are OK, but&nbsp;I <input type="text" class="hw-field gapin" data-norm="ap" data-k="g4" data-label="2.4 Real people are OK, but I ___ ghosts. (scared)" aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> ghosts. <span class="cue">(scared)</span></p></div><div class="q"><span class="n">5</span><p class="sent">On my first day in San Diego, my host&nbsp;mum <input type="text" class="hw-field gapin" data-norm="ap" data-k="g5" data-label="2.5 On my first day in San Diego, my host mum ___ me the house rules. (tell / say)" aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> me the house rules. <span class="cue">(tell / say)</span></p></div><div class="q"><span class="n">6</span><p class="sent">After two weeks&nbsp;I <input type="text" class="hw-field gapin" data-norm="ap" data-k="g6" data-label="2.6 After two weeks I ___ the rules of my host family. (used to)" aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> the rules of my host&nbsp;family. <span class="cue">(used to)</span></p></div><div class="q"><span class="n">7</span><p class="sent">Lily watches thrillers every weekend, so now&nbsp;she <input type="text" class="hw-field gapin" data-norm="ap" data-k="g7" data-label="2.7 Lily watches thrillers every weekend, so now she ___ scary films. (used to)" aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> scary films. <span class="cue">(used to)</span></p></div>
+  </div>
+</section>
+
+<section class="ex-card">
+  <div class="ex-header">Exercise 3: about you</div>
+  <div class="ex-body">
+    <p class="instr">Answer the questions about&nbsp;you.</p>
+    <p class="note">Write one or two full sentences for each&nbsp;question. After <i>used to</i>, write a thing, not a&nbsp;verb.</p>
+    <div class="wq"><div class="head"><span class="n">1</span><p class="qq">What did you get used to in San Diego?</p></div><p class="start">Start like this: <i>When I was in San Diego, I got used to…</i></p><div class="hw-field ownbox wbox" contenteditable="true" data-k="w1" data-label="3.1 What did you get used to in San Diego?" role="textbox" aria-label="What did you get used to in San Diego?" autocorrect="off" autocapitalize="sentences"></div></div><div class="wq"><div class="head"><span class="n">2</span><p class="qq">What are you used to in Abu Dhabi?</p></div><p class="start">Start like this: <i>In Abu Dhabi, I&rsquo;m used to…</i></p><div class="hw-field ownbox wbox" contenteditable="true" data-k="w2" data-label="3.2 What are you used to in Abu Dhabi?" role="textbox" aria-label="What are you used to in Abu Dhabi?" autocorrect="off" autocapitalize="sentences"></div></div><div class="wq"><div class="head"><span class="n">3</span><p class="qq">When did you get scared? Tell me about one time (a film, a ride, the&nbsp;dark).</p></div><p class="start">Start like this: <i>I got scared when&hellip; Now I&rsquo;m scared&nbsp;of&hellip;</i></p><div class="hw-field ownbox wbox" contenteditable="true" data-k="w3" data-label="3.3 When did you get scared? Tell me about one time." role="textbox" aria-label="When did you get scared?" autocorrect="off" autocapitalize="sentences"></div></div>
+  </div>
+</section>
+
+<script>
+/* tidy typed gaps: curly apostrophes to straight, trim, drop a final full stop */
+(function () {
+  function tidy(t) {
+    var v = t.value.replace(/[‘’ʼ`´]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!]+$/, "");
+    if (v !== t.value) { t.value = v; t.dispatchEvent(new Event("input", { bubbles: true })); t.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+  document.querySelectorAll("input[data-norm]").forEach(function (t) {
+    t.addEventListener("blur", function () { tidy(t); });
+    t.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); t.blur(); } });
+  });
+})();
+</script>
+
+<script>
+/* ===== TAP-PLACE JS (copy from here) ===== */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-' + 'k="' + k + '"]') || document.querySelector('[data-' + 'k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    // restore saved answers (hw.js has already put them into the stores)
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    // TAP (all devices). "click" never fires after a scroll, so a finger that scrolls
+    // across a tile cannot move it.
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }   // tapping a filled place
+          else { unpick(); home(t); }                                     // send it back
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { if (picked) { place(picked, z); unpick(); } });
+    });
+
+    // DRAG for mouse and pen only. Touch never starts a drag.
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;                     // a plain click: the click handler does the rest
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== TAP-PLACE JS (copy to here) ===== */
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJiMWEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJOb3cifSwgImIxYiI6IHsidCI6ICJleGFjdCIsICJhIjogInNoZSdzIHVzZWQgdG8ifSwgImIxYyI6IHsidCI6ICJleGFjdCIsICJhIjogInRoZSBoZWF0LCJ9LCAiYjFkIjogeyJ0IjogImV4YWN0IiwgImEiOiAic28gNDAgZGVncmVlcyBpcyBPSyBmb3IgaGVyIn0sICJiMmEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJBZnRlciBhIG1vbnRoLCJ9LCAiYjJiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiSSBnb3QgdXNlZCB0byJ9LCAiYjJjIjogeyJ0IjogImV4YWN0IiwgImEiOiAibXkgbmV3IHNjaG9vbCJ9LCAiYjJkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYW5kIG15IGhvc3QgZmFtaWx5In0sICJiM2EiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJXaGVuIHRoZSBsaWdodHMgd2VudCBvZmYsIn0sICJiM2IiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJoZSBnb3Qgc2NhcmVkIn0sICJiM2MiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJhbmQgY2FsbGVkIn0sICJiM2QiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJoaXMgZnJpZW5kIn0sICJiNGEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJJbiBnZW5lcmFsLCJ9LCAiYjRiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiSSdtIHNjYXJlZCBvZiJ9LCAiYjRjIjogeyJ0IjogImV4YWN0IiwgImEiOiAic2VhIGFuaW1hbHMsIn0sICJiNGQiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJzbyBJIHByZWZlciBwb29scyJ9LCAiZzEiOiB7InQiOiAid29yZHMiLCAiYSI6ICInbSB1c2VkIHRvIiwgImFsdGVybmF0aXZlcyI6IFsiJ20gdXNlZCB0byIsICJhbSB1c2VkIHRvIiwgIkknbSB1c2VkIHRvIiwgIkkgYW0gdXNlZCB0byIsICIndmUgZ290IHVzZWQgdG8iLCAiaGF2ZSBnb3QgdXNlZCB0byIsICJJJ3ZlIGdvdCB1c2VkIHRvIiwgIkkgaGF2ZSBnb3QgdXNlZCB0byJdfSwgImcyIjogeyJ0IjogIndvcmRzIiwgImEiOiAiZ290IHVzZWQgdG8iLCAiYWx0ZXJuYXRpdmVzIjogWyJnb3QgdXNlZCB0byIsICJzaGUgZ290IHVzZWQgdG8iLCAid2FzIHVzZWQgdG8iLCAic2hlIHdhcyB1c2VkIHRvIl19LCAiZzMiOiB7InQiOiAid29yZHMiLCAiYSI6ICJnb3Qgc2NhcmVkIiwgImFsdGVybmF0aXZlcyI6IFsiZ290IHNjYXJlZCIsICJ0aGV5IGdvdCBzY2FyZWQiLCAid2VyZSBzY2FyZWQiLCAidGhleSB3ZXJlIHNjYXJlZCIsICJnb3QgcmVhbGx5IHNjYXJlZCIsICJ3ZXJlIHJlYWxseSBzY2FyZWQiXX0sICJnNCI6IHsidCI6ICJ3b3JkcyIsICJhIjogIidtIHNjYXJlZCBvZiIsICJhbHRlcm5hdGl2ZXMiOiBbIidtIHNjYXJlZCBvZiIsICJhbSBzY2FyZWQgb2YiLCAiSSdtIHNjYXJlZCBvZiIsICJJIGFtIHNjYXJlZCBvZiJdfSwgImc1IjogeyJ0IjogIndvcmRzIiwgImEiOiAidG9sZCIsICJhbHRlcm5hdGl2ZXMiOiBbInRvbGQiXX0sICJnNiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImdvdCB1c2VkIHRvIiwgImFsdGVybmF0aXZlcyI6IFsiZ290IHVzZWQgdG8iLCAiSSBnb3QgdXNlZCB0byIsICJ3YXMgdXNlZCB0byIsICJJIHdhcyB1c2VkIHRvIl19LCAiZzciOiB7InQiOiAid29yZHMiLCAiYSI6ICIncyB1c2VkIHRvIiwgImFsdGVybmF0aXZlcyI6IFsiJ3MgdXNlZCB0byIsICJpcyB1c2VkIHRvIiwgInNoZSdzIHVzZWQgdG8iLCAic2hlIGlzIHVzZWQgdG8iLCAiJ3MgZ290IHVzZWQgdG8iLCAiaGFzIGdvdCB1c2VkIHRvIiwgInNoZSdzIGdvdCB1c2VkIHRvIiwgInNoZSBoYXMgZ290IHVzZWQgdG8iXX0sICJ3MSI6IHsidCI6ICJvcGVuIn0sICJ3MiI6IHsidCI6ICJvcGVuIn0sICJ3MyI6IHsidCI6ICJvcGVuIn19</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

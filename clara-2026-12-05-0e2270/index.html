@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clara Homework 5 December 2026</title>
+<!--
+Clara, lesson of 5 December 2026: Y5 2026-W47 Compare & Order Fractions, cards 00-08 + exit-ticket items 1-2;
+CGP NVR «Find the figure like the first three» (first time, 9/10). Exit-ticket items 3-5 were NOT reached
+(method without converting, ordering, own words): blocks 2 and 3 practise the first two, small.
+Shaky: the common denominator when NEITHER denominator divides the other (4/6 vs 3/4: 6, 5, 2, 8 before 12).
+Items 2, 3 and 5 of block 1 and order item 1 need a common denominator bigger than both. No lesson pair and
+no 28 Nov number is reused. Next lesson in two weeks, so about 40 minutes.
+Online sheet, block flow wrap by the Codex builder (five blocks = the five .section elements). Fields: 77.
+ANSWER POSITIONS (read back after placing):
+  Block 1 sign (< > = buttons, positions 1 2 3):  > < < >   (positions 2 1 1 2)
+    common denominators 15 24 20 18 (all bigger than both) ; machines 3,5 4,3 5,2 2,3 ; new numerators 12,10 20,21 5,6 4,3
+  Block 2 method (same denominators / same numerators / convert): 2 3 1 2 ; sign < > > <
+  Block 3 order: item 1 C A B (positions 3 1 2), signs < < ; item 2 B A C, A and C interchangeable
+    (key group o2eq), signs < = ; common denominators 24 and 12 ; machines 8,6,3 and 3,4,1
+  Block 4 by: 6 4 8 6 ; answers 3/4 5/7 2/5 4/5 (each needs more than ÷ 2) ; check «anything except 1 still divides both?» No ×4
+  Block 5 NVR: c a e b d (positions 3 1 5 2 4)
+MODELS: 7/10 and 5/6 (common denominator 30 by counting in 10s), 5/7 and 9/14 (× 1); 2/7 and 2/9 (same
+  numerators); order 1/2, 2/5, 3/4 in twentieths (B A C); simplify 30/36 (÷ 6); NVR: a small copy of the big shape INSIDE it.
+  No item uses them.
+MIRRORS: the common denominator she types appears, read-only, as the denominator of every new fraction;
+  each machine she types on the numerator appears on the denominator. They never show the right answer.
+-->
+<style>
+/* Clara mint system (17 Oct 2026 design): Remember = mint card, Worked example = pale dashed inset,
+   tasks on white with green number badges and green-outline fields. Sheet of 5 December 2026. */
+@page { size:A4; margin:13mm 14mm; }
+:root { --ink:#203e35; --muted:#536e64; --green:#286951; --mint:#dcefe5; --pale:#f0f7f3; --line:#bfd7ca; --pt:#c2410c; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Avenir Next',Arial,sans-serif; color:var(--ink); background:#fff; font-size:17px; line-height:1.45;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; padding:18px 18px 40px; }
+.sheet-head { padding:18px 22px; background:var(--mint); border-radius:16px; margin-bottom:20px; }
+.eyebrow,.task-label,.ex-title,.role-label { font-size:12px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:var(--green); }
+.eyebrow { margin-bottom:4px; }
+h1 { font-size:28px; line-height:1.2; letter-spacing:-.6px; }
+.section { margin-bottom:26px; }
+.section + .section { margin-top:34px; }
+.sec-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:9px; border-bottom:1px solid var(--line); margin-bottom:14px; break-after:avoid; }
+.subj { font-size:12px; text-transform:uppercase; font-weight:700; letter-spacing:1.3px; background:var(--green); color:#fff; border-radius:6px; padding:4px 10px; }
+.note { color:var(--muted); font-size:15px; }
+.task { margin-bottom:6px; }
+.task.gapt { margin-top:22px; }
+.task-label { margin-bottom:6px; }
+.remember { background:var(--mint); border-radius:12px; padding:12px 16px; margin-bottom:12px; break-inside:avoid; }
+.remember p { font-size:18px; font-weight:400; line-height:1.4; }
+.remember b { color:var(--green); }
+.model { margin:10px 0 12px; padding:12px 16px; background:var(--pale); border:1.5px dashed #92b6a3; border-radius:6px; break-inside:avoid; }
+.ex-title { display:block; margin-bottom:8px; color:var(--muted); }
+.model b, .model strong { color:var(--green); }
+.filled { display:inline-block; min-width:2.2em; padding:2px 8px; border:1.5px solid #9cc2ad; border-radius:8px; background:#fff; color:var(--green); font-weight:700; text-align:center; }
+.model-note { font-size:16px; color:var(--muted); margin-top:4px; text-wrap:pretty; }
+.model-row + .model-row { margin-top:14px; padding-top:14px; border-top:1px dashed #b5d0c1; }
+.pv-key { display:none; font-size:13px; color:var(--muted); margin-top:10px; }
+.role-label { margin:14px 0 6px; }
+.lead { font-size:22px; line-height:1.3; font-weight:700; margin-bottom:8px; break-after:avoid; text-wrap:pretty; }
+.small { font-size:14px; color:var(--muted); margin-bottom:8px; text-wrap:pretty; }
+.screen-only { display:inline; } .print-only { display:none; }
+.store { display:none !important; }
+.given { font-weight:700; font-variant-numeric:tabular-nums; }
+
+.q { padding:12px 0; border-bottom:1px solid #dfebe4; break-inside:avoid; page-break-inside:avoid; }
+.q-top { display:flex; align-items:flex-start; gap:12px; }
+.q-num { display:flex; align-items:center; justify-content:center; flex:0 0 30px; height:30px; border-radius:50%; color:#fff; background:var(--green); font-size:14px; font-weight:700; }
+.prompt { font-size:19px; padding-top:2px; text-wrap:pretty; }
+.lab { font-size:15px; font-weight:700; color:var(--muted); }
+
+/* fields: mint outline; answer text keeps the shared blue */
+body input.hw-field, body select[data-k], body .hw-field { background:#fff !important; border:1.5px solid #739d87 !important; border-radius:8px !important; }
+body input.hw-field:focus, body select[data-k]:focus { border-color:var(--green) !important; box-shadow:0 0 0 3px var(--mint); outline:none; }
+body input.hw-field { min-height:40px; font-size:18px; padding:4px 6px; }
+.gapn { width:3.6em; min-width:0 !important; text-align:center; }
+.gapn.wide { width:6.2em; }
+body select[data-k] { font:inherit; font-size:17px; min-height:40px; padding:4px 8px; min-width:0; max-width:100%; }
+.circle-opt { display:none; font-size:14px; }
+.eqrow { display:inline-flex; align-items:center; flex-wrap:nowrap; white-space:nowrap; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+
+/* read-only mirrors of her own earlier entries */
+.mirror { display:inline-block; min-width:2.4em; min-height:1.6em; padding:1px 8px; border:1.5px dashed #9cc2ad; border-radius:8px;
+  background:var(--pale); color:#1d4ed8; text-align:center; font-weight:700; vertical-align:middle; }
+
+/* tap buttons */
+.word-opt, .tool-opt { font:inherit; color:var(--ink); background:#fff; border:2px solid #8db89f; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+.word-opt.on, .tool-opt.on { background:var(--green); border-color:var(--green); color:#fff; }
+.tool-pick { display:flex; flex-wrap:wrap; gap:8px; }
+.tool-opt { font-size:16px; font-weight:600; border-radius:22px; padding:6px 14px; min-height:42px; display:inline-flex; align-items:center; justify-content:center; }
+.ncol .tool-opt { min-width:46px; }
+.tool-pick > .hw-mark { flex-basis:100%; }
+.model .tool-opt { cursor:default; }
+
+/* ---------- place-value items ---------- */
+.pv-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.pv-main { display:flex; flex-direction:column; gap:10px; }
+.pv-calc .given { font-size:26px; }
+.pv-picks { display:flex; flex-wrap:wrap; gap:10px 28px; }
+.pick-grp { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.pv-ans .eqrow { font-size:22px; }
+.ben-say { font-size:20px; }
+
+/* the chart: fixed columns, the point pinned between ones and tenths */
+.pv { display:inline-grid; gap:0; align-self:flex-start; max-width:100%; padding:0 2px 2px 0; }
+.pv-row { display:grid; grid-template-columns:96px repeat(8, 52px); }
+.pv-lab { font-size:13px; font-weight:700; color:var(--muted); display:flex; align-items:center; padding-right:8px; line-height:1.15; }
+.pv .c { position:relative; display:flex; align-items:center; justify-content:center; height:42px; border:1px solid #c6dcd1; margin:0 -1px -1px 0;
+  background:#fff; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+.pv .c.c5, .pv .c.c6, .pv .c.c7 { background:#f7fbf9; }
+.pv-head .c { height:auto; min-height:34px; background:var(--mint); font-size:11px; font-weight:700; color:var(--green); text-align:center; line-height:1.1; padding:3px 2px; hyphens:manual; -webkit-hyphens:manual; overflow-wrap:normal; word-break:normal; }
+.pv-head .c5, .pv-head .c6, .pv-head .c7 { background:#e8f4ee; }
+.abbr { display:none; }
+.pv .mine .c { color:#1d4ed8; }
+.pv .ben-row .c { color:#8a5a14; }
+.pv .done .c { color:var(--green); }
+.pv .pt { position:absolute; right:-5px; bottom:5px; width:9px; height:9px; border-radius:50%; background:var(--pt); z-index:2; }
+
+/* ---------- mental methods ---------- */
+.m-body { flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:10px 36px; align-items:flex-start; }
+.m-calc { font-size:26px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:2px; }
+.steps { display:grid; gap:8px; }
+.step { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.step .lab { min-width:7.4em; }
+.step.so .lab { color:var(--green); }
+.fact-row { display:flex; flex-wrap:wrap; gap:14px 40px; }
+.fact { background:var(--pale); border-radius:12px; padding:10px 18px; }
+.facts { border-bottom:0; }
+
+/* ---------- odd ones out ---------- */
+.vq-body { flex:1; min-width:0; }
+/* NVR figures (21 Nov rebuild) */
+.fig-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-bottom:12px; }
+.fig-row .lab { font-weight:700; color:var(--muted); }
+.fig-ex { width:96px; height:96px; border:2px solid #c6dcd1; border-radius:12px; background:#fff; padding:4px; }
+.fig { width:100%; height:100%; display:block; }
+.tool-pick.figpick { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; max-width:640px; }
+.tool-pick.figpick .tool-opt { flex-direction:column; border-radius:14px; padding:6px 6px 8px; min-height:0; background:#fff; color:var(--ink); }
+.tool-pick.figpick .tool-opt .fig { width:100%; max-width:96px; aspect-ratio:1; }
+.tool-pick.figpick .tool-opt.on { background:#e3f3ea; border-color:var(--green); box-shadow:0 0 0 3px var(--green) inset; color:var(--ink); }
+.fig-let { font-weight:800; align-self:flex-start; font-size:15px; }
+.model .tool-pick.figpick .tool-opt { cursor:default; }
+@media screen and (min-width:900px) {
+  .fig-ex { width:108px; height:108px; }
+  .tool-pick.figpick { max-width:700px; gap:14px; }
+  .tool-pick.figpick .tool-opt { padding:4px 4px 6px; }
+  .tool-pick.figpick .tool-opt .fig { max-width:104px; }
+  .fig-row { margin-bottom:8px; }
+  .model .fig-ex { width:88px; height:88px; }
+  .model .tool-pick.figpick .tool-opt .fig { max-width:84px; }
+  .fig-row .lab, .fig-let { font-size:22px; }
+}
+@media screen and (max-width:620px) {
+  .tool-pick.figpick { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .fig-ex { width:84px; height:84px; }
+}
+@media print { .fig-ex { width:70px; height:70px; } .tool-pick.figpick { max-width:420px; gap:6px; } }
+
+/* The examples form one group; only answer tiles are buttons. */
+@media screen {
+ .vq .vq-body { width:100%; max-width:780px; margin-inline:auto; }
+ .vq .fig-row { display:grid; grid-template-columns:auto auto; justify-content:center; gap:4px 20px; background:#edf5ef; border-radius:14px; padding:10px 12px; margin:0 0 14px; }
+ .vq .fig-row .lab { grid-column:1/-1; text-align:center; color:#365b4c; font-size:15px; }
+ .vq .fig-ex { width:clamp(64px,8.5vw,94px); height:auto; aspect-ratio:1; padding:0; border:none; background:transparent; }
+ .vq .tool-pick.figpick { max-width:none; gap:8px; }
+ .vq .tool-pick.figpick .tool-opt { display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; min-width:0; gap:2px; padding:5px 3px; }
+ .vq .tool-pick.figpick .tool-opt .fig { width:100%; height:auto; max-width:92px; }
+ .vq .fig-let { align-self:center; font-size:15px; line-height:1.3; }
+ .vq .choice-prompt { color:#365b4c; font-weight:700; font-size:15px; line-height:1.3; margin:0 0 6px; }
+ body:not(.hw-pdf-mode) .exercise-page .vq .q-top { align-items:flex-start; }
+ body:not(.hw-pdf-mode) .exercise-page .vq .q-num { display:none; }
+}
+@media screen and (max-width:620px) {
+ .vq .tool-pick.figpick { grid-template-columns:repeat(6,minmax(0,1fr)); }
+ .vq .tool-pick.figpick > button { grid-column:span 2; }
+ .vq .tool-pick.figpick > button:nth-child(4) { grid-column:2/span 2; }
+ .vq .tool-pick.figpick .tool-opt .fig { max-width:66px; }
+}
+@media print { .vq .choice-prompt { display:none; } }
+
+.word-pick { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.word-opt { font-size:18px; font-weight:600; border-radius:14px; padding:8px 6px; min-height:48px; display:flex; align-items:center; justify-content:center; text-align:center; }
+.word-opt.still { cursor:default; }
+.word-pick > .hw-mark { grid-column:1/-1; }
+.word-hint { font-size:15px; color:var(--muted); margin-top:6px; }
+.link-row { margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+body select.link { min-width:300px; }
+.model .word-pick { max-width:700px; }
+.model .mrow { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; font-size:19px; margin-top:12px; }
+
+/* shared bar in the mint palette */
+body .hw-bar { border:1px solid var(--line); background:var(--pale); border-radius:16px; box-shadow:none; }
+body .hw-send { color:#fff; background:var(--green); border:0; border-radius:10px; font-family:inherit; }
+body .hw-mark.hw-ok { color:var(--green); }
+
+/* ---------- big screens: whole width, big type (Dasha, 1 Nov 2026) ---------- */
+@media screen and (min-width:900px) {
+  body { max-width:1640px; margin:0 auto; padding:36px 48px 70px; background:#edf5f0; }
+  #sheet { background:#fff; padding:44px 52px; border-radius:24px; }
+  body:not(:has(#sheet)) { background:#fff; }
+  .sheet-head { padding:26px 32px; margin-bottom:34px; } h1 { font-size:40px; }
+  .eyebrow,.task-label,.ex-title,.role-label { font-size:16px; }
+  .subj { font-size:16px; padding:6px 14px; } .note { font-size:22px; }
+  .section + .section { margin-top:64px; }
+  .remember { padding:18px 24px; } .remember p { font-size:28px; }
+  .model { padding:20px 26px; }
+  .model-note { font-size:22px; }
+  .lead { font-size:36px; margin-bottom:14px; }
+  .small, .word-hint { font-size:20px; }
+  .q { padding:24px 0; } .q-num { flex-basis:42px; height:42px; font-size:20px; } .q-top { gap:18px; }
+  .prompt, .ben-say { font-size:29px; }
+  .lab { font-size:22px; }
+  body input.hw-field { min-height:56px; font-size:27px; }
+  body select[data-k] { min-height:56px; font-size:26px; padding:6px 12px; }
+  .circle-opt { font-size:20px; }
+  .eqrow, .pv-ans .eqrow { font-size:30px; }
+  .mirror { min-height:1.5em; }
+  .tool-opt { font-size:26px; padding:8px 22px; min-height:60px; border-radius:30px; }
+  .ncol .tool-opt { min-width:66px; }
+  .tool-pick { gap:12px; }
+  /* prompt and controls on the left, the chart on the right */
+  .pv-body { flex-direction:row; align-items:center; gap:24px 56px; flex-wrap:wrap; }
+  .pv-main { flex:1 1 420px; gap:18px; }
+  .pv-calc .given { font-size:40px; }
+  .pv-picks { gap:16px 40px; }
+  .pick-grp { gap:14px; }
+  .pv-row { grid-template-columns:136px repeat(8, 78px); }
+  .pv-lab { font-size:20px; }
+  .pv .c { height:60px; font-size:32px; }
+  .pv-head .c { min-height:52px; font-size:13px; padding:3px 3px; }
+  .pv .pt { width:13px; height:13px; right:-7px; bottom:8px; }
+  .m-calc { font-size:38px; } .m-body { gap:16px 64px; } .steps { gap:14px; }
+  .step .lab { min-width:7.2em; }
+  .fact { padding:16px 28px; border-radius:16px; } .fact-row { gap:20px 60px; }
+  .word-pick { gap:18px; }
+  .word-opt { font-size:28px; min-height:72px; border-radius:18px; }
+  .link-row { margin-top:16px; gap:16px; }
+  body select.link { min-width:520px; }
+  .model .word-pick { max-width:1100px; }
+  .model .mrow { font-size:28px; gap:10px 20px; }
+}
+
+/* phones */
+@media screen and (max-width:620px) {
+  body { padding:10px 8px 30px; }
+  .lead { font-size:20px; } .prompt, .ben-say { font-size:18px; } .remember p { font-size:17px; }
+  .q-top { gap:8px; } .q-num { flex-basis:26px; height:26px; font-size:13px; }
+  .pv-row { grid-template-columns:62px repeat(8, minmax(0, 34px)); }
+  .pv-lab { font-size:11px; }
+  .pv .c { height:34px; font-size:18px; }
+  .full { display:none; } .abbr { display:inline; } .pv-key { display:block; }
+  .pv-head .c { font-size:12px; min-height:26px; }
+  .pv .pt { width:7px; height:7px; right:-4px; bottom:4px; }
+  .tool-opt { font-size:15px; padding:5px 11px; min-height:40px; }
+  .m-calc { font-size:22px; }
+  .step .lab { min-width:0; flex-basis:100%; }
+  .eqrow { font-size:18px; }
+  .gapn.wide { width:5.4em; }
+  .word-pick { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .word-opt { font-size:16px; min-height:44px; padding:6px 2px; }
+  body select.link { min-width:0; width:100%; }
+  .model .mrow { font-size:17px; }
+}
+
+/* PDF export (hw.js, 800px frame) and paper */
+@media print {
+  body { padding:0; font-size:14px; }
+  .screen-only, .hw-bar { display:none !important; } .print-only { display:inline !important; }
+  p.print-only { display:block !important; }
+  .choice-wrap.is-empty select { display:none !important; }
+  .choice-wrap.is-empty .circle-opt { display:inline-block; }
+  .word-hint { display:none !important; }
+  .sheet-head { padding:12px 16px; margin-bottom:12px; } h1 { font-size:22px; }
+  .lead { font-size:16px; } .remember p { font-size:14px; } .model-note { font-size:12px; }
+  .prompt, .ben-say { font-size:14px; }
+  .q { padding:7px 0; }
+  .remember { padding:8px 12px; margin-bottom:8px; } .model { padding:8px 12px; margin:6px 0 8px; }
+  .pv-body { flex-direction:row; align-items:center; gap:10px 24px; }
+  .pv-main { flex:1 1 260px; gap:6px; }
+  .pv-calc .given { font-size:18px; }
+  .pv-row { grid-template-columns:64px repeat(8, 36px); }
+  .pv-lab { font-size:10px; }
+  .pv .c { height:26px; font-size:14px; }
+  .full { display:none !important; } .abbr { display:inline !important; }
+  .pv-head .c { font-size:11px; min-height:20px; padding:1px; }
+  .pv-key { display:block; font-size:10px; margin-top:6px; }
+  .model-row + .model-row { margin-top:6px; padding-top:6px; }
+  .pv .pt { width:6px; height:6px; right:-3px; bottom:3px; }
+  .tool-opt { font-size:12px; padding:2px 8px; min-height:24px; }
+  .ncol .tool-opt { min-width:26px; }
+  .eqrow, .pv-ans .eqrow { font-size:14px; } .lab { font-size:12px; }
+  .m-calc { font-size:16px; } .steps { gap:4px; }
+  .word-opt { font-size:13px; min-height:28px; padding:3px 4px; border-radius:8px; }
+  .word-pick { gap:6px; }
+  .link-row { margin-top:4px; }
+  .model .mrow { font-size:14px; }
+  .section + .section { margin-top:18px; }
+  .task { break-inside:avoid; page-break-inside:avoid; }
+  .sec-head, .task-label, .role-label, .lead, .task { break-after:avoid; page-break-after:avoid; }
+}
+
+/* ---------- fractions: numerator over denominator, always vertical ---------- */
+.vfrac { display:inline-flex; flex-direction:column; align-items:stretch; justify-content:center; vertical-align:middle; text-align:center;
+  line-height:1.05; white-space:nowrap; margin:0 .15em; min-width:1.2em; font-weight:800; font-variant-numeric:tabular-nums; }
+.vfrac > .vn { display:block; padding:0 .16em .1em; border-bottom:.09em solid currentColor; min-height:1em; }
+.vfrac > .vd { display:block; padding:.1em .16em 0; min-height:1em; }
+.vfrac.q-frac .vn, .vfrac.q-frac .vd { color:var(--green); }
+.vfrac input.hw-field.fr-in { width:2.6em; min-width:0 !important; min-height:0 !important; height:1.4em; padding:0 2px !important; font:inherit; font-size:.85em; text-align:center; margin:.06em 0; }
+.vfrac .filled { min-width:1.6em; padding:0 4px; font-size:.85em; }
+.f-body { flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:14px 40px; }
+.f-given { display:flex; align-items:center; gap:10px; font-size:30px; }
+.f-given .eq, .frow .eq { font-weight:800; }
+.f-steps { display:grid; gap:10px; }
+.step { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.step .lab { min-width:6.6em; }
+.step .lab.by { min-width:0; }
+.step.so .lab { color:var(--green); }
+.lab.big { font-size:17px; min-width:0; }
+.frow { display:inline-flex; align-items:center; gap:4px; font-size:28px; }
+.mach { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; margin:0 6px; font-size:16px; font-weight:700; color:var(--green); }
+.mach .marr { font-size:24px; color:var(--ink); line-height:1; }
+.mach .mirror { min-width:1.4em; padding:0 4px; font-size:15px; min-height:1.3em; }
+.mach .mt, .mach .mb { display:inline-flex; align-items:center; gap:2px; }
+.mop { font-weight:800; }
+.mfill { display:inline-block; padding:0 6px; border:1.5px solid #9cc2ad; border-radius:8px; background:#fff; color:var(--green); font-weight:800; }
+.ops .tool-opt { min-width:52px; font-size:22px; font-weight:800; }
+.model .f-body + .f-body { margin-top:14px; padding-top:14px; border-top:1px dashed #b5d0c1; }
+
+/* ---------- missing letters ---------- */
+.ml-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.ml-pairs { display:flex; flex-wrap:wrap; gap:10px 54px; font-size:30px; font-weight:800; letter-spacing:.02em; }
+.ml-pair { white-space:nowrap; }
+.ml-br { color:var(--muted); font-weight:600; margin:0 2px; }
+.mgap { display:inline-block; min-width:1.2em; text-align:center; color:var(--muted); border-bottom:2px solid var(--line); }
+.mgap.on { color:var(--green); }
+.letters .tool-opt { min-width:52px; font-size:22px; font-weight:800; text-transform:lowercase; }
+
+@media screen and (min-width:900px) {
+  .f-given { font-size:52px; gap:16px; }
+  .frow { font-size:46px; gap:6px; }
+  .f-body { gap:22px 80px; }
+  .f-steps { gap:18px; }
+  .step .lab { min-width:7.4em; }
+  .lab.big { font-size:24px; }
+  .mach { font-size:22px; margin:0 10px; }
+  .mach .marr { font-size:36px; }
+  .mach .mirror { font-size:22px; }
+  .ops .tool-opt, .letters .tool-opt { min-width:76px; font-size:30px; }
+  .ml-pairs { font-size:52px; gap:14px 110px; }
+}
+@media screen and (max-width:620px) {
+  .f-given { font-size:26px; } .frow { font-size:24px; }
+  .step .lab { min-width:0; flex-basis:100%; }
+  .ml-pairs { font-size:24px; gap:8px 26px; }
+  .ops .tool-opt, .letters .tool-opt { min-width:42px; font-size:18px; }
+}
+@media print {
+  .f-given { font-size:18px; } .frow { font-size:17px; }
+  .f-body { gap:6px 24px; } .f-steps { gap:4px; }
+  .mach { font-size:11px; } .mach .marr { font-size:15px; }
+  .ops .tool-opt, .letters .tool-opt { min-width:24px; font-size:13px; }
+  .ml-pairs { font-size:18px; gap:6px 30px; }
+  .lab.big { font-size:12px; }
+  .vfrac input.hw-field.fr-in { font-size:13px; }
+}
+
+/* ---------- 5 Dec 2026: compare, method, order ---------- */
+.and { font-size:.6em; font-weight:700; color:var(--muted); margin:0 .35em; }
+.f-given .vfrac { font-size:1em; }
+.vfrac .mirror { min-width:1.7em; min-height:1.1em; padding:0 3px; font-size:.72em; margin:.06em 0; }
+.mach input.hw-field.mi { width:2.4em; min-width:0 !important; min-height:0 !important; height:1.5em; padding:0 2px !important; font-size:1em; text-align:center; }
+.mach .mt, .mach .mb { gap:3px; }
+.mrows { display:flex; flex-wrap:wrap; align-items:center; gap:10px 34px; }
+.cq .step .lab, .oq .step .lab { min-width:7.8em; }
+.c-body .f-given, .hq .f-given { min-width:6.2em; }
+.oline .lets { padding:5px 7px; border:1.5px dashed #9cc2ad; border-radius:28px; background:var(--pale); }
+.oline .lets .tool-opt { background:#fff; }
+.oline .lets .tool-opt.on { background:var(--green); }
+.olet { display:inline-flex; align-items:center; justify-content:center; width:1.5em; height:1.5em; border-radius:50%; background:var(--mint);
+  color:var(--green); font-size:.55em; font-weight:800; margin:0 .15em 0 .5em; }
+.o-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; }
+.o-given { flex-wrap:wrap; }
+.o-given .olet:first-child { margin-left:0; }
+.oline { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.lets .tool-opt { min-width:46px; font-size:20px; font-weight:800; }
+.ops.sm .tool-opt { min-width:42px; }
+.meth .tool-opt { font-size:16px; }
+.frow .tool-pick.ops { margin:0 8px; }
+.vq .fig-row { grid-template-columns:auto auto auto !important; }
+
+@media screen and (min-width:900px) {
+  .c-body .f-given, .hq .f-given { font-size:46px; }
+  .o-given { font-size:44px; }
+  .frow { font-size:40px; }
+  .mrows { gap:14px 56px; }
+  .cq .step .lab, .oq .step .lab { min-width:8.4em; }
+  .mach .mirror { font-size:22px; }
+  .lets .tool-opt { min-width:66px; font-size:28px; }
+  .ops.sm .tool-opt { min-width:60px; }
+  .meth .tool-opt { font-size:24px; }
+  .oline { gap:12px 18px; }
+  .o-body { gap:20px; }
+  .mach input.hw-field.mi { font-size:26px; width:64px; height:44px; }
+}
+@media screen and (min-width:1200px) { .c-body, .hq .f-body { flex-wrap:nowrap; } .c-body .f-given, .hq .f-given { flex:0 0 auto; } }
+@media screen and (max-width:620px) {
+  .frow { font-size:22px; }
+  .c-body .f-given, .hq .f-given, .o-given { font-size:24px; }
+  .mrows { gap:8px 16px; }
+  .cq .step .lab, .oq .step .lab { min-width:0; flex-basis:100%; }
+  .lets .tool-opt, .ops.sm .tool-opt { min-width:38px; font-size:17px; }
+  .meth .tool-opt { font-size:14px; padding:5px 9px; }
+}
+@media print {
+  .c-body .f-given, .hq .f-given, .o-given { font-size:18px; }
+  .frow { font-size:16px; }
+  .mrows { gap:4px 20px; }
+  .lets .tool-opt, .ops.sm .tool-opt { min-width:22px; font-size:12px; }
+  .meth .tool-opt { font-size:11px; }
+  .mach input.hw-field.mi { font-size:11px; }
+  .o-body { gap:4px; }
+}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Clara" data-sheet="Maths and non-verbal reasoning 2026-12-05" data-sheet-id="clara-2026-12-05-maths-and-non-verbal-reasoning">
+<div id="sheet">
+
+
+<div class="sheet-head"><div class="eyebrow">Maths and non-verbal reasoning</div><h1>Clara’s homework</h1></div>
+
+<div class="section maths compare">
+<div class="sec-head"><span class="subj">Maths</span><span class="note">Compare</span></div>
+<div class="task">
+<div class="task-label">Remember</div>
+<div class="remember"><p>Count up in the bigger denominator. Stop at the first number the other denominator fits into: that is the common denominator. It can be bigger than both. Convert BEFORE you decide which is&nbsp;bigger.</p></div>
+<div class="model"><p class="ex-title">Worked example</p><div class="f-body c-body model-row"><div class="f-given"><span class="vfrac "><span class="vn">7</span><span class="vd">10</span></span><span class="and">and</span><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><span class="filled">30</span></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">7</span><span class="vd">10</span></span><span class="mach"><span class="mt"><span class="mfill">×3</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×3</span></span></span><span class="vfrac "><span class="vn"><span class="filled">21</span></span><span class="vd"><span class="filled">30</span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><span class="mach"><span class="mt"><span class="mfill">×5</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×5</span></span></span><span class="vfrac "><span class="vn"><span class="filled">25</span></span><span class="vd"><span class="filled">30</span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">7</span><span class="vd">10</span></span><div class="tool-pick ops"><span class="tool-opt on">&lt;</span><span class="tool-opt">&gt;</span><span class="tool-opt">=</span></div><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span></span></div><p class="model-note">Count in 10s: 10, 20, 30. 6 does not fit into 10 or 20. It fits into 30, so the common denominator is 30, bigger than both. 21 thirtieths are less than 25&nbsp;thirtieths.</p></div></div><div class="f-body c-body model-row"><div class="f-given"><span class="vfrac "><span class="vn">5</span><span class="vd">7</span></span><span class="and">and</span><span class="vfrac "><span class="vn">9</span><span class="vd">14</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><span class="filled">14</span></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">7</span></span><span class="mach"><span class="mt"><span class="mfill">×2</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×2</span></span></span><span class="vfrac "><span class="vn"><span class="filled">10</span></span><span class="vd"><span class="filled">14</span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">9</span><span class="vd">14</span></span><span class="mach"><span class="mt"><span class="mfill">×1</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×1</span></span></span><span class="vfrac "><span class="vn"><span class="filled">9</span></span><span class="vd"><span class="filled">14</span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">7</span></span><div class="tool-pick ops"><span class="tool-opt">&lt;</span><span class="tool-opt on">&gt;</span><span class="tool-opt">=</span></div><span class="vfrac "><span class="vn">9</span><span class="vd">14</span></span></span></div><p class="model-note">Count in 14s: 7 fits into 14 straight away. <span class="vfrac "><span class="vn">9</span><span class="vd">14</span></span> already has 14, so its machine is ×&nbsp;1.</p></div></div></div>
+<div class="role-label">Your turn</div>
+<p class="lead"><span class="screen-only">Find the smallest common denominator. Type the machines and the new numerators. Then tap the&nbsp;sign.</span><span class="print-only">Find the smallest common denominator. Write the machines and the new numerators. Then circle the&nbsp;sign.</span></p>
+</div>
+<div class="q fq cq"><div class="q-top"><div class="q-num">1</div><div class="f-body c-body"><div class="f-given"><span class="vfrac "><span class="vn">4</span><span class="vd">5</span></span><span class="and">and</span><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="c1cd" data-label="1. 4/5 and 2/3: common denominator" aria-label="1. 4/5 and 2/3: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">4</span><span class="vd">5</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c1m1" data-label="1. 4/5 and 2/3: machine for 4/5" aria-label="1. 4/5 and 2/3: machine for 4/5" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c1m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c1n1" data-label="1. 4/5 and 2/3: new numerator for 4/5" aria-label="1. 4/5 and 2/3: new numerator for 4/5" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c1cd"></span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c1m2" data-label="1. 4/5 and 2/3: machine for 2/3" aria-label="1. 4/5 and 2/3: machine for 2/3" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c1m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c1n2" data-label="1. 4/5 and 2/3: new numerator for 2/3" aria-label="1. 4/5 and 2/3: new numerator for 2/3" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c1cd"></span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">4</span><span class="vd">5</span></span><div class="tool-pick ops" data-store="c1s" data-field="c1s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="c1s" data-label="1. 4/5 and 2/3: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span></span></div></div></div></div></div><div class="q fq cq"><div class="q-top"><div class="q-num">2</div><div class="f-body c-body"><div class="f-given"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><span class="and">and</span><span class="vfrac "><span class="vn">7</span><span class="vd">8</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="c2cd" data-label="2. 5/6 and 7/8: common denominator" aria-label="2. 5/6 and 7/8: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c2m1" data-label="2. 5/6 and 7/8: machine for 5/6" aria-label="2. 5/6 and 7/8: machine for 5/6" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c2m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c2n1" data-label="2. 5/6 and 7/8: new numerator for 5/6" aria-label="2. 5/6 and 7/8: new numerator for 5/6" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c2cd"></span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">7</span><span class="vd">8</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c2m2" data-label="2. 5/6 and 7/8: machine for 7/8" aria-label="2. 5/6 and 7/8: machine for 7/8" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c2m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c2n2" data-label="2. 5/6 and 7/8: new numerator for 7/8" aria-label="2. 5/6 and 7/8: new numerator for 7/8" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c2cd"></span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><div class="tool-pick ops" data-store="c2s" data-field="c2s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="c2s" data-label="2. 5/6 and 7/8: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">7</span><span class="vd">8</span></span></span></div></div></div></div></div><div class="q fq cq"><div class="q-top"><div class="q-num">3</div><div class="f-body c-body"><div class="f-given"><span class="vfrac "><span class="vn">1</span><span class="vd">4</span></span><span class="and">and</span><span class="vfrac "><span class="vn">3</span><span class="vd">10</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="c3cd" data-label="3. 1/4 and 3/10: common denominator" aria-label="3. 1/4 and 3/10: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">1</span><span class="vd">4</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c3m1" data-label="3. 1/4 and 3/10: machine for 1/4" aria-label="3. 1/4 and 3/10: machine for 1/4" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c3m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c3n1" data-label="3. 1/4 and 3/10: new numerator for 1/4" aria-label="3. 1/4 and 3/10: new numerator for 1/4" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c3cd"></span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">3</span><span class="vd">10</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c3m2" data-label="3. 1/4 and 3/10: machine for 3/10" aria-label="3. 1/4 and 3/10: machine for 3/10" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c3m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c3n2" data-label="3. 1/4 and 3/10: new numerator for 3/10" aria-label="3. 1/4 and 3/10: new numerator for 3/10" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c3cd"></span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">1</span><span class="vd">4</span></span><div class="tool-pick ops" data-store="c3s" data-field="c3s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="c3s" data-label="3. 1/4 and 3/10: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">3</span><span class="vd">10</span></span></span></div></div></div></div></div><div class="q fq cq"><div class="q-top"><div class="q-num">4</div><div class="f-body c-body"><div class="f-given"><span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span><span class="and">and</span><span class="vfrac "><span class="vn">1</span><span class="vd">6</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="c4cd" data-label="4. 2/9 and 1/6: common denominator" aria-label="4. 2/9 and 1/6: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c4m1" data-label="4. 2/9 and 1/6: machine for 2/9" aria-label="4. 2/9 and 1/6: machine for 2/9" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c4m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c4n1" data-label="4. 2/9 and 1/6: new numerator for 2/9" aria-label="4. 2/9 and 1/6: new numerator for 2/9" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c4cd"></span></span></span></span><span class="frow"><span class="vfrac "><span class="vn">1</span><span class="vd">6</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="c4m2" data-label="4. 2/9 and 1/6: machine for 1/6" aria-label="4. 2/9 and 1/6: machine for 1/6" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="c4m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="c4n2" data-label="4. 2/9 and 1/6: new numerator for 1/6" aria-label="4. 2/9 and 1/6: new numerator for 1/6" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="c4cd"></span></span></span></span></span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span><div class="tool-pick ops" data-store="c4s" data-field="c4s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="c4s" data-label="4. 2/9 and 1/6: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">1</span><span class="vd">6</span></span></span></div></div></div></div></div>
+</div>
+
+<div class="section maths method">
+<div class="sec-head"><span class="subj">Maths</span><span class="note">Do I need to convert?</span></div>
+<div class="task">
+<div class="task-label">Remember</div>
+<div class="remember"><p><b>Same denominators:</b> more parts wins. <b>Same numerators:</b> the bigger denominator cuts smaller pieces, so it is less. Neither the same: <b>convert</b>&nbsp;first.</p></div>
+<div class="model"><p class="ex-title">Worked example</p><div class="f-body model-row"><div class="f-given"><span class="vfrac "><span class="vn">2</span><span class="vd">7</span></span><span class="and">and</span><span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span></div><div class="f-steps"><div class="step"><span class="lab">Method</span><div class="tool-pick meth"><span class="tool-opt">same denominators</span><span class="tool-opt on">same numerators</span><span class="tool-opt">convert</span></div></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">2</span><span class="vd">7</span></span><div class="tool-pick ops"><span class="tool-opt">&lt;</span><span class="tool-opt on">&gt;</span><span class="tool-opt">=</span></div><span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span></span></div><p class="model-note">Both have 2 pieces. Ninths are smaller than sevenths, so <span class="vfrac "><span class="vn">2</span><span class="vd">9</span></span> is less. No converting&nbsp;needed.</p></div></div></div>
+<div class="role-label">Your turn</div>
+<p class="lead"><span class="screen-only">Tap the method. Then tap the&nbsp;sign.</span><span class="print-only">Circle the method. Then circle the&nbsp;sign.</span></p>
+</div>
+<div class="q fq hq"><div class="q-top"><div class="q-num">1</div><div class="f-body"><div class="f-given"><span class="vfrac "><span class="vn">3</span><span class="vd">7</span></span><span class="and">and</span><span class="vfrac "><span class="vn">3</span><span class="vd">5</span></span></div><div class="f-steps"><div class="step"><span class="lab">Method</span><div class="tool-pick meth" data-store="h1m" data-field="h1m"><button type="button" class="tool-opt" data-v="same denominators">same denominators</button><button type="button" class="tool-opt" data-v="same numerators">same numerators</button><button type="button" class="tool-opt" data-v="convert">convert</button></div><div class="store"><select data-k="h1m" data-label="1. 3/7 and 3/5: method" tabindex="-1" class="hw-field"><option value=""></option><option value="same denominators">same denominators</option><option value="same numerators">same numerators</option><option value="convert">convert</option></select></div></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">3</span><span class="vd">7</span></span><div class="tool-pick ops" data-store="h1s" data-field="h1s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="h1s" data-label="1. 3/7 and 3/5: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">3</span><span class="vd">5</span></span></span></div></div></div></div></div><div class="q fq hq"><div class="q-top"><div class="q-num">2</div><div class="f-body"><div class="f-given"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><span class="and">and</span><span class="vfrac "><span class="vn">7</span><span class="vd">12</span></span></div><div class="f-steps"><div class="step"><span class="lab">Method</span><div class="tool-pick meth" data-store="h2m" data-field="h2m"><button type="button" class="tool-opt" data-v="same denominators">same denominators</button><button type="button" class="tool-opt" data-v="same numerators">same numerators</button><button type="button" class="tool-opt" data-v="convert">convert</button></div><div class="store"><select data-k="h2m" data-label="2. 5/6 and 7/12: method" tabindex="-1" class="hw-field"><option value=""></option><option value="same denominators">same denominators</option><option value="same numerators">same numerators</option><option value="convert">convert</option></select></div></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">6</span></span><div class="tool-pick ops" data-store="h2s" data-field="h2s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="h2s" data-label="2. 5/6 and 7/12: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">7</span><span class="vd">12</span></span></span></div></div></div></div></div><div class="q fq hq"><div class="q-top"><div class="q-num">3</div><div class="f-body"><div class="f-given"><span class="vfrac "><span class="vn">5</span><span class="vd">9</span></span><span class="and">and</span><span class="vfrac "><span class="vn">4</span><span class="vd">9</span></span></div><div class="f-steps"><div class="step"><span class="lab">Method</span><div class="tool-pick meth" data-store="h3m" data-field="h3m"><button type="button" class="tool-opt" data-v="same denominators">same denominators</button><button type="button" class="tool-opt" data-v="same numerators">same numerators</button><button type="button" class="tool-opt" data-v="convert">convert</button></div><div class="store"><select data-k="h3m" data-label="3. 5/9 and 4/9: method" tabindex="-1" class="hw-field"><option value=""></option><option value="same denominators">same denominators</option><option value="same numerators">same numerators</option><option value="convert">convert</option></select></div></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">5</span><span class="vd">9</span></span><div class="tool-pick ops" data-store="h3s" data-field="h3s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="h3s" data-label="3. 5/9 and 4/9: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">4</span><span class="vd">9</span></span></span></div></div></div></div></div><div class="q fq hq"><div class="q-top"><div class="q-num">4</div><div class="f-body"><div class="f-given"><span class="vfrac "><span class="vn">7</span><span class="vd">10</span></span><span class="and">and</span><span class="vfrac "><span class="vn">7</span><span class="vd">8</span></span></div><div class="f-steps"><div class="step"><span class="lab">Method</span><div class="tool-pick meth" data-store="h4m" data-field="h4m"><button type="button" class="tool-opt" data-v="same denominators">same denominators</button><button type="button" class="tool-opt" data-v="same numerators">same numerators</button><button type="button" class="tool-opt" data-v="convert">convert</button></div><div class="store"><select data-k="h4m" data-label="4. 7/10 and 7/8: method" tabindex="-1" class="hw-field"><option value=""></option><option value="same denominators">same denominators</option><option value="same numerators">same numerators</option><option value="convert">convert</option></select></div></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">7</span><span class="vd">10</span></span><div class="tool-pick ops" data-store="h4s" data-field="h4s"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="&gt;">&gt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="h4s" data-label="4. 7/10 and 7/8: sign" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="&gt;">&gt;</option><option value="=">=</option></select></div><span class="vfrac "><span class="vn">7</span><span class="vd">8</span></span></span></div></div></div></div></div>
+</div>
+
+<div class="section maths order">
+<div class="sec-head"><span class="subj">Maths</span><span class="note">Put them in order</span></div>
+<div class="task">
+<div class="task-label">Remember</div>
+<div class="remember"><p>Count up in the biggest denominator until ALL three denominators fit: that is the smallest common denominator. Convert all three. Then order the numerators, smallest first. Two the same? They are equal: put <b>=</b> between&nbsp;them.</p></div>
+<div class="model"><p class="ex-title">Worked example</p><div class="o-body model-row"><div class="f-given o-given"><span class="olet">A</span><span class="vfrac "><span class="vn">1</span><span class="vd">2</span></span><span class="olet">B</span><span class="vfrac "><span class="vn">2</span><span class="vd">5</span></span><span class="olet">C</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><span class="filled">20</span></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="olet">A</span><span class="vfrac "><span class="vn">1</span><span class="vd">2</span></span><span class="mach"><span class="mt"><span class="mfill">×10</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×10</span></span></span><span class="vfrac "><span class="vn"><span class="filled">10</span></span><span class="vd"><span class="filled">20</span></span></span></span><span class="frow"><span class="olet">B</span><span class="vfrac "><span class="vn">2</span><span class="vd">5</span></span><span class="mach"><span class="mt"><span class="mfill">×4</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×4</span></span></span><span class="vfrac "><span class="vn"><span class="filled">8</span></span><span class="vd"><span class="filled">20</span></span></span></span><span class="frow"><span class="olet">C</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span><span class="mach"><span class="mt"><span class="mfill">×5</span></span><span class="marr">=</span><span class="mb"><span class="mfill">×5</span></span></span><span class="vfrac "><span class="vn"><span class="filled">15</span></span><span class="vd"><span class="filled">20</span></span></span></span></span></div><div class="step so"><span class="lab">Smallest first</span><span class="oline"><div class="tool-pick lets"><span class="tool-opt">A</span><span class="tool-opt on">B</span><span class="tool-opt">C</span></div><div class="tool-pick ops sm"><span class="tool-opt on">&lt;</span><span class="tool-opt">=</span></div><div class="tool-pick lets"><span class="tool-opt on">A</span><span class="tool-opt">B</span><span class="tool-opt">C</span></div><div class="tool-pick ops sm"><span class="tool-opt on">&lt;</span><span class="tool-opt">=</span></div><div class="tool-pick lets"><span class="tool-opt">A</span><span class="tool-opt">B</span><span class="tool-opt on">C</span></div></span></div><p class="model-note">Count up in 5s: 5, 10, 15, 20. 2 and 4 both fit into 20, so 20 is the common denominator, bigger than all three. 8, 10, 15 twentieths: B, then A, then C. If two fractions land on the same numerator, put them next to each other with&nbsp;=.</p></div></div></div>
+<div class="role-label">Your turn</div>
+<p class="lead"><span class="screen-only">Find the smallest common denominator and convert all three. Then tap the letters in order, smallest first, and the signs between&nbsp;them.</span><span class="print-only">Find the smallest common denominator and convert all three. Then circle the letters in order, smallest first, and the signs between&nbsp;them.</span></p>
+</div>
+<div class="q fq oq"><div class="q-top"><div class="q-num">1</div><div class="o-body"><div class="f-given o-given"><span class="olet">A</span><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span><span class="olet">B</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span><span class="olet">C</span><span class="vfrac "><span class="vn">5</span><span class="vd">8</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="o1cd" data-label="1. order 2/3, 3/4, 5/8: common denominator" aria-label="1. order 2/3, 3/4, 5/8: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="olet">A</span><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o1m1" data-label="1. order 2/3, 3/4, 5/8: machine for A" aria-label="1. order 2/3, 3/4, 5/8: machine for A" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o1m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o1n1" data-label="1. order 2/3, 3/4, 5/8: new numerator for A" aria-label="1. order 2/3, 3/4, 5/8: new numerator for A" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o1cd"></span></span></span></span><span class="frow"><span class="olet">B</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o1m2" data-label="1. order 2/3, 3/4, 5/8: machine for B" aria-label="1. order 2/3, 3/4, 5/8: machine for B" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o1m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o1n2" data-label="1. order 2/3, 3/4, 5/8: new numerator for B" aria-label="1. order 2/3, 3/4, 5/8: new numerator for B" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o1cd"></span></span></span></span><span class="frow"><span class="olet">C</span><span class="vfrac "><span class="vn">5</span><span class="vd">8</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o1m3" data-label="1. order 2/3, 3/4, 5/8: machine for C" aria-label="1. order 2/3, 3/4, 5/8: machine for C" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o1m3"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o1n3" data-label="1. order 2/3, 3/4, 5/8: new numerator for C" aria-label="1. order 2/3, 3/4, 5/8: new numerator for C" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o1cd"></span></span></span></span></span></div><div class="step so"><span class="lab">Smallest first</span><span class="oline"><div class="tool-pick lets" data-store="o1p1" data-field="o1p1"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o1p1" data-label="1. order 2/3, 3/4, 5/8: place 1" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div><div class="tool-pick ops sm" data-store="o1s1" data-field="o1s1"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="o1s1" data-label="1. order 2/3, 3/4, 5/8: sign 1" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="=">=</option></select></div><div class="tool-pick lets" data-store="o1p2" data-field="o1p2"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o1p2" data-label="1. order 2/3, 3/4, 5/8: place 2" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div><div class="tool-pick ops sm" data-store="o1s2" data-field="o1s2"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="o1s2" data-label="1. order 2/3, 3/4, 5/8: sign 2" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="=">=</option></select></div><div class="tool-pick lets" data-store="o1p3" data-field="o1p3"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o1p3" data-label="1. order 2/3, 3/4, 5/8: place 3" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div></span></div></div></div></div></div><div class="q fq oq"><div class="q-top"><div class="q-num">2</div><div class="o-body"><div class="f-given o-given"><span class="olet">A</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span><span class="olet">B</span><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span><span class="olet">C</span><span class="vfrac "><span class="vn">9</span><span class="vd">12</span></span></div><div class="f-steps"><div class="step"><span class="lab">Common denominator</span><input class="hw-field num gapn" data-k="o2cd" data-label="2. order 3/4, 2/3, 9/12: common denominator" aria-label="2. order 3/4, 2/3, 9/12: common denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step"><span class="lab">Machines</span><span class="mrows"><span class="frow"><span class="olet">A</span><span class="vfrac "><span class="vn">3</span><span class="vd">4</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o2m1" data-label="2. order 3/4, 2/3, 9/12: machine for A" aria-label="2. order 3/4, 2/3, 9/12: machine for A" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o2m1"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o2n1" data-label="2. order 3/4, 2/3, 9/12: new numerator for A" aria-label="2. order 3/4, 2/3, 9/12: new numerator for A" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o2cd"></span></span></span></span><span class="frow"><span class="olet">B</span><span class="vfrac "><span class="vn">2</span><span class="vd">3</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o2m2" data-label="2. order 3/4, 2/3, 9/12: machine for B" aria-label="2. order 3/4, 2/3, 9/12: machine for B" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o2m2"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o2n2" data-label="2. order 3/4, 2/3, 9/12: new numerator for B" aria-label="2. order 3/4, 2/3, 9/12: new numerator for B" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o2cd"></span></span></span></span><span class="frow"><span class="olet">C</span><span class="vfrac "><span class="vn">9</span><span class="vd">12</span></span><span class="mach"><span class="mt"><span class="mop">×</span><input class="hw-field num gapn mi" data-k="o2m3" data-label="2. order 3/4, 2/3, 9/12: machine for C" aria-label="2. order 3/4, 2/3, 9/12: machine for C" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="marr">=</span><span class="mb"><span class="mop">×</span><span class="mirror" data-from="o2m3"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="o2n3" data-label="2. order 3/4, 2/3, 9/12: new numerator for C" aria-label="2. order 3/4, 2/3, 9/12: new numerator for C" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><span class="mirror" data-from="o2cd"></span></span></span></span></span></div><div class="step so"><span class="lab">Smallest first</span><span class="oline"><div class="tool-pick lets" data-store="o2p1" data-field="o2p1"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o2p1" data-label="2. order 3/4, 2/3, 9/12: place 1" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div><div class="tool-pick ops sm" data-store="o2s1" data-field="o2s1"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="o2s1" data-label="2. order 3/4, 2/3, 9/12: sign 1" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="=">=</option></select></div><div class="tool-pick lets" data-store="o2p2" data-field="o2p2"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o2p2" data-label="2. order 3/4, 2/3, 9/12: place 2" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div><div class="tool-pick ops sm" data-store="o2s2" data-field="o2s2"><button type="button" class="tool-opt" data-v="&lt;">&lt;</button><button type="button" class="tool-opt" data-v="=">=</button></div><div class="store"><select data-k="o2s2" data-label="2. order 3/4, 2/3, 9/12: sign 2" tabindex="-1" class="hw-field"><option value=""></option><option value="&lt;">&lt;</option><option value="=">=</option></select></div><div class="tool-pick lets" data-store="o2p3" data-field="o2p3"><button type="button" class="tool-opt" data-v="A">A</button><button type="button" class="tool-opt" data-v="B">B</button><button type="button" class="tool-opt" data-v="C">C</button></div><div class="store"><select data-k="o2p3" data-label="2. order 3/4, 2/3, 9/12: place 3" tabindex="-1" class="hw-field"><option value=""></option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div></span></div></div></div></div></div>
+</div>
+
+<div class="section maths simplify">
+<div class="sec-head"><span class="subj">Maths</span><span class="note">Simplify fully</span></div>
+<div class="task">
+<div class="task-label">Remember</div>
+<div class="remember"><p>Find the BIGGEST number that divides both the numerator and the denominator. <b>÷</b> both by it. Simplified fully means only 1 divides&nbsp;both.</p></div>
+<div class="model"><p class="ex-title">Worked example</p><div class="f-body model-row"><div class="f-given"><span class="lab big">Simplify fully</span><span class="vfrac "><span class="vn">30</span><span class="vd">36</span></span></div><div class="f-steps"><div class="step"><span class="lab">Both divide by</span><span class="filled">6</span></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">30</span><span class="vd">36</span></span><span class="mach"><span class="mt"><span class="mfill">÷6</span></span><span class="marr">=</span><span class="mb"><span class="mfill">÷6</span></span></span><span class="vfrac "><span class="vn"><span class="filled">5</span></span><span class="vd"><span class="filled">6</span></span></span></span></div><p class="model-note">2 and 3 divide both too, but <span class="vfrac "><span class="vn">15</span><span class="vd">18</span></span> and <span class="vfrac "><span class="vn">10</span><span class="vd">12</span></span> can still be divided. 6 is the biggest number that divides 30 and 36. After ÷&nbsp;6, only 1 divides both 5 and&nbsp;6.</p></div></div></div>
+<div class="role-label">Your turn</div>
+<p class="lead"><span class="screen-only">Type the biggest number both divide by and the simplified fraction. Then check: if something still divides both, go back and change your&nbsp;number.</span><span class="print-only">Write the biggest number both divide by and the simplified fraction. Then check: if something still divides both, go back and change your&nbsp;number.</span></p>
+</div>
+<div class="q fq sq"><div class="q-top"><div class="q-num">1</div><div class="f-body"><div class="f-given"><span class="lab big">Simplify fully</span><span class="vfrac "><span class="vn">18</span><span class="vd">24</span></span></div><div class="f-steps"><div class="step"><span class="lab">Both divide by</span><input class="hw-field num gapn" data-k="s1b" data-label="S1. simplify 18/24: both divide by" aria-label="S1. simplify 18/24: both divide by" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">18</span><span class="vd">24</span></span><span class="mach"><span class="mt"><span class="mop">÷</span><span class="mirror" data-from="s1b"></span></span><span class="marr">=</span><span class="mb"><span class="mop">÷</span><span class="mirror" data-from="s1b"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="s1n" data-label="S1. simplify 18/24: numerator" aria-label="S1. simplify 18/24: numerator" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><input class="hw-field num gapn fr-in" data-k="s1d" data-label="S1. simplify 18/24: denominator" aria-label="S1. simplify 18/24: denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></span></span></span></div><div class="step chk"><span class="lab">Can anything except 1 still divide both new numbers?</span><div class="tool-pick ops yn" data-store="s1c" data-field="s1c"><button type="button" class="tool-opt" data-v="yes">Yes</button><button type="button" class="tool-opt" data-v="no">No</button></div><div class="store"><select data-k="s1c" data-label="S1. simplify 18/24: anything except 1 still divides both?" tabindex="-1" class="hw-field"><option value=""></option><option value="yes">yes</option><option value="no">no</option></select></div></div></div></div></div></div><div class="q fq sq"><div class="q-top"><div class="q-num">2</div><div class="f-body"><div class="f-given"><span class="lab big">Simplify fully</span><span class="vfrac "><span class="vn">20</span><span class="vd">28</span></span></div><div class="f-steps"><div class="step"><span class="lab">Both divide by</span><input class="hw-field num gapn" data-k="s2b" data-label="S2. simplify 20/28: both divide by" aria-label="S2. simplify 20/28: both divide by" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">20</span><span class="vd">28</span></span><span class="mach"><span class="mt"><span class="mop">÷</span><span class="mirror" data-from="s2b"></span></span><span class="marr">=</span><span class="mb"><span class="mop">÷</span><span class="mirror" data-from="s2b"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="s2n" data-label="S2. simplify 20/28: numerator" aria-label="S2. simplify 20/28: numerator" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><input class="hw-field num gapn fr-in" data-k="s2d" data-label="S2. simplify 20/28: denominator" aria-label="S2. simplify 20/28: denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></span></span></span></div><div class="step chk"><span class="lab">Can anything except 1 still divide both new numbers?</span><div class="tool-pick ops yn" data-store="s2c" data-field="s2c"><button type="button" class="tool-opt" data-v="yes">Yes</button><button type="button" class="tool-opt" data-v="no">No</button></div><div class="store"><select data-k="s2c" data-label="S2. simplify 20/28: anything except 1 still divides both?" tabindex="-1" class="hw-field"><option value=""></option><option value="yes">yes</option><option value="no">no</option></select></div></div></div></div></div></div><div class="q fq sq"><div class="q-top"><div class="q-num">3</div><div class="f-body"><div class="f-given"><span class="lab big">Simplify fully</span><span class="vfrac "><span class="vn">16</span><span class="vd">40</span></span></div><div class="f-steps"><div class="step"><span class="lab">Both divide by</span><input class="hw-field num gapn" data-k="s3b" data-label="S3. simplify 16/40: both divide by" aria-label="S3. simplify 16/40: both divide by" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">16</span><span class="vd">40</span></span><span class="mach"><span class="mt"><span class="mop">÷</span><span class="mirror" data-from="s3b"></span></span><span class="marr">=</span><span class="mb"><span class="mop">÷</span><span class="mirror" data-from="s3b"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="s3n" data-label="S3. simplify 16/40: numerator" aria-label="S3. simplify 16/40: numerator" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><input class="hw-field num gapn fr-in" data-k="s3d" data-label="S3. simplify 16/40: denominator" aria-label="S3. simplify 16/40: denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></span></span></span></div><div class="step chk"><span class="lab">Can anything except 1 still divide both new numbers?</span><div class="tool-pick ops yn" data-store="s3c" data-field="s3c"><button type="button" class="tool-opt" data-v="yes">Yes</button><button type="button" class="tool-opt" data-v="no">No</button></div><div class="store"><select data-k="s3c" data-label="S3. simplify 16/40: anything except 1 still divides both?" tabindex="-1" class="hw-field"><option value=""></option><option value="yes">yes</option><option value="no">no</option></select></div></div></div></div></div></div><div class="q fq sq"><div class="q-top"><div class="q-num">4</div><div class="f-body"><div class="f-given"><span class="lab big">Simplify fully</span><span class="vfrac "><span class="vn">24</span><span class="vd">30</span></span></div><div class="f-steps"><div class="step"><span class="lab">Both divide by</span><input class="hw-field num gapn" data-k="s4b" data-label="S4. simplify 24/30: both divide by" aria-label="S4. simplify 24/30: both divide by" autocomplete="off" inputmode="numeric" spellcheck="false"></div><div class="step so"><span class="lab">So</span><span class="frow"><span class="vfrac "><span class="vn">24</span><span class="vd">30</span></span><span class="mach"><span class="mt"><span class="mop">÷</span><span class="mirror" data-from="s4b"></span></span><span class="marr">=</span><span class="mb"><span class="mop">÷</span><span class="mirror" data-from="s4b"></span></span></span><span class="vfrac "><span class="vn"><input class="hw-field num gapn fr-in" data-k="s4n" data-label="S4. simplify 24/30: numerator" aria-label="S4. simplify 24/30: numerator" autocomplete="off" inputmode="numeric" spellcheck="false"></span><span class="vd"><input class="hw-field num gapn fr-in" data-k="s4d" data-label="S4. simplify 24/30: denominator" aria-label="S4. simplify 24/30: denominator" autocomplete="off" inputmode="numeric" spellcheck="false"></span></span></span></div><div class="step chk"><span class="lab">Can anything except 1 still divide both new numbers?</span><div class="tool-pick ops yn" data-store="s4c" data-field="s4c"><button type="button" class="tool-opt" data-v="yes">Yes</button><button type="button" class="tool-opt" data-v="no">No</button></div><div class="store"><select data-k="s4c" data-label="S4. simplify 24/30: anything except 1 still divides both?" tabindex="-1" class="hw-field"><option value=""></option><option value="yes">yes</option><option value="no">no</option></select></div></div></div></div></div></div>
+</div>
+
+<div class="section vr">
+<div class="sec-head"><span class="subj">Non-verbal reasoning</span><span class="note">Find the figure like the first three</span></div>
+<div class="task">
+<div class="task-label">Remember</div>
+<div class="remember"><p>Check EVERY feature the first three share: how many sides, which shape is in front, the shading, which way it faces, where things sit. The answer matches all of them, even if it looks&nbsp;different.</p></div>
+<div class="model"><p class="ex-title">Worked example</p>
+<div class="fig-row"><span class="lab">Like these</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#ffffff" stroke="#1f2d27" stroke-width="3"/><circle cx="40" cy="60" r="11" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="75.5,26.5 75.5,77.5 24.5,77.5 24.5,26.5" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="65.1,36.9 65.1,51.1 50.9,51.1 50.9,36.9" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,23.2 81.2,77.2 18.8,77.2" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="50.0,52.0 58.7,67.0 41.3,67.0" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div>
+<div class="tool-pick figpick still"><span class="tool-opt"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,16.0 84.2,40.9 71.2,81.1 28.8,81.1 15.8,40.9" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="57.8,48.2 57.8,63.8 42.2,63.8 42.2,48.2" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="tool-opt"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="68.0,52.0 54.0,76.2 26.0,76.2 12.0,52.0 26.0,27.8 54.0,27.8" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="93.0,52.0 87.5,61.5 76.5,61.5 71.0,52.0 76.5,42.5 87.5,42.5" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="tool-opt on"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,16.0 84.2,40.9 71.2,81.1 28.8,81.1 15.8,40.9" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="56.0,47.0 66.5,54.6 62.5,66.9 49.5,66.9 45.5,54.6" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></span></div>
+<p class="model-note">All three: a small copy of the big shape sits INSIDE it. a) has the wrong small shape, b) has it outside. Only c) has&nbsp;both.</p></div>
+<div class="role-label">Your turn</div>
+<p class="lead"><span class="screen-only">Which figure follows the same rule as the first&nbsp;three?</span><span class="print-only">Circle the figure that follows the same rule as the first&nbsp;three.</span></p>
+</div>
+<div class="q vq"><div class="q-top"><div class="q-num">1</div><div class="vq-body"><div class="fig-row"><span class="lab">Examples</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="40.0,36.4 63.4,76.9 16.6,76.9" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="77.8,29.2 77.8,58.8 48.2,58.8 48.2,29.2" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="76.8,37.2 76.8,76.8 37.2,76.8 37.2,37.2" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="39.0,22.0 57.1,35.1 50.2,56.4 27.8,56.4 20.9,35.1" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="66.0,14.8 86.8,50.8 45.2,50.8" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="67.0,60.0 53.5,83.4 26.5,83.4 13.0,60.0 26.5,36.6 53.5,36.6" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div></div><p class="choice-prompt">Choose one</p><div class="tool-pick figpick" data-store="n1" data-field="n1"><button type="button" class="tool-opt" data-v="a"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="42.0,29.0 67.7,47.7 57.9,77.8 26.1,77.8 16.3,47.7" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="77.1,26.9 77.1,55.1 48.9,55.1 48.9,26.9" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="b"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="57.7,38.3 57.7,73.7 22.3,73.7 22.3,38.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="85.0,43.0 73.0,63.8 49.0,63.8 37.0,43.0 49.0,22.2 73.0,22.2" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="c"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="61.0,39.0 82.7,76.5 39.3,76.5" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="41.0,18.0 64.8,35.3 55.7,63.2 26.3,63.2 17.2,35.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="d"><span class="fig-let">d)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="27.0,36.8 43.5,65.3 10.5,65.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="93.0,50.0 82.5,68.2 61.5,68.2 51.0,50.0 61.5,31.8 82.5,31.8" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="e"><span class="fig-let">e)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="85.0,56.0 71.5,79.4 44.5,79.4 31.0,56.0 44.5,32.6 71.5,32.6" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="40.0,21.6 59.9,56.1 20.1,56.1" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button></div><div class="store"><select data-k="n1" data-label="N1. The figure most like the first three" tabindex="-1" class="hw-field"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select></div></div></div></div><div class="q vq"><div class="q-top"><div class="q-num">2</div><div class="vq-body"><div class="fig-row"><span class="lab">Examples</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30.0,48.0 47.3,78.0 12.7,78.0" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="68.0,14.0 88.9,29.2 80.9,53.8 55.1,53.8 47.1,29.2" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="42.0,20.0 42.0,44.0 18.0,44.0 18.0,20.0" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="81.6,50.4 81.6,81.6 50.4,81.6 50.4,50.4" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="34.0,15.0 55.9,30.9 47.5,56.6 20.5,56.6 12.1,30.9" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="72.0,57.2 85.9,81.2 58.1,81.2" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div></div><p class="choice-prompt">Choose one</p><div class="tool-pick figpick" data-store="n2" data-field="n2"><button type="button" class="tool-opt" data-v="a"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="53.0,66.0 33.0,86.0 13.0,66.0 33.0,46.0" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="80.0,20.0 80.0,44.0 56.0,44.0 56.0,20.0" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="b"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30.0,20.8 46.5,49.3 13.5,49.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="88.0,64.0 77.0,83.1 55.0,83.1 44.0,64.0 55.0,44.9 77.0,44.9" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="c"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="81.4,63.0 63.0,81.4 37.0,81.4 18.6,63.0 18.6,37.0 37.0,18.6 63.0,18.6 81.4,37.0" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="d"><span class="fig-let">d)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="42.7,53.3 42.7,78.7 17.3,78.7 17.3,53.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="68.0,13.0 88.0,27.5 80.3,51.0 55.7,51.0 48.0,27.5" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="e"><span class="fig-let">e)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="32.0,20.0 49.3,50.0 14.7,50.0" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="81.4,50.6 81.4,77.4 54.6,77.4 54.6,50.6" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button></div><div class="store"><select data-k="n2" data-label="N2. The figure most like the first three" tabindex="-1" class="hw-field"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select></div></div></div></div><div class="q vq"><div class="q-top"><div class="q-num">3</div><div class="vq-body"><div class="fig-row"><span class="lab">Examples</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="67.7,32.3 67.7,67.7 32.3,67.7 32.3,32.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="11" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><circle cx="50" cy="89" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><polygon points="11.0,42.8 18.8,56.3 3.2,56.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="89.0,42.8 96.8,56.3 81.2,56.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="25" fill="#ffffff" stroke="#1f2d27" stroke-width="3"/><polygon points="55.7,5.3 55.7,16.7 44.3,16.7 44.3,5.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="55.7,83.3 55.7,94.7 44.3,94.7 44.3,83.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><circle cx="11" cy="50" r="8" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4"/><circle cx="89" cy="50" r="8" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="75.0,50.0 62.5,71.7 37.5,71.7 25.0,50.0 37.5,28.3 62.5,28.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="50.0,3.8 57.8,17.3 42.2,17.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="50.0,81.8 57.8,95.3 42.2,95.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16.7,44.3 16.7,55.7 5.3,55.7 5.3,44.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="94.7,44.3 94.7,55.7 83.3,55.7 83.3,44.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></div></div><p class="choice-prompt">Choose one</p><div class="tool-pick figpick" data-store="n3" data-field="n3"><button type="button" class="tool-opt" data-v="a"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="67.7,32.3 67.7,67.7 32.3,67.7 32.3,32.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="11" r="8" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4"/><polygon points="50.0,81.8 57.8,95.3 42.2,95.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="11.0,42.8 18.8,56.3 3.2,56.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><circle cx="89" cy="50" r="8" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.4"/></svg></button><button type="button" class="tool-opt" data-v="b"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="25" fill="#ffffff" stroke="#1f2d27" stroke-width="3"/><polygon points="55.7,5.3 55.7,16.7 44.3,16.7 44.3,5.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="55.7,83.3 55.7,94.7 44.3,94.7 44.3,83.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16.7,44.3 16.7,55.7 5.3,55.7 5.3,44.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="89.0,42.8 96.8,56.3 81.2,56.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="c"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="75.0,50.0 62.5,71.7 37.5,71.7 25.0,50.0 37.5,28.3 62.5,28.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="11" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><circle cx="50" cy="89" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/></svg></button><button type="button" class="tool-opt" data-v="d"><span class="fig-let">d)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="67.7,32.3 67.7,67.7 32.3,67.7 32.3,32.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="55.7,5.3 55.7,16.7 44.3,16.7 44.3,5.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="55.7,83.3 55.7,94.7 44.3,94.7 44.3,83.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><circle cx="11" cy="50" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><polygon points="89.0,42.8 96.8,56.3 81.2,56.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="e"><span class="fig-let">e)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,27.0 73.8,44.3 64.7,72.2 35.3,72.2 26.2,44.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="11" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><circle cx="50" cy="89" r="8" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4"/><polygon points="16.7,44.3 16.7,55.7 5.3,55.7 5.3,44.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/><polygon points="94.7,44.3 94.7,55.7 83.3,55.7 83.3,44.3" fill="#ffffff" stroke="#1f2d27" stroke-width="2.4" stroke-linejoin="round"/></svg></button></div><div class="store"><select data-k="n3" data-label="N3. The figure most like the first three" tabindex="-1" class="hw-field"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select></div></div></div></div><div class="q vq"><div class="q-top"><div class="q-num">4</div><div class="vq-body"><div class="fig-row"><span class="lab">Examples</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="58.0,38.2 80.5,77.2 35.5,77.2" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="53.4,27.6 53.4,54.4 26.6,54.4 26.6,27.6" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="40.0,32.0 63.8,49.3 54.7,77.2 25.3,77.2 16.2,49.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="84.0,44.0 73.0,63.1 51.0,63.1 40.0,44.0 51.0,24.9 73.0,24.9" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="76.4,25.6 76.4,52.4 49.6,52.4 49.6,25.6" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="42.0,29.0 68.6,48.3 58.5,79.7 25.5,79.7 15.4,48.3" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></div></div><p class="choice-prompt">Choose one</p><div class="tool-pick figpick" data-store="n4" data-field="n4"><button type="button" class="tool-opt" data-v="a"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="56.6,26.4 56.6,57.6 25.4,57.6 25.4,26.4" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="60.0,40.8 80.8,76.8 39.2,76.8" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="b"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="77.6,42.4 77.6,73.6 46.4,73.6 46.4,42.4" fill="#1f2d27" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="65.0,42.0 52.5,63.7 27.5,63.7 15.0,42.0 27.5,20.3 52.5,20.3" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="c"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="66.0,56.0 53.0,78.5 27.0,78.5 14.0,56.0 27.0,33.5 53.0,33.5" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="62.0,20.0 82.9,35.2 74.9,59.8 49.1,59.8 41.1,35.2" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="d"><span class="fig-let">d)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="60.0,20.8 80.8,56.8 39.2,56.8" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="55.6,42.4 55.6,73.6 24.4,73.6 24.4,42.4" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button><button type="button" class="tool-opt" data-v="e"><span class="fig-let">e)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><polygon points="58.0,32.0 81.8,49.3 72.7,77.2 43.3,77.2 34.2,49.3" fill="#ffffff" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/><polygon points="41.0,20.0 61.0,34.5 53.3,58.0 28.7,58.0 21.0,34.5" fill="#9aa3a0" stroke="#1f2d27" stroke-width="3" stroke-linejoin="round"/></svg></button></div><div class="store"><select data-k="n4" data-label="N4. The figure most like the first three" tabindex="-1" class="hw-field"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select></div></div></div></div><div class="q vq"><div class="q-top"><div class="q-num">5</div><div class="vq-body"><div class="fig-row"><span class="lab">Examples</span><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="42.5" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="33.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="52.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="23.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="42.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="61.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="12" y="41" width="15" height="15" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.6"/><rect x="31" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="12" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="31" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="50" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></div><div class="fig-ex"><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="73" y="14" width="15" height="15" fill="#1f2d27" stroke="#1f2d27" stroke-width="2.6"/><rect x="54" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="73" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="35" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="54" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="73" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></div></div><p class="choice-prompt">Choose one</p><div class="tool-pick figpick" data-store="n5" data-field="n5"><button type="button" class="tool-opt" data-v="a"><span class="fig-let">a)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="23.5" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="42.5" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="61.5" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="33.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="52.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="42.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></button><button type="button" class="tool-opt" data-v="b"><span class="fig-let">b)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.0" cy="21.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><circle cx="40.5" cy="48.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><circle cx="59.5" cy="48.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><circle cx="31.0" cy="75.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><circle cx="50.0" cy="75.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><circle cx="69.0" cy="75.5" r="7.5" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></button><button type="button" class="tool-opt" data-v="c"><span class="fig-let">c)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="12" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="31" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="12" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="31" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="50" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="69" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></button><button type="button" class="tool-opt" data-v="d"><span class="fig-let">d)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="42.5" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="33.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="52.0" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="23.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="42.5" y="68" width="15" height="15" fill="#9aa3a0" stroke="#1f2d27" stroke-width="2.6"/><rect x="61.5" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></button><button type="button" class="tool-opt" data-v="e"><span class="fig-let">e)</span><svg class="fig" viewBox="0 0 100 100" aria-hidden="true"><rect x="73" y="14" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="54" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="73" y="41" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="54" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/><rect x="73" y="68" width="15" height="15" fill="#ffffff" stroke="#1f2d27" stroke-width="2.6"/></svg></button></div><div class="store"><select data-k="n5" data-label="N5. The figure most like the first three" tabindex="-1" class="hw-field"><option value=""></option><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option></select></div></div></div></div>
+</div>
+
+<script>
+/* An empty menu prints as words to circle; a chosen one prints as it is. */
+(function () {
+  function sync() {
+    document.querySelectorAll('.choice-wrap').forEach(function (w) {
+      var s = w.querySelector('select'); w.classList.toggle('is-empty', !(s && s.value));
+    });
+  }
+  document.addEventListener('change', sync, true);
+  window.addEventListener('beforeprint', sync);
+  window.addEventListener('load', function () { sync(); setTimeout(sync, 500); setTimeout(sync, 1500); });
+  sync();
+})();
+
+/* Number boxes: Clara may write k for a whole number of thousands (Dasha, 24 Oct 2026).
+   Decimals are left exactly as typed. */
+(function () {
+  function tidy(el) {
+    var v = String(el.value || '').trim();
+    var m = v.match(/^(\d+)\s*k$/i);
+    if (m) v = (parseInt(m[1], 10) * 1000).toLocaleString('en-GB');
+    if (v !== el.value) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+  document.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('num')) tidy(e.target); }, true);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.hw-send')) [].forEach.call(document.querySelectorAll('input.num'), tidy);
+  }, true);
+})();
+
+function claraStore(k) { return document.querySelector(".store [data-k='" + k + "']"); }
+function claraSet(s, v) {
+  if (!s || s.value === v) return;
+  s.value = v;
+  s.dispatchEvent(new Event('input', { bubbles: true }));
+  s.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+/* One-choice buttons (direction, columns, Ben): tap to choose, tap again to clear. The answer lives in a
+   hidden select (data-k), so hw.js saves, restores, sends and marks it on the data-field twin. */
+(function () {
+  function init() {
+    document.querySelectorAll('.tool-pick[data-store]').forEach(function (g) {
+      var s = claraStore(g.dataset.store); if (!s) return;
+      var btns = [].slice.call(g.querySelectorAll('.tool-opt'));
+      function paint() { btns.forEach(function (b) { var on = s.value === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+      paint(); s.addEventListener('change', paint);
+      btns.forEach(function (b) { b.addEventListener('click', function () { claraSet(s, s.value === b.dataset.v ? '' : b.dataset.v); paint(); }); });
+    });
+  }
+  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+})();
+
+/* Odd ones out: tap exactly two words. Both are kept in a hidden input as «word, word»
+   (key type set, any order). A third tap does nothing and shows a short note. */
+(function () {
+  function init() {
+    document.querySelectorAll('.word-pick[data-store]').forEach(function (g) {
+      var s = claraStore(g.dataset.store); if (!s) return;
+      var btns = [].slice.call(g.querySelectorAll('.word-opt'));
+      var hint = g.parentNode.querySelector('.word-hint');
+      function chosen() { return String(s.value || '').split(',').map(function (x) { return x.trim(); }).filter(String); }
+      function paint() {
+        var c = chosen();
+        btns.forEach(function (b) { var on = c.indexOf(b.dataset.v) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      }
+      paint(); s.addEventListener('change', paint);
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var c = chosen(), i = c.indexOf(b.dataset.v);
+          if (i >= 0) c.splice(i, 1);
+          else if (c.length >= 2) { if (hint) { hint.hidden = false; setTimeout(function () { hint.hidden = true; }, 2600); } return; }
+          else c.push(b.dataset.v);
+          var order = btns.map(function (x) { return x.dataset.v; });
+          c.sort(function (a, z) { return order.indexOf(a) - order.indexOf(z); });
+          if (hint) hint.hidden = true;
+          claraSet(s, c.join(', ')); paint();
+        });
+      });
+    });
+  }
+  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
+})();
+
+/* Mirrors (Dasha, 1 Nov 2026): her own earlier entry appears, read-only, in the next step, and her typed
+   answer appears in the place-value chart lined up on the point. They follow edits and clearing, and
+   never show the right answer. */
+(function () {
+  function digits(v) {
+    v = String(v || '').replace(/[\s,]/g, '');
+    var m = v.match(/^(\d+)k$/i); if (m) v = String(parseInt(m[1], 10) * 1000);
+    if (!/^\d*\.?\d*$/.test(v) || !/\d/.test(v)) return null;
+    var p = v.split('.'), w = p[0] || '', f = p[1] || '';
+    if (w.length > 5 || f.length > 3) return null;
+    var cells = ['', '', '', '', '', '', '', ''];
+    for (var i = 0; i < w.length; i++) cells[4 - i] = w.charAt(w.length - 1 - i);
+    for (var j = 0; j < f.length; j++) cells[5 + j] = f.charAt(j);
+    return cells;
+  }
+  function upd() {
+    document.querySelectorAll('.mirror[data-from]').forEach(function (m) {
+      var src = document.querySelector("[data-k='" + m.dataset.from + "']");
+      m.textContent = src ? String(src.value || '').trim() : '';
+    });
+    document.querySelectorAll('.pv-row[data-from]').forEach(function (r) {
+      var src = document.querySelector("input[data-k='" + r.dataset.from + "']");
+      var d = src ? digits(src.value) : null;
+      r.querySelectorAll('.c').forEach(function (c, i) {
+        var dot = c.querySelector('.pt');
+        c.textContent = d ? d[i] : '';
+        if (dot) c.appendChild(dot);
+      });
+    });
+  }
+  document.addEventListener('input', upd, true);
+  document.addEventListener('change', upd, true);
+  window.addEventListener('beforeprint', upd);
+  window.addEventListener('load', function () { upd(); setTimeout(upd, 500); setTimeout(upd, 1500); });
+  upd();
+})();
+</script>
+
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJjMWNkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTUifSwgImMxbTEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIzIn0sICJjMW4xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTIifSwgImMxbTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI1In0sICJjMW4yIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTAifSwgImMxcyI6IHsidCI6ICJleGFjdCIsICJhIjogIj4ifSwgImMyY2QiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyNCJ9LCAiYzJtMSI6IHsidCI6ICJleGFjdCIsICJhIjogIjQifSwgImMybjEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyMCJ9LCAiYzJtMiI6IHsidCI6ICJleGFjdCIsICJhIjogIjMifSwgImMybjIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyMSJ9LCAiYzJzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiPCJ9LCAiYzNjZCI6IHsidCI6ICJleGFjdCIsICJhIjogIjIwIn0sICJjM20xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNSJ9LCAiYzNuMSI6IHsidCI6ICJleGFjdCIsICJhIjogIjUifSwgImMzbTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyIn0sICJjM24yIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNiJ9LCAiYzNzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiPCJ9LCAiYzRjZCI6IHsidCI6ICJleGFjdCIsICJhIjogIjE4In0sICJjNG0xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMiJ9LCAiYzRuMSI6IHsidCI6ICJleGFjdCIsICJhIjogIjQifSwgImM0bTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIzIn0sICJjNG4yIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMyJ9LCAiYzRzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiPiJ9LCAiaDFtIjogeyJ0IjogImV4YWN0IiwgImEiOiAic2FtZSBudW1lcmF0b3JzIn0sICJoMXMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI8In0sICJoMm0iOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJjb252ZXJ0In0sICJoMnMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI+In0sICJoM20iOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJzYW1lIGRlbm9taW5hdG9ycyJ9LCAiaDNzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiPiJ9LCAiaDRtIjogeyJ0IjogImV4YWN0IiwgImEiOiAic2FtZSBudW1lcmF0b3JzIn0sICJoNHMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI8In0sICJvMWNkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMjQifSwgIm8xbTEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI4In0sICJvMW4xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTYifSwgIm8xbTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI2In0sICJvMW4yIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTgifSwgIm8xbTMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIzIn0sICJvMW4zIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMTUifSwgIm8xcDEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJDIn0sICJvMXMxIjogeyJ0IjogImV4YWN0IiwgImEiOiAiPCJ9LCAibzFwMiI6IHsidCI6ICJleGFjdCIsICJhIjogIkEifSwgIm8xczIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI8In0sICJvMXAzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiQiJ9LCAibzJjZCI6IHsidCI6ICJleGFjdCIsICJhIjogIjEyIn0sICJvMm0xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMyJ9LCAibzJuMSI6IHsidCI6ICJleGFjdCIsICJhIjogIjkifSwgIm8ybTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI0In0sICJvMm4yIjogeyJ0IjogImV4YWN0IiwgImEiOiAiOCJ9LCAibzJtMyI6IHsidCI6ICJleGFjdCIsICJhIjogIjEifSwgIm8ybjMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI5In0sICJvMnAxIjogeyJ0IjogImV4YWN0IiwgImEiOiAiQiJ9LCAibzJzMSI6IHsidCI6ICJleGFjdCIsICJhIjogIjwifSwgIm8ycDIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJBIiwgImciOiAibzJlcSJ9LCAibzJzMiI6IHsidCI6ICJleGFjdCIsICJhIjogIj0ifSwgIm8ycDMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJDIiwgImciOiAibzJlcSJ9LCAiczFuIjogeyJ0IjogImV4YWN0IiwgImEiOiAiMyJ9LCAiczFkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNCJ9LCAiczFiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNiJ9LCAiczFjIjogeyJ0IjogIm9wZW4ifSwgInMybiI6IHsidCI6ICJleGFjdCIsICJhIjogIjUifSwgInMyZCI6IHsidCI6ICJleGFjdCIsICJhIjogIjcifSwgInMyYiI6IHsidCI6ICJleGFjdCIsICJhIjogIjQifSwgInMyYyI6IHsidCI6ICJvcGVuIn0sICJzM24iOiB7InQiOiAiZXhhY3QiLCAiYSI6ICIyIn0sICJzM2QiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI1In0sICJzM2IiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICI4In0sICJzM2MiOiB7InQiOiAib3BlbiJ9LCAiczRuIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNCJ9LCAiczRkIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNSJ9LCAiczRiIjogeyJ0IjogImV4YWN0IiwgImEiOiAiNiJ9LCAiczRjIjogeyJ0IjogIm9wZW4ifSwgIm4xIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYyJ9LCAibjIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJhIn0sICJuMyI6IHsidCI6ICJleGFjdCIsICJhIjogImUifSwgIm40IjogeyJ0IjogImV4YWN0IiwgImEiOiAiYiJ9LCAibjUiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJkIn19</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

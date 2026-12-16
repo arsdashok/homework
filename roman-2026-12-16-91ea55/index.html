@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman - Homework 16 December 2026</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f2ec;
+    color: #253a34;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { max-width: 900px; margin: auto; }
+  p, .do, .note, .prompt { text-wrap: pretty; }
+  @media screen { body { padding: 28px 20px 36px; } }
+
+  header {
+    border-top: 4px solid #31594b;
+    border-bottom: 1px solid #d8ddd3;
+    padding: 12px 0 10px;
+    margin-bottom: 16px;
+  }
+  .masthead {
+    font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #626a62; display: flex; justify-content: space-between;
+  }
+  .masthead strong { color: #31594b; font-weight: 600; }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 20px; letter-spacing: -0.2px;
+    margin: 6px 0 2px;
+  }
+
+  .task {
+    background: #fffefa;
+    border: 1px solid #d8ddd3;
+    border-radius: 5px;
+    padding: 16px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .task.keep { page-break-inside: avoid; break-inside: avoid; }
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 15px; color: #31594b;
+    margin-bottom: 4px;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .do { font-size: 21px; line-height: 1.35; font-weight: 700; color: #1f2a24; margin: 2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note { font-size: 14px; color: #626a62; margin: -2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note a { color: #31594b; }
+
+  .model {
+    border-left: 3px solid #31594b;
+    background: #eff2eb;
+    padding: 8px 14px;
+    margin: 4px 0 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .model .lab { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #626a62; margin-bottom: 2px; }
+  .model .ln { display: block; }
+
+  .q {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e6e9e2;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .q:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qnum { font-size: 13px; color: #797c72; padding-top: 7px; }
+  .nw { white-space: nowrap; }
+
+  /* Part 1: the dropdown sits in the gap */
+  .prompt { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 2.1; margin-bottom: 0; }
+  select.pick { display: inline-block; width: auto; min-width: 150px; height: 36px; padding: 2px 8px; margin: 0 4px; font-size: 15.5px; vertical-align: baseline; }
+  .pgap { display: none; }
+  .print-opts { display: none; }
+  .ddw { white-space: nowrap; }
+
+  /* Part 2: the word is typed inside the sentence */
+  .gc { white-space: nowrap; }
+  .cue { color: #626a62; }
+  input.vgap { display: inline-block; font: inherit; font-size: 16px; margin: 0 4px; padding: 2px 8px; vertical-align: baseline;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa; }
+  input.vgap.s { width: 8em; }
+  input.vgap.m { width: 10.5em; }
+  input.vgap.l { width: 13em; }
+
+  /* Part 3: the story */
+  textarea.rep {
+    display: block; width: 100%; resize: vertical;
+    font: inherit; font-size: 16px; line-height: 1.45;
+    padding: 8px 12px; margin-top: 6px;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa;
+  }
+
+  @media (max-width: 620px) {
+    .task { padding: 14px 16px 16px; }
+    .do { font-size: 19px; }
+    .nw, .gc, .ddw { white-space: normal; }
+    select.pick { max-width: 100%; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 12px; line-height: 1.3; }
+    .sheet { max-width: none; }
+    header { padding: 7px 0 6px; margin-bottom: 8px; }
+    .masthead { font-size: 9.5px; }
+    h1 { font-size: 14px; margin: 3px 0 0; }
+    .task { padding: 7px 16px 8px; margin-bottom: 7px; }
+    h2 { font-size: 11px; margin-bottom: 1px; }
+    .do { font-size: 14.5px; margin-bottom: 5px; }
+    .note { font-size: 10.5px; margin-bottom: 4px; }
+    .model { font-size: 12px; padding: 4px 11px; margin-bottom: 4px; }
+    .model .lab { font-size: 10px; margin-bottom: 0; }
+    .q { padding: 2px 0; gap: 8px; grid-template-columns: 18px minmax(0, 1fr); }
+    .qnum { font-size: 10.5px; padding-top: 2px; }
+    .prompt { font-size: 12.5px; line-height: 1.55; }
+    select.pick { display: none !important; }
+    .pgap { display: inline-block; width: 90px; border-bottom: 1px solid #626a62; height: 11px; margin: 0 3px; vertical-align: baseline; }
+    .print-opts { display: inline; margin-left: 6px; font-size: 10.5px; color: #626a62; white-space: nowrap; }
+    input.vgap { font-size: 11.5px; height: 19px; padding: 0 4px; border-width: 1px; }
+    input.vgap::placeholder, textarea.rep::placeholder { color: transparent; }
+    input.vgap.s { width: 6em; }
+    input.vgap.m { width: 9em; }
+    input.vgap.l { width: 11em; }
+    textarea.rep { min-height: 50mm; height: 50mm; resize: none; font-size: 11.5px; padding: 3px 8px; border-width: 1px; margin-top: 3px; }
+  }
+
+/* Full page width and bigger type on a screen (Dasha, 1 Nov 2026). The PDF and phones keep their own sizes. */
+@media screen and (min-width:900px) {
+  body { font-size:22px; padding:36px 48px 48px; }
+  .sheet { max-width:1640px; }
+  header { padding:16px 0 14px; margin-bottom:26px; }
+  .masthead { font-size:15px; }
+  h1 { font-size:34px; margin:8px 0 2px; }
+  .task { padding:28px 44px 34px; margin-bottom:28px; }
+  h2 { font-size:24px; margin-bottom:8px; }
+  .do { font-size:36px; margin:4px 0 20px; }
+  .note { font-size:20px; margin:-6px 0 18px; }
+  .model { font-size:27px; padding:14px 24px; margin:6px 0 18px; }
+  .model .lab { font-size:17px; margin-bottom:4px; }
+  .q { grid-template-columns:42px minmax(0,1fr); gap:14px; padding:18px 0; }
+  .qnum { font-size:22px; padding-top:10px; }
+  .prompt { font-size:29px; line-height:2.1; }
+  select.pick { height:58px; min-width:260px; font-size:26px; padding:2px 12px; }
+  .sheet input.vgap { font-size:26px; min-height:54px; padding:4px 12px; border-width:2px; text-align:left; }
+  textarea.rep { font-size:26px; padding:12px 18px; border-width:2px; margin-top:10px; }
+}
+/* hw.css sets field heights; keep the story box several lines tall on the live page. */
+@media screen { .task textarea.rep.hw-field { min-height:150px !important; } }
+@media screen and (min-width:900px) { .task textarea.rep.hw-field { min-height:230px !important; } }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Roman" data-sheet="Homework 2026-12-16" data-sheet-id="roman-2026-12-16-homework">
+<div id="sheet">
+
+<div class="sheet">
+
+  <header>
+    <div class="masthead"><strong>English</strong><span>About 20&nbsp;minutes</span></div>
+    <h1>A day that went wrong, new words and your&nbsp;story</h1>
+  </header>
+
+  <div class="task">
+    <h2>1. A day that went wrong</h2>
+    <div class="do">Complete the story. Where a verb is in brackets, use was / were supposed&nbsp;to.</div>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">Last March, Marek and his colleague Lena went to a business conference in Prague. <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="s1" data-label="1. ___ the first to arrive at meetings, so Lena didn't worry." aria-label="Gap 1"><option value="">Choose</option><option value="Marek was always">Marek was always</option><option value="Always Marek was">Always Marek was</option></select><span class="print-opts">(Marek was always / Always Marek was)</span></span> the first to arrive at meetings, so Lena didn't&nbsp;worry.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">On the day of the conference they <span class="gc"><input class="hw-field vgap l" type="text" data-k="t1" data-label="2. On the day of the conference they ___ (meet) at Café Kampa at nine." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(meet)</span></span> at Café Kampa at nine, half an hour before the opening&nbsp;talk.</p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">Lena got there early and waited. But Marek was in a different café with the same name, on the other side of the river. He <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="s2" data-label="3. He ___ to check the street name." aria-label="Gap 3"><option value="">Choose</option><option value="has forgotten">has forgotten</option><option value="forgot">forgot</option></select><span class="print-opts">(has forgotten / forgot)</span></span> to check the street&nbsp;name.</p></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">They agreed to meet at the conference centre instead. Marek took a taxi and <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="s3" data-label="4. Marek took a taxi and ___ at 9.28, out of breath." aria-label="Gap 4"><option value="">Choose</option><option value="has arrived">has arrived</option><option value="arrived">arrived</option></select><span class="print-opts">(has arrived / arrived)</span></span> at 9.28, out of&nbsp;breath.</p></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">The opening talk <span class="gc"><input class="hw-field vgap l" type="text" data-k="t2" data-label="5. The opening talk ___ (start) at half past nine, but the speaker was stuck in traffic and it began at ten." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(start)</span></span> at half past nine, but the speaker was stuck in traffic and it began at&nbsp;ten.</p></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">And the talk <span class="gc"><input class="hw-field vgap l" type="text" data-k="t3" data-label="6. And the talk ___ (be) in Room 3, but the organisers had moved it to Room 7." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(be)</span></span> in Room 3, but the organisers had moved it to Room&nbsp;7.</p></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">Lunch <span class="gc"><input class="hw-field vgap l" type="text" data-k="t4" data-label="7. Lunch ___ (be) included in the ticket, but the staff at the conference centre didn't know, so they paid for it themselves." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(be)</span></span> included in the ticket, but the staff at the conference centre didn't know, so they paid for it&nbsp;themselves.</p></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">In the evening, their shuttle bus to the airport <span class="gc"><input class="hw-field vgap l" type="text" data-k="t5" data-label="8. Their shuttle bus to the airport ___ (leave) at six, but it was cancelled, so they shared a taxi." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(leave)</span></span> at six, but it was cancelled, so they shared a&nbsp;taxi.</p></div>
+
+    <div class="q"><span class="qnum">9.</span>
+      <p class="prompt">On the plane they <span class="gc"><input class="hw-field vgap l" type="text" data-k="t6" data-label="9. On the plane they ___ (have) seats together, but the airline put them in different rows." aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(have)</span></span> seats together, but the airline put them in different&nbsp;rows.</p></div>
+
+    <div class="q"><span class="qnum">10.</span>
+      <p class="prompt">Lena just laughed: <span class="ddw">&ldquo;<span class="pgap"></span><select class="hw-field pick" data-k="s4" data-label="10. «___ a bit chaotic at conferences.»" aria-label="Gap 10"><option value="">Choose</option><option value="It's always">It's always</option><option value="Always it's">Always it's</option></select><span class="print-opts">(It's always / Always it's)</span></span> a bit chaotic at <span class="nw">conferences.&rdquo;</span></p></div>
+  </div>
+
+  <div class="task">
+    <h2>2. Words from 16 December</h2>
+    <div class="do">Write the word or phrase in the right form for each&nbsp;gap.</div>
+    <p class="note">Most of these words are on <a href="https://arsdashok.github.io/vocab/c58f796106fbd6b9/" target="_blank" rel="noopener">your vocabulary page</a>, under 16&nbsp;December and 26&nbsp;November.</p>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">The courier left our parcel at number 21 instead of number 12. It was just <span class="gc"><input class="hw-field vgap m" type="text" data-k="v1" data-label="2.1 The courier left our parcel at number 21 instead of number 12. It was just ___ (путаница), and the neighbours brought it round." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(путаница),</span></span> and the neighbours brought it&nbsp;round.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">With this new app, it takes you about two minutes <span class="gc"><input class="hw-field vgap s" type="text" data-k="v2" data-label="2.2 With this new app, it takes you about two minutes ___ (заказать) a taxi." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(заказать)</span></span> a&nbsp;taxi.</p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">The junior developer sent the client the wrong file, and his manager <span class="gc"><input class="hw-field vgap l" type="text" data-k="v3" data-label="2.3 The junior developer sent the client the wrong file, and his manager ___ (отругал его) on a video call." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(отругал&nbsp;его)</span></span> on a video&nbsp;call.</p></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">Everyone on the video call, <span class="gc"><input class="hw-field vgap m" type="text" data-k="v4" data-label="2.4 Everyone on the video call, ___ (включая меня), laughed when a cat walked in front of the camera." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(включая&nbsp;меня),</span></span> laughed when a cat walked in front of the&nbsp;camera.</p></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">Excuse me, could you tell me what time the pharmacy <span class="gc"><input class="hw-field vgap s" type="text" data-k="v5" data-label="2.5 Could you tell me what time the pharmacy ___ (закрывается) on Sundays?" aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(закрывается)</span></span> on&nbsp;Sundays?</p></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">At the team dinner, a colleague told us how he got stuck in a hotel lift in his pyjamas. He told it so well that the story was <span class="gc"><input class="hw-field vgap m" type="text" data-k="v6" data-label="2.6 At the team dinner, a colleague told us how he got stuck in a hotel lift in his pyjamas. He told it so well that the story was ___ (ridiculous or hilarious?): we were all crying with laughter." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(ridiculous or&nbsp;hilarious?):</span></span> we were all crying with&nbsp;laughter.</p></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">Our running coach has a completely different <span class="gc"><input class="hw-field vgap m" type="text" data-k="v7" data-label="2.7 Our running coach has a completely different ___ (подход к) training: we never run for more than an hour." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(подход&nbsp;к)</span></span> training: we never run for more than an&nbsp;hour.</p></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">Sorry, the line is really bad. Would you mind <span class="gc"><input class="hw-field vgap l" type="text" data-k="v8" data-label="2.8 Sorry, the line is really bad. Would you mind ___ (говорить погромче)?" aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(говорить погромче)?</span></span></p></div>
+
+    <div class="q"><span class="qnum">9.</span>
+      <p class="prompt">After lunch we <span class="gc"><input class="hw-field vgap l" type="text" data-k="v9" data-label="2.9 After lunch we ___ (пошли погулять) along the river, and it was lovely." aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(пошли погулять)</span></span> along the river, and it was&nbsp;lovely.</p></div>
+  </div>
+
+  <div class="task keep">
+    <h2>3. Your story</h2>
+    <div class="do">Write about a booking, a delivery or a meeting that went wrong. What was supposed to happen, and what really&nbsp;happened?</div>
+    <p class="note">3 or 4 sentences. Use was or were supposed to&nbsp;twice.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">Our flight was supposed to take off at seven, but it didn't take off until half past&nbsp;ten.</span>
+    </div>
+    <textarea class="hw-field rep" rows="5" data-k="m1" data-label="3. A booking, a delivery or a meeting that went wrong (was / were supposed to)" aria-label="Your story" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea>
+  </div>
+
+</div>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJzMSI6IHsidCI6ICJleGFjdCIsICJhIjogIk1hcmVrIHdhcyBhbHdheXMifSwgInQxIjogeyJ0IjogIndvcmRzIiwgImEiOiAid2VyZSBzdXBwb3NlZCB0byBtZWV0IiwgImFsdGVybmF0aXZlcyI6IFsid2VyZSBzdXBwb3NlZCB0byBtZWV0IiwgIndlcmUgbWVhbnQgdG8gbWVldCIsICJ3ZXJlIHN1cHBvc2VkIHRvIG1lZXQgdXAiLCAid2VyZSBtZWFudCB0byBtZWV0IHVwIl19LCAiczIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJmb3Jnb3QifSwgInMzIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYXJyaXZlZCJ9LCAidDIiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3YXMgc3VwcG9zZWQgdG8gc3RhcnQiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3YXMgc3VwcG9zZWQgdG8gc3RhcnQiLCAid2FzIG1lYW50IHRvIHN0YXJ0IiwgIndhcyBzdXBwb3NlZCB0byBiZWdpbiIsICJ3YXMgbWVhbnQgdG8gYmVnaW4iXX0sICJ0MyI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndhcyBzdXBwb3NlZCB0byBiZSIsICJhbHRlcm5hdGl2ZXMiOiBbIndhcyBzdXBwb3NlZCB0byBiZSIsICJ3YXMgbWVhbnQgdG8gYmUiXX0sICJ0NCI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndhcyBzdXBwb3NlZCB0byBiZSIsICJhbHRlcm5hdGl2ZXMiOiBbIndhcyBzdXBwb3NlZCB0byBiZSIsICJ3YXMgbWVhbnQgdG8gYmUiXX0sICJ0NSI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndhcyBzdXBwb3NlZCB0byBsZWF2ZSIsICJhbHRlcm5hdGl2ZXMiOiBbIndhcyBzdXBwb3NlZCB0byBsZWF2ZSIsICJ3YXMgbWVhbnQgdG8gbGVhdmUiLCAid2FzIHN1cHBvc2VkIHRvIGRlcGFydCIsICJ3YXMgbWVhbnQgdG8gZGVwYXJ0Il19LCAidDYiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3ZXJlIHN1cHBvc2VkIHRvIGhhdmUiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3ZXJlIHN1cHBvc2VkIHRvIGhhdmUiLCAid2VyZSBtZWFudCB0byBoYXZlIiwgIndlcmUgc3VwcG9zZWQgdG8gZ2V0IiwgIndlcmUgbWVhbnQgdG8gZ2V0Il19LCAiczQiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJJdCdzIGFsd2F5cyJ9LCAidjEiOiB7InQiOiAid29yZHMiLCAiYSI6ICJhIG1peC11cCIsICJhbHRlcm5hdGl2ZXMiOiBbImEgbWl4LXVwIiwgImEgbWl4IHVwIiwgImEgbWl4dXAiLCAiYSBzbWFsbCBtaXgtdXAiLCAiYSBzaW1wbGUgbWl4LXVwIiwgImEgc2lsbHkgbWl4LXVwIiwgImEgbWlzdW5kZXJzdGFuZGluZyIsICJhIG1pc3Rha2UiLCAiYSBzbWFsbCBtaXN0YWtlIiwgInNvbWUgY29uZnVzaW9uIiwgImNvbmZ1c2lvbiJdfSwgInYyIjogeyJ0IjogIndvcmRzIiwgImEiOiAidG8gb3JkZXIiLCAiYWx0ZXJuYXRpdmVzIjogWyJ0byBvcmRlciIsICJ0byBib29rIiwgInRvIGNhbGwiLCAidG8gZ2V0IiwgInRvIHJlcXVlc3QiXX0sICJ2MyI6IHsidCI6ICJ3b3JkcyIsICJhIjogInRvbGQgaGltIG9mZiIsICJhbHRlcm5hdGl2ZXMiOiBbInRvbGQgaGltIG9mZiIsICJyZWFsbHkgdG9sZCBoaW0gb2ZmIiwgInNjb2xkZWQgaGltIiwgInNob3V0ZWQgYXQgaGltIiwgInllbGxlZCBhdCBoaW0iLCAidG9sZCBoaW0gb2ZmIGJhZGx5IiwgInJlcHJpbWFuZGVkIGhpbSIsICJnYXZlIGhpbSBhIHRlbGxpbmctb2ZmIiwgImdhdmUgaGltIGEgdGVsbGluZyBvZmYiXX0sICJ2NCI6IHsidCI6ICJ3b3JkcyIsICJhIjogImluY2x1ZGluZyBtZSIsICJhbHRlcm5hdGl2ZXMiOiBbImluY2x1ZGluZyBtZSIsICJtZSBpbmNsdWRlZCIsICJpbmNsdWRpbmcgbXlzZWxmIiwgImV2ZW4gbWUiLCAibXlzZWxmIGluY2x1ZGVkIl19LCAidjUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJjbG9zZXMiLCAiYWx0ZXJuYXRpdmVzIjogWyJjbG9zZXMiLCAic2h1dHMiLCAid2lsbCBjbG9zZSJdfSwgInY2IjogeyJ0IjogIndvcmRzIiwgImEiOiAiaGlsYXJpb3VzIiwgImFsdGVybmF0aXZlcyI6IFsiaGlsYXJpb3VzIiwgImFic29sdXRlbHkgaGlsYXJpb3VzIiwgInJlYWxseSBoaWxhcmlvdXMiLCAic28gaGlsYXJpb3VzIiwgInRvdGFsbHkgaGlsYXJpb3VzIl19LCAidjciOiB7InQiOiAid29yZHMiLCAiYSI6ICJhcHByb2FjaCB0byIsICJhbHRlcm5hdGl2ZXMiOiBbImFwcHJvYWNoIHRvIiwgImFwcHJvYWNoIHRvd2FyZHMiLCAiYXBwcm9hY2ggdG93YXJkIl19LCAidjgiOiB7InQiOiAid29yZHMiLCAiYSI6ICJzcGVha2luZyB1cCIsICJhbHRlcm5hdGl2ZXMiOiBbInNwZWFraW5nIHVwIiwgInNwZWFraW5nIHVwIGEgYml0IiwgInNwZWFraW5nIHVwIGEgbGl0dGxlIiwgInNwZWFraW5nIGEgYml0IGxvdWRlciIsICJzcGVha2luZyBsb3VkZXIiLCAic3BlYWtpbmcgbW9yZSBsb3VkbHkiLCAic3BlYWtpbmcgYSBiaXQgbW9yZSBsb3VkbHkiLCAic3BlYWtpbmcgYSBsaXR0bGUgbG91ZGVyIiwgInNwZWFraW5nIGEgbGl0dGxlIG1vcmUgbG91ZGx5IiwgInRhbGtpbmcgbG91ZGVyIiwgInRhbGtpbmcgYSBiaXQgbG91ZGVyIl19LCAidjkiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3ZW50IGZvciBhIHdhbGsiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3ZW50IGZvciBhIHdhbGsiLCAid2VudCBmb3IgYSBsaXR0bGUgd2FsayIsICJ3ZW50IGZvciBhIHNob3J0IHdhbGsiLCAid2VudCBmb3IgYSBsb25nIHdhbGsiLCAid2VudCBmb3IgYSBzdHJvbGwiLCAidG9vayBhIHdhbGsiLCAid2VudCB3YWxraW5nIiwgIndlbnQgZm9yIGEgbmljZSB3YWxrIiwgIndlbnQgb3V0IGZvciBhIHdhbGsiLCAiaGFkIGEgd2FsayIsICJ3ZW50IG91dCBmb3IgYSBzdHJvbGwiLCAid2VudCBvbiBhIHdhbGsiLCAid2Fsa2VkIl19LCAibTEiOiB7InQiOiAib3BlbiJ9fQ==</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- hw-mode: online. Closed answers are revealed by the shared hw.js after «Check and send to Dasha». Private marking key: Sergei_Homework_2026-12-16.key.json -->
+<!-- Lesson 16 Dec 2026. ONE shelf: the question word, where Russian «как / сколько» pulls him wrong.
+     His slips today (free speech): «How does it mean?» (×2) → What does it mean?; «besetka… how does it mean» → How do you say … in English?;
+     «how does it cost» → How much does it cost?; «How many times did you need for the walk?» → How long did the walk take?
+     NO TYPING ANYWHERE: he said «I can't text inside the link» and did the last sheets in a paper copybook. Menus and taps only.
+     01 q1..q8, a menu in the gap (fixed order What / How / How much / How long). Answer positions: 2,4,1,1,3,4,2,3
+        (no run of 3, no alternation, two each). Prices use «How much is …?» because «What does it cost?» is also correct English,
+        so a «does … cost» frame would have two right options. Model «How often» is not in the menu and answers no item.
+     02 b1..b6, tap-only word order (his 28 Oct mechanic), visible twin = .build[data-field]. Extra tile in b1, b2, b3, b5, b6
+        (a wrong question word, «how many times» in b5 = his walk slip). «… in English», «the drive to Dubai», «two tickets to the Louvre»
+        are glued so only one order is right. Model «where is the nearest gym» (extra: does) answers no item.
+     Kept off the sheet: «шторы» and «how long my flight took» (next lesson's hinge), Dasha's own trips, near vs about (second topic).
+     Look: Sergei's standing design (25 Nov sheet) with the 1 Nov 2026 whole-screen rules. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergei · English · 16 December 2026</title>
+<style>
+:root { color-scheme:light; --ink:#162b37; --muted:#536672; --accent:#006b66; --line:#d9e2e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f5f7; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p, .instruction, .note { text-wrap:pretty; }
+.wrap { max-width:1120px; margin:0 auto; padding:48px 36px 24px; }
+.page-header { padding:0 0 28px; }
+.eyebrow { font-size:12px; font-weight:750; letter-spacing:.16em; color:var(--accent); }
+.heading-row { display:flex; justify-content:space-between; gap:24px; align-items:center; margin:18px 0 22px; }
+h1 { font-size:clamp(30px,4.5vw,44px); line-height:1.14; letter-spacing:-.04em; margin:0; font-weight:700; }
+.edition { font-size:13px; text-align:right; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+.exercise { background:white; border:1px solid var(--line); border-radius:20px; padding:30px 40px; margin-bottom:26px; box-shadow:0 4px 16px #162b3704; }
+/* Section name = small label; the instruction = the one bold, biggest line. */
+.section-heading { display:flex; gap:14px; align-items:baseline; margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
+.section-number { font-size:13px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+h2 { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.instruction { font-size:24px; font-weight:650; line-height:1.3; letter-spacing:-.01em; margin:0 0 14px; break-after:avoid; page-break-after:avoid; }
+.note { font-size:15px; color:var(--muted); margin:-6px 0 14px; }
+.qn { display:inline-block; min-width:32px; font-size:16px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.question { page-break-inside:avoid; break-inside:avoid; }
+.model-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:10px; }
+.like { font-size:18px; color:var(--muted); margin:0 0 14px; padding:10px 16px; border-radius:12px; background:#f6f9fa; }
+.like b { color:var(--ink); }
+.nw { white-space:nowrap; }
+
+/* 01: situation, then the question with a menu in the gap */
+.items { display:grid; gap:0; }
+.q { display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 6px; padding:12px 0; border-bottom:1px solid #edf1f3; align-items:baseline; }
+.q:last-child { border-bottom:0; }
+.q .qn { grid-row:1 / span 2; }
+.sit { margin:0; font-size:16px; color:var(--muted); }
+.sent { margin:0; font-size:20px; }
+.pgap { display:none; }
+select.pick { font:inherit; font-weight:600; vertical-align:middle; }
+
+/* 02: word order, tap only */
+.bq { padding:12px 0 14px; border-bottom:1px solid #edf1f3; }
+.bq:last-of-type { border-bottom:0; }
+.bq-grid { display:grid; grid-template-columns:32px minmax(0,1fr); gap:8px 6px; align-items:start; }
+.bq-line { display:flex; align-items:center; gap:10px; }
+.build { flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:56px; padding:8px 12px; border:2px dashed #a4b5c0; border-radius:14px; background:#f8fafb; }
+.qmark { font-size:26px; font-weight:700; color:var(--muted); }
+.tiles { display:flex; flex-wrap:wrap; gap:10px 12px; padding:4px 0 2px; min-height:52px; align-content:flex-start; }
+.wchip { font:inherit; font-size:18px; font-weight:600; color:var(--ink); background:white; border:1.5px solid #8fa3ae; border-radius:999px; padding:8px 18px; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; white-space:nowrap; box-shadow:0 2px 0 #162b3714; }
+.build .wchip { color:#1d4ed8; border-color:#7d97c9; }
+.wchip.model { cursor:default; color:var(--muted); background:#eef3f5; border-style:dashed; box-shadow:none; }
+.wchip.model.spare { text-decoration:line-through; }
+.example { background:#f6f9fa; border-radius:14px; padding:10px 14px; margin:0 0 8px; }
+.example .bq-line { flex-wrap:wrap; }
+.example .build { flex:0 1 auto; background:white; }
+.store { display:none; }
+.wline { height:22px; border-bottom:1.2px solid #8fa3ae; margin:2px 0 0; }
+
+/* Local preview only: the shared hw.css styles .hw-field on the live page. */
+input, select { font:inherit; color:#1d4ed8; background:#f8fafb; border:1.5px solid #a4b5c0; border-radius:8px; padding:6px 10px; }
+select { min-height:44px; min-width:130px; }
+.prt { display:none; }
+
+/* Screens: whole width, big type (Dasha, 1 Nov 2026). */
+@media screen and (min-width:900px) {
+  body { font-size:24px; }
+  .wrap { max-width:1640px; padding:44px 48px 36px; }
+  .eyebrow { font-size:16px; }
+  h1 { font-size:52px; }
+  .edition { font-size:17px; }
+  .page-meta { font-size:19px; }
+  .exercise { padding:34px 48px 38px; margin-bottom:30px; }
+  .section-number, h2 { font-size:18px; }
+  .instruction { font-size:38px; margin:4px 0 18px; }
+  .note { font-size:22px; }
+  .like { font-size:26px; padding:14px 22px; margin-bottom:20px; }
+  .model-tag { font-size:16px; }
+  .qn { font-size:22px; min-width:44px; }
+  /* situation on the left, the question and its menu on the right, one row per item */
+  .q { grid-template-columns:44px minmax(0,5fr) minmax(0,7fr); gap:8px 40px; padding:18px 0; align-items:center; }
+  .q .qn { grid-row:auto; }
+  .sit { font-size:26px; line-height:1.4; }
+  .sent { font-size:30px; line-height:1.5; }
+  select.pick { font-size:26px; height:58px; min-width:190px; padding:2px 12px; }
+  /* word order: the box on the left, the words on the right */
+  .bq { padding:18px 0 20px; }
+  .bq-grid { grid-template-columns:44px minmax(0,6fr) minmax(0,5fr); gap:10px 40px; align-items:center; }
+  .build { min-height:72px; padding:10px 14px; gap:10px; }
+  .qmark { font-size:34px; }
+  .wchip { font-size:26px; padding:10px 22px; }
+  .tiles { gap:12px 14px; min-height:0; }
+  .example { padding:14px 20px; }
+  .example .tiles { display:inline-flex; vertical-align:middle; margin-left:24px; }
+}
+@media screen and (min-width:900px) and (max-width:1399px) {
+  /* laptop: the words sit under their box, so neither is squeezed */
+  .bq-grid { grid-template-columns:44px minmax(0,1fr); gap:12px 10px; }
+  .bq-grid .tiles { grid-column:2; }
+}
+@media (max-width:620px) {
+  body { font-size:17px; } .wrap { padding:28px 14px 16px; } .exercise { padding:22px 16px; border-radius:14px; }
+  .instruction { font-size:21px; } .edition { font-size:12px; }
+  .like { font-size:17px; }
+  .sit { font-size:16px; } .sent { font-size:19px; }
+  .bq-grid { grid-template-columns:28px minmax(0,1fr); }
+  .bq-grid .tiles { grid-column:2; }
+  .wchip { font-size:17px; padding:7px 14px; white-space:normal; }
+  .build { min-height:52px; padding:6px 8px; }
+  .example .qmark { display:none; } .example .model-tag { width:100%; }
+}
+@page { size:A4; margin:11mm; }
+@media print {
+  .prt { display:block !important; } .scr { display:none !important; }
+  body { background:white; font-size:11pt; line-height:1.35; } .wrap { padding:0; max-width:none; }
+  .page-header { padding-bottom:6px; } .heading-row { margin:2px 0 6px; } .page-meta { padding-top:6px; font-size:12px; }
+  h1 { font-size:26px; }
+  .exercise { box-shadow:none; padding:10px 18px; margin-bottom:8px; border-radius:14px; }
+  .section-heading { margin-bottom:2px; } h2, .section-number { font-size:10px; }
+  .instruction { font-size:15px; margin-bottom:6px; } .note { font-size:11px; margin:-4px 0 5px; } .like { font-size:12px; padding:4px 10px; margin-bottom:6px; } .model-tag { font-size:10px; }
+  .qn { font-size:11px; min-width:20px; }
+  .q { grid-template-columns:22px minmax(0,5fr) minmax(0,7fr); gap:2px 14px; padding:5px 0; align-items:center; }
+  .q .qn { grid-row:auto; }
+  .sit { font-size:11px; } .sent { font-size:13px; }
+  select.pick { display:none !important; }
+  .pgap { display:inline-block; width:70px; border-bottom:1px solid #536672; height:12px; vertical-align:baseline; }
+  .bq { padding:4px 0 5px; }
+  .bq-grid { grid-template-columns:22px minmax(0,1fr); gap:3px 6px; }
+  .bq-grid .tiles { grid-column:2; }
+  .bq .build, .bq .qmark, .bq .bq-grid > .bq-line { display:none; }
+  .wline { height:26px; margin-left:28px; }
+  .example .build { display:flex; min-height:24px; padding:2px 8px; border-width:1.2px; } .example .qmark { display:inline; font-size:13px; }
+  .example { padding:3px 10px; margin-bottom:5px; }
+  .tiles { padding:0; gap:4px 6px; min-height:0; } .wchip { font-size:11px; padding:1px 9px; box-shadow:none; }
+}
+body.hw-pdf-mode { background:white; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Sergei" data-sheet="English 2026-12-16" data-sheet-id="sergei-2026-12-16-english">
+<div id="sheet">
+
+<main class="wrap">
+<header class="page-header">
+  <div class="eyebrow">ENGLISH / PRACTICE NOTES</div>
+  <div class="heading-row"><h1>What, how, how much, how&nbsp;long</h1><span class="edition">16 DEC 2026</span></div>
+  <div class="page-meta"><span>Sergei</span><span>About 10&nbsp;minutes</span></div>
+</header>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">01</span><h2>The question word</h2></div>
+  <p class="instruction scr">Choose What, How, How much or How long for each&nbsp;gap.</p>
+  <p class="instruction prt">Write What, How, How much or How long in each&nbsp;gap.</p>
+  <p class="like"><span class="model-tag">Like this</span>Your friend plays tennis. Once a week or every day? &nbsp;→&nbsp; <b>How often</b> does your friend play&nbsp;tennis?</p>
+  <div class="items">
+    <div class="q question"><span class="qn">1.</span><p class="sit">You want the English word for&nbsp;«беседка».</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q1" data-label="1. ___ do you say «беседка» in English?" aria-label="Gap 1"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> do you say «беседка» in&nbsp;English?</p></div>
+    <div class="q question"><span class="qn">2.</span><p class="sit">You're ordering a TV online. One day or one&nbsp;week?</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q2" data-label="2. ___ does the delivery take?" aria-label="Gap 2"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> does the delivery&nbsp;take?</p></div>
+    <div class="q question"><span class="qn">3.</span><p class="sit">A friend writes: «The dress code is smart casual.» You don't know these&nbsp;words.</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q3" data-label="3. ___ does «smart casual» mean?" aria-label="Gap 3"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> does «smart casual»&nbsp;mean?</p></div>
+    <div class="q question"><span class="qn">4.</span><p class="sit">You see a nice lamp for your living room. There's no price on&nbsp;it.</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q4" data-label="4. ___ is this lamp?" aria-label="Gap 4"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> is this&nbsp;lamp?</p></div>
+    <div class="q question"><span class="qn">5.</span><p class="sit">At the gym, the trainer says: «Now do a plank.» You don't know this&nbsp;word.</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q5" data-label="5. ___ does «plank» mean?" aria-label="Gap 5"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> does «plank»&nbsp;mean?</p></div>
+    <div class="q question"><span class="qn">6.</span><p class="sit">A friend put a new fence around his garden. One day or one&nbsp;week?</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q6" data-label="6. ___ did the work take?" aria-label="Gap 6"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> did the work&nbsp;take?</p></div>
+    <div class="q question"><span class="qn">7.</span><p class="sit">You're getting ready for New Year. You want the English word for&nbsp;«гирлянда».</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q7" data-label="7. ___ do you say «гирлянда» in English?" aria-label="Gap 7"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> do you say «гирлянда» in&nbsp;English?</p></div>
+    <div class="q question"><span class="qn">8.</span><p class="sit">In a restaurant in Baku, you'd like some black caviar. You want to know the&nbsp;price.</p><p class="sent"><span class="pgap"></span><select class="hw-field pick" data-k="q8" data-label="8. ___ is the black caviar?" aria-label="Gap 8"><option value="">Choose</option><option value="What">What</option><option value="How">How</option><option value="How much">How much</option><option value="How long">How long</option></select> is the black&nbsp;caviar?</p></div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">02</span><h2>Word order</h2></div>
+  <p class="instruction scr">Put the words in order to make a&nbsp;question.</p>
+  <p class="instruction prt">Write the words in order to make a&nbsp;question.</p>
+  <p class="note scr">Tap the words one by one. Tap a word in the box to send it back. Some rows have one extra&nbsp;word.</p>
+  <p class="note prt">Some rows have one extra&nbsp;word.</p>
+  <div class="example">
+    <div class="bq-line"><span class="model-tag">Like this</span><div class="build" aria-hidden="true"><span class="wchip model">where</span><span class="wchip model">is</span><span class="wchip model">the nearest gym</span></div><span class="qmark">?</span><div class="tiles"><span class="model-tag">Extra:</span><span class="wchip model spare">does</span></div></div>
+  </div>
+
+  <div class="question bq"><div class="bq-grid"><span class="qn">1.</span><div class="bq-line"><div class="build" data-b="b1" data-field="b1"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b1"><button type="button" class="wchip" data-i="0">«curtain rail»</button><button type="button" class="wchip" data-i="1">how</button><button type="button" class="wchip" data-i="2">mean</button><button type="button" class="wchip" data-i="3">what</button><button type="button" class="wchip" data-i="4">does</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">2.</span><div class="bq-line"><div class="build" data-b="b2" data-field="b2"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b2"><button type="button" class="wchip" data-i="0">take</button><button type="button" class="wchip" data-i="1">how much</button><button type="button" class="wchip" data-i="2">the drive to Dubai</button><button type="button" class="wchip" data-i="3">does</button><button type="button" class="wchip" data-i="4">how long</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">3.</span><div class="bq-line"><div class="build" data-b="b3" data-field="b3"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b3"><button type="button" class="wchip" data-i="0">say</button><button type="button" class="wchip" data-i="1">what</button><button type="button" class="wchip" data-i="2">you</button><button type="button" class="wchip" data-i="3">«скидка» in English</button><button type="button" class="wchip" data-i="4">how</button><button type="button" class="wchip" data-i="5">do</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">4.</span><div class="bq-line"><div class="build" data-b="b4" data-field="b4"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b4"><button type="button" class="wchip" data-i="0">a tennis racket</button><button type="button" class="wchip" data-i="1">cost</button><button type="button" class="wchip" data-i="2">how much</button><button type="button" class="wchip" data-i="3">does</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">5.</span><div class="bq-line"><div class="build" data-b="b5" data-field="b5"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b5"><button type="button" class="wchip" data-i="0">did</button><button type="button" class="wchip" data-i="1">how many times</button><button type="button" class="wchip" data-i="2">take</button><button type="button" class="wchip" data-i="3">how long</button><button type="button" class="wchip" data-i="4">the walk</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">6.</span><div class="bq-line"><div class="build" data-b="b6" data-field="b6"></div><span class="qmark">?</span></div>
+    <div class="tiles" data-b="b6"><button type="button" class="wchip" data-i="0">cost</button><button type="button" class="wchip" data-i="1">two tickets to the Louvre</button><button type="button" class="wchip" data-i="2">how much</button><button type="button" class="wchip" data-i="3">do</button><button type="button" class="wchip" data-i="4">how</button></div></div><div class="prt wline"></div></div>
+  <div class="store">
+    <input data-k="b1" data-label="Word order 1" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b2" data-label="Word order 2" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b3" data-label="Word order 3" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b4" data-label="Word order 4" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b5" data-label="Word order 5" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b6" data-label="Word order 6" tabindex="-1" aria-hidden="true" class="hw-field">
+  </div>
+</section>
+
+</main>
+
+<script>
+/* Word order by TAP only (Dasha, 20 Oct 2026: on a phone a tile never moves under the finger).
+   Tap a word in the bank: it goes to the end of the box. Tap a word in the box: it goes back.
+   The answer lives in a hidden <input data-k> (value = the words joined by spaces), so hw.js saving,
+   the key, the marks (shown on the .build twin via data-field) and the emailed PDF work as usual.
+   Nothing on this sheet needs the keyboard (16 Dec 2026: he could not type inside the link). */
+(function () {
+  function init() {
+    var store = {}; document.querySelectorAll(".store input").forEach(function (s) { store[s.dataset.k] = s; });
+    document.querySelectorAll(".build[data-b]").forEach(function (build) {
+      var k = build.dataset.b, bank = document.querySelector('.tiles[data-b="' + k + '"]'), s = store[k];
+      if (!bank || !s) return;
+      var chips = [].slice.call(bank.querySelectorAll(".wchip"));
+      function sync() {
+        var v = [].map.call(build.querySelectorAll(".wchip"), function (c) { return c.textContent; }).join(" ");
+        if (s.value !== v) { s.value = v; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      function toBank(chip) {
+        var n = +chip.dataset.i, after = null;
+        [].slice.call(bank.querySelectorAll(".wchip")).some(function (o) { if (+o.dataset.i > n) { after = o; return true; } return false; });
+        bank.insertBefore(chip, after);
+      }
+      if (s.value) {
+        var rest = s.value.trim(), guard = 0;
+        while (rest && guard++ < 20) {
+          var hit = null;
+          chips.forEach(function (c) { if (!hit && c.parentNode !== build && (rest === c.textContent || rest.indexOf(c.textContent + " ") === 0)) hit = c; });
+          if (!hit) break;
+          build.appendChild(hit); rest = rest.slice(hit.textContent.length).trim();
+        }
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (chip.parentNode === build) toBank(chip); else build.appendChild(chip);
+          sync();
+        });
+      });
+    });
+  }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJxMSI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyJ9LCAicTIiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJIb3cgbG9uZyJ9LCAicTMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJXaGF0In0sICJxNCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJxNSI6IHsidCI6ICJleGFjdCIsICJhIjogIldoYXQifSwgInE2IjogeyJ0IjogImV4YWN0IiwgImEiOiAiSG93IGxvbmcifSwgInE3IjogeyJ0IjogImV4YWN0IiwgImEiOiAiSG93In0sICJxOCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJiMSI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndoYXQgZG9lcyDCq2N1cnRhaW4gcmFpbMK7IG1lYW4ifSwgImIyIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaG93IGxvbmcgZG9lcyB0aGUgZHJpdmUgdG8gRHViYWkgdGFrZSJ9LCAiYjMiOiB7InQiOiAid29yZHMiLCAiYSI6ICJob3cgZG8geW91IHNheSDCq9GB0LrQuNC00LrQsMK7IGluIEVuZ2xpc2gifSwgImI0IjogeyJ0IjogIndvcmRzIiwgImEiOiAiaG93IG11Y2ggZG9lcyBhIHRlbm5pcyByYWNrZXQgY29zdCJ9LCAiYjUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJob3cgbG9uZyBkaWQgdGhlIHdhbGsgdGFrZSJ9LCAiYjYiOiB7InQiOiAid29yZHMiLCAiYSI6ICJob3cgbXVjaCBkbyB0d28gdGlja2V0cyB0byB0aGUgTG91dnJlIGNvc3QifX0=</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

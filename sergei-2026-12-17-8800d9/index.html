@@ -1,0 +1,369 @@
+<!doctype html>
+<!-- hw-mode: online. Closed answers are revealed by the shared hw.js after «Check and send to Dasha». Private marking key: Sergei_Homework_2026-12-17.key.json -->
+<!-- Lesson 17 Dec 2026. ONE shelf: which question word asks about TIME it takes, PRICE, or NUMBER OF TIMES.
+     In the lesson (the 16 Dec sheet done together): «How much does the drive to Dubai take?» (→ How long),
+     «How many times did you take the walk?» (→ How long did the walk take?), «What is the lamp?» for a price (→ How much).
+     Dasha live: «How much is about price, how long is about the trip, the time it takes»; «How many times, это сколько раз».
+     Also «When did the work take?» (fence) after reading «one day or one week» aloud. So 01 gives the answer first, 02 gives only the verb.
+     NO TYPING ANYWHERE (he could not type inside the link on his phone). Tap tiles and menus only.
+     01 s1..s9, tap-to-place SORT (Tools/hw_snippets/tap_place.html, tp-multi zones, one hidden select per tile,
+        visible twin = the tile via data-field). Split 4 time / 3 price / 2 times. No model: the reminder is the rule itself.
+     02 q1..q8, «Right or change it» (v2 after pupil-critic FIX FIRST + pedagogy RESTRUCTURE on v1, where 02 showed
+        the answer and repeated 01). Whole questions, no answers shown; menu It's right / How long / How much / How many times.
+        Keys: HL, R, HM, HL, R, HMT, R, HM (no run of 3, no alternation). Verb is the only cue: take (time), cost (price),
+        did you go … (times). Price items use cost, never is. Model «How many times does a haircut cost? → How much»: no item has that shape.
+     Kept off the sheet: What / How do you say (16 Dec), How often, near vs about. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergei · English · 17 December 2026</title>
+<style>
+:root { color-scheme:light; --ink:#162b37; --muted:#536672; --accent:#006b66; --line:#d9e2e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f5f7; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p, .instruction, .note { text-wrap:pretty; }
+.wrap { max-width:1120px; margin:0 auto; padding:48px 36px 24px; }
+.page-header { padding:0 0 28px; }
+.eyebrow { font-size:12px; font-weight:750; letter-spacing:.16em; color:var(--accent); }
+.heading-row { display:flex; justify-content:space-between; gap:24px; align-items:center; margin:18px 0 22px; }
+h1 { font-size:clamp(30px,4.5vw,44px); line-height:1.14; letter-spacing:-.04em; margin:0; font-weight:700; }
+.edition { font-size:13px; text-align:right; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+.exercise { background:white; border:1px solid var(--line); border-radius:20px; padding:30px 40px; margin-bottom:26px; box-shadow:0 4px 16px #162b3704; }
+/* Section name = small label; the instruction = the one bold, biggest line. */
+.section-heading { display:flex; gap:14px; align-items:baseline; margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
+.section-number { font-size:13px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+h2 { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.instruction { font-size:24px; font-weight:650; line-height:1.3; letter-spacing:-.01em; margin:0 0 14px; break-after:avoid; page-break-after:avoid; }
+.note { font-size:15px; color:var(--muted); margin:-6px 0 14px; }
+.qn { display:inline-block; min-width:32px; font-size:16px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.question { page-break-inside:avoid; break-inside:avoid; }
+.model-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:10px; }
+.like { font-size:18px; color:var(--muted); margin:0 0 14px; padding:10px 16px; border-radius:12px; background:#f6f9fa; }
+.like b { color:var(--ink); }
+.rule { font-size:16px; color:var(--muted); margin:0 0 14px; }
+.rule b { color:var(--ink); font-weight:650; }
+.nw { white-space:nowrap; }
+
+/* 01: sort, tap only */
+.sortbox { page-break-inside:avoid; break-inside:avoid; }
+/* ===== TAP-PLACE CSS (from Tools/hw_snippets/tap_place.html, Sergei's palette) ===== */
+.tp-bank { display:flex; flex-wrap:wrap; gap:10px 12px; padding:12px; border:2px dashed #a4b5c0; border-radius:14px; min-height:64px; margin:6px 0 16px; background:#f8fafb; }
+.tp-tile {
+  font:inherit; font-size:18px; font-weight:600; color:var(--ink); background:#fff;
+  border:1.5px solid #8fa3ae; border-radius:999px; padding:8px 18px; min-height:44px;
+  cursor:pointer; text-align:left; line-height:1.35; box-shadow:0 2px 0 #162b3714;
+  touch-action:manipulation;            /* a touch scrolls the page; never "none" */
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+}
+.tp-zone .tp-tile { color:#1d4ed8; border-color:#7d97c9; }
+.tp-tile.picked { background:#e3f3f1; border-color:var(--accent); box-shadow:0 0 0 3px #bfe3df; }
+.tp-tile.dragging { position:fixed; z-index:1000; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.tp-zone { border:2px solid var(--line); border-radius:16px; padding:12px 14px; min-height:120px; cursor:pointer; background:#fff; }
+.tp-zone.ready { border-color:#7fb8b3; background:#f6fbfa; }
+.tp-zone.over { border-color:var(--accent); background:#e3f3f1; }
+.tp-slot { display:flex; flex-wrap:wrap; gap:8px; min-height:44px; align-items:flex-start; }
+.tp-multi .tp-slot { flex-direction:column; align-items:flex-start; }
+.tp-says { display:block; font-size:14px; font-weight:400; margin-top:4px; }
+.tp-bank .tp-says { display:none; }
+.tp-stores { display:none !important; }
+/* ===== end TAP-PLACE CSS ===== */
+.zones { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.zhead { display:block; font-size:22px; font-weight:700; color:var(--accent); margin:0 0 8px; }
+.zlines { display:none; }
+
+/* 02: the answer on the left, the question and its menu on the right */
+.items { display:grid; gap:0; }
+.q { display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 6px; padding:12px 0; border-bottom:1px solid #edf1f3; align-items:baseline; }
+.q:last-child { border-bottom:0; }
+.q .qn { grid-row:1 / span 2; }
+.sit { margin:0; font-size:16px; color:var(--muted); }
+.sent { margin:0; font-size:20px; }
+.pgap { display:none; }
+select.pick { font:inherit; font-weight:600; vertical-align:middle; }
+
+/* Local preview only: the shared hw.css styles .hw-field on the live page. */
+input, select { font:inherit; color:#1d4ed8; background:#f8fafb; border:1.5px solid #a4b5c0; border-radius:8px; padding:6px 10px; }
+select { min-height:44px; min-width:130px; }
+.prt { display:none; }
+
+/* Screens: whole width, big type (Dasha, 1 Nov 2026). */
+@media screen and (min-width:900px) {
+  body { font-size:24px; }
+  .wrap { max-width:1640px; padding:44px 48px 36px; }
+  .eyebrow { font-size:16px; }
+  h1 { font-size:52px; }
+  .edition { font-size:17px; }
+  .page-meta { font-size:19px; }
+  .exercise { padding:34px 48px 38px; margin-bottom:30px; }
+  .section-number, h2 { font-size:18px; }
+  .instruction { font-size:38px; margin:4px 0 18px; }
+  .note { font-size:22px; }
+  .like { font-size:26px; padding:14px 22px; margin-bottom:20px; }
+  .rule { font-size:26px; margin-bottom:18px; }
+  .model-tag { font-size:16px; }
+  .qn { font-size:22px; min-width:44px; }
+  .tp-bank { gap:14px 16px; padding:16px 18px; margin-bottom:22px; }
+  .tp-tile { font-size:27px; padding:10px 24px; min-height:60px; }
+  .zones { gap:22px; }
+  .tp-zone { min-height:260px; padding:16px 20px; }
+  .zhead { font-size:32px; margin-bottom:12px; }
+  .tp-slot { gap:12px; }
+  .q { grid-template-columns:44px minmax(0,4fr) minmax(0,7fr); gap:8px 40px; padding:18px 0; align-items:center; }
+  .q .qn { grid-row:auto; }
+  .sit { font-size:27px; line-height:1.4; color:var(--ink); }
+  .sent { font-size:30px; line-height:1.5; }
+  select.pick { font-size:26px; height:58px; min-width:250px; padding:2px 12px; }
+}
+@media (max-width:620px) {
+  body { font-size:17px; } .wrap { padding:28px 14px 16px; } .exercise { padding:22px 16px; border-radius:14px; }
+  .instruction { font-size:21px; } .edition { font-size:12px; }
+  .like { font-size:17px; } .rule { font-size:16px; }
+  .sit { font-size:16px; } .sent { font-size:19px; }
+  .zones { grid-template-columns:1fr; gap:10px; }
+  .tp-zone { min-height:80px; }
+  .zhead { font-size:20px; }
+  .tp-tile { font-size:17px; padding:7px 14px; }
+}
+@page { size:A4; margin:11mm; }
+@media print {
+  .prt { display:block !important; } .scr { display:none !important; }
+  body { background:white; font-size:11pt; line-height:1.35; } .wrap { padding:0; max-width:none; }
+  .page-header { padding-bottom:6px; } .heading-row { margin:2px 0 6px; } .page-meta { padding-top:6px; font-size:12px; }
+  h1 { font-size:26px; }
+  .exercise { box-shadow:none; padding:10px 18px; margin-bottom:8px; border-radius:14px; }
+  .section-heading { margin-bottom:2px; } h2, .section-number { font-size:10px; }
+  .instruction { font-size:15px; margin-bottom:6px; } .note { font-size:11px; margin:-4px 0 5px; } .like { font-size:12px; padding:4px 10px; margin-bottom:6px; } .model-tag { font-size:10px; }
+  .rule { font-size:12px; margin-bottom:6px; }
+  .qn { font-size:11px; min-width:20px; }
+  .tp-bank { padding:6px 8px; gap:5px 7px; min-height:0; margin:4px 0 8px; border-width:1.2px; }
+  .tp-tile { font-size:11px; padding:2px 10px; min-height:0; box-shadow:none; }
+  .tp-tile.picked { box-shadow:none; }
+  .zones { gap:8px; }
+  .tp-zone { min-height:0; padding:6px 10px; border-width:1.2px; }
+  .zhead { font-size:13px; margin-bottom:2px; }
+  .tp-slot { gap:4px; min-height:0; }
+  .zlines { display:block; }
+  .zlines div { height:20px; border-bottom:1px solid #a4b5c0; }
+  .tp-slot:has(.tp-tile) + .zlines { display:none; }
+  .q { grid-template-columns:22px minmax(0,4fr) minmax(0,7fr); gap:2px 14px; padding:5px 0; align-items:center; }
+  .q .qn { grid-row:auto; }
+  .sit { font-size:12px; color:var(--ink); } .sent { font-size:13px; }
+  select.pick { display:none !important; }
+  .pgap { display:inline-block; width:90px; border-bottom:1px solid #536672; height:12px; vertical-align:baseline; }
+}
+body.hw-pdf-mode { background:white; }
+/* 02 (repair): the question on the left, its menu on the right */
+.repair .pickcell { margin:0; }
+@media screen and (min-width:900px) {
+  .repair .q { grid-template-columns:44px minmax(0,7fr) minmax(0,3fr); }
+}
+@media print {
+  .repair .q { grid-template-columns:22px minmax(0,7fr) minmax(0,2fr); }
+  .repair .pgap { width:120px; }
+}
+
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Sergei" data-sheet="English 2026-12-17" data-sheet-id="sergei-2026-12-17-english">
+<div id="sheet">
+
+<main class="wrap">
+<header class="page-header">
+  <div class="eyebrow">ENGLISH / PRACTICE NOTES</div>
+  <div class="heading-row"><h1>How long, how much, how many&nbsp;times</h1><span class="edition">17 DEC 2026</span></div>
+  <div class="page-meta"><span>Sergei</span><span>About 10&nbsp;minutes</span></div>
+</header>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">01</span><h2>Answer first</h2></div>
+  <p class="instruction">Which question does each answer go&nbsp;with?</p>
+  <p class="note scr">Tap an answer, then tap its question. Tap a placed answer to send it&nbsp;back.</p>
+  <p class="note prt">Write each answer under its&nbsp;question.</p>
+  <div class="tp sortbox">
+    <div class="tp-bank">
+      <button type="button" class="tp-tile" data-value="1" data-store="s1" data-field="s1">Two days.</button>
+      <button type="button" class="tp-tile" data-value="2" data-store="s2" data-field="s2">350 dirhams.</button>
+      <button type="button" class="tp-tile" data-value="3" data-store="s3" data-field="s3">Three times this week.</button>
+      <button type="button" class="tp-tile" data-value="4" data-store="s4" data-field="s4">About an hour and a half.</button>
+      <button type="button" class="tp-tile" data-value="5" data-store="s5" data-field="s5">About 1,000 dollars.</button>
+      <button type="button" class="tp-tile" data-value="6" data-store="s6" data-field="s6">Half an hour.</button>
+      <button type="button" class="tp-tile" data-value="7" data-store="s7" data-field="s7">Five times.</button>
+      <button type="button" class="tp-tile" data-value="8" data-store="s8" data-field="s8">25 dirhams.</button>
+      <button type="button" class="tp-tile" data-value="9" data-store="s9" data-field="s9">Four nights.</button>
+    </div>
+    <div class="zones">
+      <div class="tp-zone tp-multi" data-value="How long"><span class="zhead">How long …?</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="How much"><span class="zhead">How much …?</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="How many times"><span class="zhead">How many <span class="nw">times …?</span></span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div><div></div></div></div>
+    </div>
+    <div class="tp-stores" hidden>
+      <select data-k="s1" data-label="1. Two days." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s2" data-label="2. 350 dirhams." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s3" data-label="3. Three times this week." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s4" data-label="4. About an hour and a half." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s5" data-label="5. About 1,000 dollars." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s6" data-label="6. Half an hour." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s7" data-label="7. Five times." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s8" data-label="8. 25 dirhams." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+      <select data-k="s9" data-label="9. Four nights." tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">02</span><h2>Right or change it</h2></div>
+  <p class="instruction scr">Is the question right? If not, choose the right&nbsp;word.</p>
+  <p class="instruction prt">Is the question right? Write «right», or write the right question&nbsp;word.</p>
+  <p class="rule"><b>How long</b> … take? → time &nbsp;·&nbsp; <b>How much</b> … cost? → money &nbsp;·&nbsp; <b>How many times</b> …? → once, twice, three&nbsp;times</p>
+  <p class="like"><span class="model-tag">Like this</span>How many times does a haircut cost? &nbsp;→&nbsp; <b>How much</b></p>
+  <div class="items repair">
+    <div class="q question"><span class="qn">1.</span><p class="sent">How much does the drive to the beach&nbsp;take?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q1" data-label="1. How much does the drive to the beach take?" aria-label="Question 1"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">2.</span><p class="sent">How long does the flight to the Maldives&nbsp;take?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q2" data-label="2. How long does the flight to the Maldives take?" aria-label="Question 2"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">3.</span><p class="sent">How long does a new sofa&nbsp;cost?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q3" data-label="3. How long does a new sofa cost?" aria-label="Question 3"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">4.</span><p class="sent">How many times does a TV installation&nbsp;take?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q4" data-label="4. How many times does a TV installation take?" aria-label="Question 4"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">5.</span><p class="sent">How much does the new fence&nbsp;cost?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q5" data-label="5. How much does the new fence cost?" aria-label="Question 5"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">6.</span><p class="sent">How much did you go to the gym this&nbsp;week?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q6" data-label="6. How much did you go to the gym this week?" aria-label="Question 6"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">7.</span><p class="sent">How many times did you play tennis this&nbsp;week?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q7" data-label="7. How many times did you play tennis this week?" aria-label="Question 7"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+    <div class="q question"><span class="qn">8.</span><p class="sent">How long does a tennis lesson&nbsp;cost?</p><p class="pickcell"><span class="pgap"></span><select class="hw-field pick" data-k="q8" data-label="8. How long does a tennis lesson cost?" aria-label="Question 8"><option value="">Choose</option><option value="Right">It's right</option><option value="How long">How long</option><option value="How much">How much</option><option value="How many times">How many times</option></select></p></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== TAP-PLACE JS (from Tools/hw_snippets/tap_place.html, unchanged) =====
+   On touch a tile never moves under the finger: sliding scrolls, tiles move only by TAP.
+   A mouse or pen can also drag. Answers live in the hidden <select data-k> stores. */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-k="' + k + '"]') || document.querySelector('[data-k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }
+          else { unpick(); home(t); }
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { if (picked) { place(picked, z); unpick(); } });
+    });
+
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== end TAP-PLACE JS ===== */
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJzMSI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJzMiI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJzMyI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtYW55IHRpbWVzIn0sICJzNCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJzNSI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJzNiI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJzNyI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtYW55IHRpbWVzIn0sICJzOCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJzOSI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJxMSI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJxMiI6IHsidCI6ICJleGFjdCIsICJhIjogIlJpZ2h0In0sICJxMyI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn0sICJxNCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBsb25nIn0sICJxNSI6IHsidCI6ICJleGFjdCIsICJhIjogIlJpZ2h0In0sICJxNiI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtYW55IHRpbWVzIn0sICJxNyI6IHsidCI6ICJleGFjdCIsICJhIjogIlJpZ2h0In0sICJxOCI6IHsidCI6ICJleGFjdCIsICJhIjogIkhvdyBtdWNoIn19</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

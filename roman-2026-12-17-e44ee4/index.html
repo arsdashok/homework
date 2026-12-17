@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman - Homework 17 December 2026</title>
+<!--
+  Lesson 21 (reading, «A walk through your memories»), 17 Dec 2026.
+  Part 1: nine cued production gaps on his three live errors, three runs of three (what ... looked like;
+          where + who + did what, cue verb-first so the order is his; want + someone + to). Rebuilt after pedagogy round 1.
+          The select[data-fix] script at the bottom is left over from round 1 and does nothing now.
+  Part 2: nine words from 17 December, Russian cues, fresh sentences (not the vocab-page quiz ones).
+  Part 3: card 9 in writing (the Turkey place he told about, or another place).
+-->
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f2ec;
+    color: #253a34;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { max-width: 900px; margin: auto; }
+  p, .do, .note, .prompt { text-wrap: pretty; }
+  @media screen { body { padding: 28px 20px 36px; } }
+
+  header {
+    border-top: 4px solid #31594b;
+    border-bottom: 1px solid #d8ddd3;
+    padding: 12px 0 10px;
+    margin-bottom: 16px;
+  }
+  .masthead {
+    font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #626a62; display: flex; justify-content: space-between;
+  }
+  .masthead strong { color: #31594b; font-weight: 600; }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 20px; letter-spacing: -0.2px;
+    margin: 6px 0 2px;
+  }
+
+  .task {
+    background: #fffefa;
+    border: 1px solid #d8ddd3;
+    border-radius: 5px;
+    padding: 16px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .task.keep { page-break-inside: avoid; break-inside: avoid; }
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 15px; color: #31594b;
+    margin-bottom: 4px;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .do { font-size: 21px; line-height: 1.35; font-weight: 700; color: #1f2a24; margin: 2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note { font-size: 14px; color: #626a62; margin: -2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note a { color: #31594b; }
+
+  .model {
+    border-left: 3px solid #31594b;
+    background: #eff2eb;
+    padding: 8px 14px;
+    margin: 4px 0 8px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    page-break-inside: avoid; break-inside: avoid;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .model .lab { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #626a62; margin-bottom: 2px; }
+  .model .ln { display: block; }
+  .model .fixlab { font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; color: #626a62; margin-right: 6px; }
+
+  .q {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e6e9e2;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .q:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qnum { font-size: 13px; color: #797c72; padding-top: 7px; }
+  .nw { white-space: nowrap; }
+
+  /* Part 1: sentence, then the choice right after it; the fix box appears under it only for «Fix it» */
+  .prompt { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 2.1; margin-bottom: 0; }
+  .rowq { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 6px 22px; }
+  .rowq .prompt { flex: 0 1 auto; line-height: 1.5; }
+  select.pick { display: inline-block; width: auto; min-width: 150px; height: 36px; padding: 2px 8px; font-size: 15.5px; }
+  .print-opts { display: none; }
+  .fix { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 2px; }
+  .fix.off { display: none; }
+  .fix .lab { font-size: 14px; color: #626a62; white-space: nowrap; }
+  .sheet input.fixin { flex: 1 1 420px; font: inherit; font-size: 16px; text-align: left; padding: 4px 10px;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa; }
+  .fix .hw-mark { flex-basis: 100%; margin-left: 0; white-space: normal; }
+
+  /* Part 2: the word is typed inside the sentence */
+  .gc { white-space: nowrap; }
+  .cue { color: #626a62; }
+  input.vgap { display: inline-block; font: inherit; font-size: 16px; margin: 0 4px; padding: 2px 8px; vertical-align: baseline;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa; }
+  input.vgap.s { width: 8em; }
+  input.vgap.m { width: 10.5em; }
+  input.vgap.l { width: 13em; }
+
+  /* Part 3: the writing */
+  ul.frame { margin: 0 0 10px 22px; font-size: 16px; }
+  ul.frame li { margin: 2px 0; }
+  textarea.rep {
+    display: block; width: 100%; resize: vertical;
+    font: inherit; font-size: 16px; line-height: 1.45;
+    padding: 8px 12px; margin-top: 6px;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa;
+  }
+
+  @media (max-width: 620px) {
+    .task { padding: 14px 16px 16px; }
+    .do { font-size: 19px; }
+    .nw, .gc { white-space: normal; }
+    select.pick { max-width: 100%; }
+    .sheet input.fixin { flex-basis: 100%; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 12px; line-height: 1.3; }
+    .sheet { max-width: none; }
+    header { padding: 7px 0 6px; margin-bottom: 8px; }
+    .masthead { font-size: 9.5px; }
+    h1 { font-size: 14px; margin: 3px 0 0; }
+    .task { padding: 7px 16px 8px; margin-bottom: 7px; }
+    h2 { font-size: 11px; margin-bottom: 1px; }
+    .do { font-size: 14.5px; margin-bottom: 5px; }
+    .note { font-size: 10.5px; margin-bottom: 4px; }
+    .model { font-size: 12px; padding: 4px 11px; margin-bottom: 4px; }
+    .model .lab { font-size: 10px; margin-bottom: 0; }
+    .model .fixlab { font-size: 10px; }
+    .q { padding: 3px 0; gap: 8px; grid-template-columns: 18px minmax(0, 1fr); }
+    .qnum { font-size: 10.5px; padding-top: 2px; }
+    .prompt { font-size: 12.5px; line-height: 1.55; }
+    .rowq { gap: 2px 12px; }
+    select.pick { display: none !important; }
+    .print-opts { display: inline; font-size: 10.5px; color: #626a62; white-space: nowrap; }
+    .fix, .fix.off { display: flex !important; margin: 3px 0 1px; }
+    .fix .lab { font-size: 10px; }
+    .sheet input.fixin { font-size: 11.5px; height: 20px; min-height: 0; padding: 0 4px; border-width: 1px; }
+    input.vgap { font-size: 11.5px; height: 19px; padding: 0 4px; border-width: 1px; }
+    input.vgap::placeholder, input.fixin::placeholder, textarea.rep::placeholder { color: transparent; }
+    input.vgap.s { width: 6em; }
+    input.vgap.m { width: 9em; }
+    input.vgap.l { width: 11em; }
+    ul.frame { font-size: 11.5px; margin-bottom: 4px; }
+    textarea.rep { min-height: 48mm; height: 48mm; resize: none; font-size: 11.5px; padding: 3px 8px; border-width: 1px; margin-top: 3px; }
+  }
+
+/* Full page width and bigger type on a screen (Dasha, 1 Nov 2026). The PDF and phones keep their own sizes. */
+@media screen and (min-width:900px) {
+  body { font-size:22px; padding:36px 48px 48px; }
+  .sheet { max-width:1640px; }
+  header { padding:16px 0 14px; margin-bottom:26px; }
+  .masthead { font-size:15px; }
+  h1 { font-size:34px; margin:8px 0 2px; }
+  .task { padding:28px 44px 34px; margin-bottom:28px; }
+  h2 { font-size:24px; margin-bottom:8px; }
+  .do { font-size:36px; margin:4px 0 20px; }
+  .note { font-size:20px; margin:-6px 0 18px; }
+  .model { font-size:27px; padding:14px 24px; margin:6px 0 18px; }
+  .model .lab { font-size:17px; margin-bottom:4px; }
+  .model .fixlab { font-size:20px; }
+  .q { grid-template-columns:42px minmax(0,1fr); gap:14px; padding:18px 0; }
+  .qnum { font-size:22px; padding-top:10px; }
+  .prompt { font-size:29px; line-height:2.1; }
+  .rowq .prompt { line-height:1.45; }
+  .rowq { gap:10px 28px; }
+  select.pick { height:58px; min-width:230px; font-size:26px; padding:2px 12px; }
+  .fix { gap:10px 18px; margin:14px 0 4px; }
+  .fix .lab { font-size:22px; }
+  .sheet input.fixin { font-size:26px; min-height:56px; padding:4px 14px; border-width:2px; }
+  .sheet input.vgap { font-size:26px; min-height:54px; padding:4px 12px; border-width:2px; text-align:left; }
+  ul.frame { font-size:28px; margin:0 0 18px 40px; }
+  textarea.rep { font-size:26px; padding:12px 18px; border-width:2px; margin-top:10px; }
+}
+/* hw.css sets field heights; keep the writing box several lines tall on the live page. */
+@media screen { .task textarea.rep.hw-field { min-height:150px !important; } }
+@media screen and (min-width:900px) { .task textarea.rep.hw-field { min-height:230px !important; } }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Roman" data-sheet="English 2026-12-17" data-sheet-id="roman-2026-12-17-english">
+<div id="sheet">
+
+<div class="sheet">
+
+  <header>
+    <div class="masthead"><strong>English</strong><span>About 20&nbsp;minutes</span></div>
+    <h1>Three frames, new words and a place worth&nbsp;showing</h1>
+  </header>
+
+  <div class="task">
+    <h2>1. Three frames from the lesson</h2>
+    <div class="do">Put the words in brackets in the right order and form, and write them in the&nbsp;gap.</div>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">___ (it / always / be) busy here on Friday&nbsp;evenings.</span>
+      <span class="ln"><span class="fixlab">→</span>It's always busy here on Friday&nbsp;evenings.</span>
+    </div>
+    <p class="note"><strong>A. what … looked like</strong></p>
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">Before my trip to Tashkent, I looked at the hotel website to see <span class="gc"><input class="hw-field vgap l" type="text" data-k="p1" data-label="1.1 Before my trip to Tashkent, I looked at the hotel website to see ___ (the rooms / look like)." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(the rooms&nbsp;/ look like)</span></span>.</p></div>
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">At the city museum, I asked the guide <span class="gc"><input class="hw-field vgap l" type="text" data-k="p2" data-label="1.2 At the city museum, I asked the guide ___ (the old port / look like) before the war." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(the old port&nbsp;/ look like)</span></span> before the&nbsp;war.</p></div>
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">A client in Almaty asked me <span class="gc"><input class="hw-field vgap l" type="text" data-k="p3" data-label="1.3 A client in Almaty asked me ___ (our new app / look like)." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(our new app&nbsp;/ look like)</span></span>.</p></div>
+    <p class="note"><strong>B. where + who + did what</strong></p>
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">In Prague, we visited the house <span class="gc"><input class="hw-field vgap l" type="text" data-k="p4" data-label="1.4 In Prague, we visited the house ___ (live / a famous writer)." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(live&nbsp;/ a famous writer)</span></span>.</p></div>
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">In Riga, our guide showed us the old streets <span class="gc"><input class="hw-field vgap l" type="text" data-k="p5" data-label="1.5 In Riga, our guide showed us the old streets ___ (live / the merchants)." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(live&nbsp;/ the merchants)</span></span>.</p></div>
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">This is the café <span class="gc"><input class="hw-field vgap l" type="text" data-k="p6" data-label="1.6 This is the café ___ (sign / the two companies) their first contract." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(sign&nbsp;/ the two companies)</span></span> their first&nbsp;contract.</p></div>
+    <p class="note"><strong>C. want + who + to + do</strong></p>
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">Our client in Moldova <span class="gc"><input class="hw-field vgap l" type="text" data-k="p7" data-label="1.7 Our client in Moldova ___ (want / we / send) the contract in English and Russian." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(want&nbsp;/ we&nbsp;/ send)</span></span> the contract in English and&nbsp;Russian.</p></div>
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">My business partner <span class="gc"><input class="hw-field vgap l" type="text" data-k="p8" data-label="1.8 My business partner ___ (want / I / finish) the presentation by Friday." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(want&nbsp;/ I&nbsp;/ finish)</span></span> the presentation by&nbsp;Friday.</p></div>
+    <div class="q"><span class="qnum">9.</span>
+      <p class="prompt">On the walking tour, the guide <span class="gc"><input class="hw-field vgap l" type="text" data-k="p9" data-label="1.9 On the walking tour, the guide ___ (want / everyone / stay) together in the old town." aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(want&nbsp;/ everyone&nbsp;/ stay)</span></span> together in the old&nbsp;town.</p></div>
+  </div>
+
+  <div class="task">
+    <h2>2. Words from 17 December</h2>
+    <div class="do">Write the word or phrase in the right form for each&nbsp;gap.</div>
+    <p class="note">All these words are on <a href="https://arsdashok.github.io/vocab/c58f796106fbd6b9/" target="_blank" rel="noopener">your vocabulary page</a>, under 17&nbsp;December.</p>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">The new series about the bank robbery is <span class="gc"><input class="hw-field vgap m" type="text" data-k="v1" data-label="2.1 The new series about the bank robbery is ___ (основан на) a true story." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(основан&nbsp;на)</span></span> a true&nbsp;story.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">The restaurant where we had lunch is in an old brick building. In the 1960s it was <span class="gc"><input class="hw-field vgap m" type="text" data-k="v2" data-label="2.2 The restaurant where we had lunch is in an old brick building. In the 1960s it was ___ (фабрика) that made shoes." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(фабрика)</span></span> that made&nbsp;shoes.</p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">On Sunday mornings we often <span class="gc"><input class="hw-field vgap m" type="text" data-k="v3" data-label="2.3 On Sunday mornings we often ___ (прогуливаемся) through the old town before breakfast." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(прогуливаемся)</span></span> through the old town before&nbsp;breakfast.</p></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">Online marketplaces have to remove <span class="gc"><input class="hw-field vgap l" type="text" data-k="v4" data-label="2.4 Online marketplaces have to remove ___ (контрафактная продукция) as soon as the brand complains." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(контрафактная продукция)</span></span> as soon as the brand&nbsp;complains.</p></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">Before the old housing block was knocked down, the council organised a party for <span class="gc" style="white-space:nowrap">its&nbsp;<input class="hw-field vgap l" type="text" data-k="v5" data-label="2.5 Before the old housing block was knocked down, the council organised a party for its ___ (бывшие жители)." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(бывшие&nbsp;жители).</span></span></p></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">The new bike lane made the road <span class="gc"><input class="hw-field vgap s" type="text" data-k="v6" data-label="2.6 The new bike lane made the road ___ (более узкой), so the buses move more slowly now." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(более узкой),</span></span> so the buses move more slowly&nbsp;now.</p></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">At my school reunion, we spent the whole evening <span class="gc"><input class="hw-field vgap l" type="text" data-k="v7" data-label="2.7 At my school reunion, we spent the whole evening ___ (делились воспоминаниями) about our old teachers." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(делились воспоминаниями)</span></span> about our old&nbsp;teachers.</p></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">Most families in our area do the big weekly shop at <span class="gc"><input class="hw-field vgap l" type="text" data-k="v8" data-label="2.8 Most families in our area do the big weekly shop at ___ (супермаркет за городом), not in the small shops near home." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(супермаркет за городом),</span></span> not in the small shops near&nbsp;home.</p></div>
+
+    <div class="q"><span class="qnum">9.</span>
+      <p class="prompt">The guide <span class="gc"><input class="hw-field vgap m" type="text" data-k="v9" data-label="2.9 The guide ___ (показал на) a small window on the second floor and said a famous poet had lived there." aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(показал&nbsp;на)</span></span> a small window on the second floor and said a famous poet had lived&nbsp;there.</p></div>
+  </div>
+
+  <div class="task keep">
+    <h2>3. A place worth showing</h2>
+    <div class="do">Write 4-5 sentences about a place worth showing: the place in Turkey you told me about, or another place you know&nbsp;well.</div>
+    <ul class="frame">
+      <li>one stop and the story connected to it</li>
+      <li>what a guidebook would not tell your friend</li>
+      <li>when to go, or a question for your friend</li>
+    </ul>
+    <p class="note">Use both frames: where + who + did what (where people lived), and what it looked like. If you like, add what you want your friend to&nbsp;see.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">If you visit Tallinn, start at the old harbour: my friend's grandfather worked there as a young man, and he still talks about the night a storm sank three fishing&nbsp;boats.</span>
+    </div>
+    <textarea class="hw-field rep" rows="6" data-k="m1" data-label="3. A place worth showing (4-5 sentences)" aria-label="A place worth showing" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea>
+  </div>
+
+</div>
+
+<script>
+/* Part 1: the box for the corrected sentence appears only after «Fix it». It re-syncs after the shared
+   script restores saved answers. */
+(function () {
+  function fire(el) { el.dispatchEvent(new Event("input", { bubbles: true })); }
+  var sels = document.querySelectorAll("select[data-fix]");
+  function syncFix(sel, clear) {
+    var box = document.getElementById(sel.getAttribute("data-fix")), on = sel.value === "Fix it";
+    box.classList.toggle("off", !on);
+    var inp = box.querySelector("input");
+    if (!on && clear && inp.value) { inp.value = ""; fire(inp); }
+  }
+  sels.forEach(function (sel) { sel.addEventListener("change", function () { syncFix(sel, true); }); });
+  function syncAll() { sels.forEach(function (s) { syncFix(s, false); }); }
+  syncAll();
+  document.addEventListener("DOMContentLoaded", syncAll);
+  window.addEventListener("pageshow", syncAll);
+  window.addEventListener("load", syncAll);
+})();
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJwMSI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndoYXQgdGhlIHJvb21zIGxvb2tlZCBsaWtlIiwgImFsdGVybmF0aXZlcyI6IFsid2hhdCB0aGUgcm9vbXMgbG9va2VkIGxpa2UiLCAiaG93IHRoZSByb29tcyBsb29rZWQiLCAid2hhdCB0aGUgcm9vbXMgd2VyZSBsaWtlIiwgIndoYXQgdGhlIHJvb21zIGxvb2sgbGlrZSIsICJ3aGF0IHRoZSByb29tcyB3b3VsZCBsb29rIGxpa2UiXX0sICJwMiI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndoYXQgdGhlIG9sZCBwb3J0IGxvb2tlZCBsaWtlIiwgImFsdGVybmF0aXZlcyI6IFsid2hhdCB0aGUgb2xkIHBvcnQgbG9va2VkIGxpa2UiLCAid2hhdCB0aGUgb2xkIHBvcnQgaGFkIGxvb2tlZCBsaWtlIiwgIndoYXQgdGhlIG9sZCBwb3J0IHVzZWQgdG8gbG9vayBsaWtlIiwgIndoYXQgdGhlIG9sZCBwb3J0IHdhcyBsaWtlIiwgImhvdyB0aGUgb2xkIHBvcnQgbG9va2VkIiwgImhvdyB0aGUgb2xkIHBvcnQgaGFkIGxvb2tlZCJdfSwgInAzIjogeyJ0IjogIndvcmRzIiwgImEiOiAid2hhdCBvdXIgbmV3IGFwcCBsb29rZWQgbGlrZSIsICJhbHRlcm5hdGl2ZXMiOiBbIndoYXQgb3VyIG5ldyBhcHAgbG9va2VkIGxpa2UiLCAid2hhdCBvdXIgbmV3IGFwcCBsb29rcyBsaWtlIiwgIndoYXQgb3VyIG5ldyBhcHAgd2lsbCBsb29rIGxpa2UiLCAid2hhdCBvdXIgbmV3IGFwcCB3b3VsZCBsb29rIGxpa2UiLCAiaG93IG91ciBuZXcgYXBwIGxvb2tlZCIsICJob3cgb3VyIG5ldyBhcHAgbG9va3MiLCAid2hhdCBvdXIgbmV3IGFwcCB3YXMgbGlrZSIsICJ3aGF0IG91ciBuZXcgYXBwIGlzIGxpa2UiXX0sICJwNCI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndoZXJlIGEgZmFtb3VzIHdyaXRlciBsaXZlZCIsICJhbHRlcm5hdGl2ZXMiOiBbIndoZXJlIGEgZmFtb3VzIHdyaXRlciBsaXZlZCIsICJ3aGVyZSBhIGZhbW91cyB3cml0ZXIgaGFkIGxpdmVkIiwgIndoZXJlIGEgZmFtb3VzIHdyaXRlciB1c2VkIHRvIGxpdmUiLCAid2hlcmUgYSBmYW1vdXMgd3JpdGVyIG9uY2UgbGl2ZWQiLCAidGhhdCBhIGZhbW91cyB3cml0ZXIgbGl2ZWQgaW4iLCAiYSBmYW1vdXMgd3JpdGVyIGxpdmVkIGluIl19LCAicDUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3aGVyZSB0aGUgbWVyY2hhbnRzIGxpdmVkIiwgImFsdGVybmF0aXZlcyI6IFsid2hlcmUgdGhlIG1lcmNoYW50cyBsaXZlZCIsICJ3aGVyZSB0aGUgbWVyY2hhbnRzIGhhZCBsaXZlZCIsICJ3aGVyZSB0aGUgbWVyY2hhbnRzIHVzZWQgdG8gbGl2ZSIsICJ3aGVyZSB0aGUgbWVyY2hhbnRzIG9uY2UgbGl2ZWQiXX0sICJwNiI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndoZXJlIHRoZSB0d28gY29tcGFuaWVzIHNpZ25lZCIsICJhbHRlcm5hdGl2ZXMiOiBbIndoZXJlIHRoZSB0d28gY29tcGFuaWVzIHNpZ25lZCIsICJ3aGVyZSB0aGUgdHdvIGNvbXBhbmllcyBoYWQgc2lnbmVkIiwgImluIHdoaWNoIHRoZSB0d28gY29tcGFuaWVzIHNpZ25lZCJdfSwgInA3IjogeyJ0IjogIndvcmRzIiwgImEiOiAid2FudGVkIHVzIHRvIHNlbmQiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3YW50ZWQgdXMgdG8gc2VuZCIsICJ3YW50cyB1cyB0byBzZW5kIiwgIndhbnRlZCB1cyB0byBzZW5kIHRoZW0iXX0sICJwOCI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndhbnRlZCBtZSB0byBmaW5pc2giLCAiYWx0ZXJuYXRpdmVzIjogWyJ3YW50ZWQgbWUgdG8gZmluaXNoIiwgIndhbnRzIG1lIHRvIGZpbmlzaCJdfSwgInA5IjogeyJ0IjogIndvcmRzIiwgImEiOiAid2FudGVkIGV2ZXJ5b25lIHRvIHN0YXkiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3YW50ZWQgZXZlcnlvbmUgdG8gc3RheSIsICJ3YW50cyBldmVyeW9uZSB0byBzdGF5Il19LCAidjEiOiB7InQiOiAid29yZHMiLCAiYSI6ICJiYXNlZCBvbiIsICJhbHRlcm5hdGl2ZXMiOiBbImJhc2VkIG9uIiwgImxvb3NlbHkgYmFzZWQgb24iLCAiY2xvc2VseSBiYXNlZCBvbiJdfSwgInYyIjogeyJ0IjogIndvcmRzIiwgImEiOiAiYSBmYWN0b3J5IiwgImFsdGVybmF0aXZlcyI6IFsiYSBmYWN0b3J5IiwgImEgcGxhbnQiLCAiYSBzaG9lIGZhY3RvcnkiLCAidGhlIGZhY3RvcnkiXX0sICJ2MyI6IHsidCI6ICJ3b3JkcyIsICJhIjogInN0cm9sbCIsICJhbHRlcm5hdGl2ZXMiOiBbInN0cm9sbCIsICJnbyBmb3IgYSBzdHJvbGwiLCAidGFrZSBhIHN0cm9sbCIsICJnbyBzdHJvbGxpbmciLCAic3Ryb2xsIGFyb3VuZCIsICJzdHJvbGwgc2xvd2x5Il19LCAidjQiOiB7InQiOiAid29yZHMiLCAiYSI6ICJjb3VudGVyZmVpdCBwcm9kdWN0cyIsICJhbHRlcm5hdGl2ZXMiOiBbImNvdW50ZXJmZWl0IHByb2R1Y3RzIiwgImNvdW50ZXJmZWl0IGdvb2RzIiwgImNvdW50ZXJmZWl0cyIsICJjb3VudGVyZmVpdCBpdGVtcyIsICJhbGwgY291bnRlcmZlaXQgcHJvZHVjdHMiLCAiYW55IGNvdW50ZXJmZWl0IHByb2R1Y3RzIiwgImZha2UgcHJvZHVjdHMiLCAiZmFrZSBnb29kcyIsICJjb3VudGVyZmVpdCBtZXJjaGFuZGlzZSJdfSwgInY1IjogeyJ0IjogIndvcmRzIiwgImEiOiAiZm9ybWVyIHJlc2lkZW50cyIsICJhbHRlcm5hdGl2ZXMiOiBbImZvcm1lciByZXNpZGVudHMiLCAiZm9ybWVyIHRlbmFudHMiLCAiZXgtcmVzaWRlbnRzIiwgImZvcm1lciBpbmhhYml0YW50cyIsICJmb3JtZXIgcmVzaWRlbnRzIGFuZCBuZWlnaGJvdXJzIl19LCAidjYiOiB7InQiOiAid29yZHMiLCAiYSI6ICJuYXJyb3dlciIsICJhbHRlcm5hdGl2ZXMiOiBbIm5hcnJvd2VyIiwgIm11Y2ggbmFycm93ZXIiLCAiYSBsb3QgbmFycm93ZXIiLCAiYSBiaXQgbmFycm93ZXIiLCAiYSBsaXR0bGUgbmFycm93ZXIiLCAiZXZlbiBuYXJyb3dlciJdfSwgInY3IjogeyJ0IjogIndvcmRzIiwgImEiOiAic2hhcmluZyBtZW1vcmllcyIsICJhbHRlcm5hdGl2ZXMiOiBbInNoYXJpbmcgbWVtb3JpZXMiLCAic2hhcmluZyBvdXIgbWVtb3JpZXMiLCAic2hhcmluZyBvbGQgbWVtb3JpZXMiLCAic2hhcmluZyBzdG9yaWVzIGFuZCBtZW1vcmllcyIsICJzaGFyaW5nIG1lbW9yaWVzIHdpdGggZWFjaCBvdGhlciJdfSwgInY4IjogeyJ0IjogIndvcmRzIiwgImEiOiAiYW4gb3V0LW9mLXRvd24gc3VwZXJtYXJrZXQiLCAiYWx0ZXJuYXRpdmVzIjogWyJhbiBvdXQtb2YtdG93biBzdXBlcm1hcmtldCIsICJ0aGUgb3V0LW9mLXRvd24gc3VwZXJtYXJrZXQiLCAib3V0LW9mLXRvd24gc3VwZXJtYXJrZXRzIiwgImFuIG91dCBvZiB0b3duIHN1cGVybWFya2V0IiwgInRoZSBvdXQgb2YgdG93biBzdXBlcm1hcmtldCIsICJvdXQgb2YgdG93biBzdXBlcm1hcmtldHMiLCAiYSBzdXBlcm1hcmtldCBvdXQgb2YgdG93biJdfSwgInY5IjogeyJ0IjogIndvcmRzIiwgImEiOiAicG9pbnRlZCB0byIsICJhbHRlcm5hdGl2ZXMiOiBbInBvaW50ZWQgdG8iLCAicG9pbnRlZCBhdCIsICJwb2ludGVkIG91dCJdfSwgIm0xIjogeyJ0IjogIm9wZW4ifX0=</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

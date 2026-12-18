@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman - Homework 18 December 2026</title>
+<!--
+  Lesson 21 (reading, «A walk through your memories») continued, 18 Dec 2026: card 9 written in the chat (Goa),
+  two spoken stories (a volcano in Indonesia, the Canaries), article paragraphs 9-10.
+  Part 1: cued typed gaps, set out as a friend's chat messages from a hiking trip in Scotland (the same
+          cued-gap task as the 17 Dec sheet, in chat dress), blocked by frame: used to (habit, over) vs
+          have been / went + number of times; climb + object vs climb for + time; died / fell (not «was died»);
+          play + game + with + person; if + present, will (three sentences, two gaps each, bare-verb cues).
+  Part 2: three questions from the friend about his own life, one short answer each (open).
+  Part 3: eight words from 18 December, Russian cues, form fitted to the sentence (retrieve dropped for time).
+  Part 4: 3-4 sentences for the friend about a place he knows well: what happened there + one piece of advice,
+          if at least once (the model has no if-sentence, so the if-clause is his own).
+-->
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f2ec;
+    color: #253a34;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { max-width: 900px; margin: auto; }
+  p, .do, .note, .prompt { text-wrap: pretty; }
+  @media screen { body { padding: 28px 20px 36px; } }
+
+  header {
+    border-top: 4px solid #31594b;
+    border-bottom: 1px solid #d8ddd3;
+    padding: 12px 0 10px;
+    margin-bottom: 16px;
+  }
+  .masthead {
+    font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #626a62; display: flex; justify-content: space-between;
+  }
+  .masthead strong { color: #31594b; font-weight: 600; }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 20px; letter-spacing: -0.2px;
+    margin: 6px 0 2px;
+  }
+
+  .task {
+    background: #fffefa;
+    border: 1px solid #d8ddd3;
+    border-radius: 5px;
+    padding: 16px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .task.keep { page-break-inside: avoid; break-inside: avoid; }
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 15px; color: #31594b;
+    margin-bottom: 4px;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .do { font-size: 21px; line-height: 1.35; font-weight: 700; color: #1f2a24; margin: 2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note { font-size: 14px; color: #626a62; margin: -2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note a { color: #31594b; }
+
+  .model {
+    border-left: 3px solid #31594b;
+    background: #eff2eb;
+    padding: 8px 14px;
+    margin: 4px 0 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    page-break-inside: avoid; break-inside: avoid;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .model .lab { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #626a62; margin-bottom: 2px; }
+  .model .ln { display: block; }
+  .model .arr { font-family: Arial, Helvetica, sans-serif; color: #626a62; margin-right: 6px; }
+
+  .q {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e6e9e2;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .q:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qnum { font-size: 13px; color: #797c72; padding-top: 7px; }
+  .prompt { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 2.1; margin-bottom: 0; }
+  .nw { white-space: nowrap; }
+
+  /* Parts 1-2: a chat thread. The friend's messages sit in pale bubbles; his own answers sit on the right. */
+  .chat .q { border-bottom: 0; padding: 5px 0; }
+  .bub {
+    background: #eff2eb;
+    border: 1px solid #d8ddd3;
+    border-radius: 3px 14px 14px 14px;
+    padding: 4px 16px 6px;
+  }
+  .who { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #626a62; letter-spacing: 0.4px; padding-top: 4px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pair .bub .prompt { line-height: 1.5; padding: 2px 0 4px; }
+  .mine { border-radius: 14px 3px 14px 14px; background: #fffefa; border: 1px solid #d8ddd3; padding: 4px 12px 10px; }
+
+  /* Gaps typed inside the sentence */
+  .gc { white-space: nowrap; }
+  .cue { color: #626a62; }
+  input.vgap { display: inline-block; font: inherit; font-size: 16px; margin: 0 4px; padding: 2px 8px; vertical-align: baseline;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa; }
+  input.vgap.s { width: 8em; }
+  input.vgap.m { width: 10.5em; }
+  input.vgap.l { width: 13em; }
+  input.vgap.xl { width: 16em; }
+
+  textarea.rep {
+    display: block; width: 100%; resize: vertical;
+    font: inherit; font-size: 16px; line-height: 1.45;
+    padding: 8px 12px; margin-top: 6px;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa;
+  }
+
+  @media (max-width: 620px) {
+    .task { padding: 14px 16px 16px; }
+    .do { font-size: 19px; }
+    .nw, .gc { white-space: normal; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 12px; line-height: 1.3; }
+    .sheet { max-width: none; }
+    header { padding: 7px 0 6px; margin-bottom: 8px; }
+    .masthead { font-size: 9.5px; }
+    h1 { font-size: 14px; margin: 3px 0 0; }
+    .task { padding: 7px 16px 8px; margin-bottom: 7px; }
+    h2 { font-size: 11px; margin-bottom: 1px; }
+    .do { font-size: 14.5px; margin-bottom: 5px; }
+    .note { font-size: 10.5px; margin-bottom: 4px; }
+    .model { font-size: 12px; padding: 4px 11px; margin-bottom: 4px; }
+    .model .lab { font-size: 10px; margin-bottom: 0; }
+    .q { padding: 3px 0; gap: 8px; grid-template-columns: 18px minmax(0, 1fr); }
+    .chat .q { padding: 2px 0; }
+    .qnum { font-size: 10.5px; padding-top: 2px; }
+    .prompt { font-size: 12.5px; line-height: 1.55; }
+    .bub { padding: 1px 10px 3px; }
+    .who { font-size: 9.5px; padding-top: 2px; }
+    .mine { padding: 2px 8px 5px; }
+    input.vgap { font-size: 11.5px; height: 19px; padding: 0 4px; border-width: 1px; }
+    input.vgap::placeholder, textarea.rep::placeholder { color: transparent; }
+    input.vgap.s { width: 6em; }
+    input.vgap.m { width: 9em; }
+    input.vgap.l { width: 11em; }
+    input.vgap.xl { width: 14em; }
+    textarea.rep { font-size: 11.5px; padding: 3px 8px; border-width: 1px; margin-top: 3px; resize: none; }
+    textarea.rep.short { min-height: 13mm; height: 13mm; }
+    textarea.rep.long { min-height: 40mm; height: 40mm; }
+  }
+
+/* Full page width and bigger type on a screen (Dasha, 1 Nov 2026). The PDF and phones keep their own sizes. */
+@media screen and (min-width:900px) {
+  body { font-size:22px; padding:36px 48px 48px; }
+  .sheet { max-width:1640px; }
+  header { padding:16px 0 14px; margin-bottom:26px; }
+  .masthead { font-size:15px; }
+  h1 { font-size:34px; margin:8px 0 2px; }
+  .task { padding:28px 44px 34px; margin-bottom:28px; }
+  h2 { font-size:24px; margin-bottom:8px; }
+  .do { font-size:36px; margin:4px 0 20px; }
+  .note { font-size:20px; margin:-6px 0 18px; }
+  .model { font-size:27px; padding:14px 24px; margin:6px 0 18px; }
+  .model .lab { font-size:17px; margin-bottom:4px; }
+  .q { grid-template-columns:42px minmax(0,1fr); gap:14px; padding:18px 0; }
+  .chat .q { padding:9px 0; }
+  .qnum { font-size:22px; padding-top:14px; }
+  .prompt { font-size:29px; line-height:2.1; }
+  .bub { padding:8px 26px 10px; border-radius:4px 20px 20px 20px; }
+  .who { font-size:17px; padding-top:6px; }
+  /* question on the left, his answer on the right */
+  .pair { grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:22px; align-items:start; }
+  .pair .bub .prompt { line-height:1.45; }
+  .mine { padding:8px 16px 16px; border-radius:20px 4px 20px 20px; }
+  .sheet input.vgap { font-size:26px; min-height:54px; padding:4px 12px; border-width:2px; text-align:left; }
+  textarea.rep { font-size:26px; padding:12px 18px; border-width:2px; margin-top:10px; }
+}
+/* hw.css sets field heights; keep the boxes the right size on the live page. */
+@media screen { .task textarea.rep.short.hw-field { min-height:90px !important; } .task textarea.rep.long.hw-field { min-height:150px !important; } }
+@media screen and (min-width:900px) { .task textarea.rep.short.hw-field { min-height:120px !important; } .task textarea.rep.long.hw-field { min-height:230px !important; } }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Roman" data-sheet="English 2026-12-18" data-sheet-id="roman-2026-12-18-english">
+<div id="sheet">
+
+<div class="sheet">
+
+  <header>
+    <div class="masthead"><strong>English</strong><span>About 20&nbsp;minutes</span></div>
+    <h1>A hiking trip, new words and a place you know&nbsp;well</h1>
+  </header>
+
+  <div class="task chat">
+    <h2>1. Messages from Ewan</h2>
+    <div class="do">Write the words in brackets in the right form and order. Add a small word only where it is&nbsp;needed.</div>
+    <p class="note">Your friend Ewan is on a hiking trip in Scotland and sends you these&nbsp;messages.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">On the ferry, we ___ (listen / an old Scottish song) on the&nbsp;radio.</span>
+      <span class="ln"><span class="arr">→</span>On the ferry, we listened to an old Scottish song on the&nbsp;radio.</span>
+    </div>
+
+    <div class="q"><span class="qnum">1.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">When we were students, my brother and I <span class="gc"><input class="hw-field vgap m" type="text" data-k="p1" data-label="1.1 When we were students, my brother and I ___ (go) to the Highlands every summer." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(go)</span></span> to the Highlands every summer. Now we only manage it every few&nbsp;years.</p></div></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">Fort William is still my favourite town here. I <span class="gc"><input class="hw-field vgap m" type="text" data-k="p2" data-label="1.2 Fort William is still my favourite town here. I ___ (be) there six times now." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(be)</span></span> there six times&nbsp;now.</p></div></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">Last year I <span class="gc"><input class="hw-field vgap m" type="text" data-k="p3" data-label="1.3 Last year I ___ (go) there twice, once with my brother and once on my own." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(go)</span></span> there twice, once with my brother and once on my&nbsp;own.</p></div></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">On Saturday we <span class="gc"><input class="hw-field vgap l" type="text" data-k="p4" data-label="1.4 On Saturday we ___ (climb / Ben Nevis), the highest mountain in Britain." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(climb&nbsp;/ Ben&nbsp;Nevis),</span></span> the highest mountain in&nbsp;Britain.</p></div></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">We <span class="gc"><input class="hw-field vgap l" type="text" data-k="p5" data-label="1.5 We ___ (climb / five hours) to get to the top, and the last part was all rocks." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(climb&nbsp;/ five&nbsp;hours)</span></span> to get to the top, and the last part was all&nbsp;rocks.</p></div></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">Next year my brother wants to <span class="gc"><input class="hw-field vgap l" type="text" data-k="p6" data-label="1.6 Next year my brother wants to ___ (climb / Kilimanjaro)." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(climb&nbsp;/ Kilimanjaro).</span></span></p></div></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">At the top, our guide told us a sad story: three winters ago a young climber <span class="gc"><input class="hw-field vgap m" type="text" data-k="p7" data-label="1.7 At the top, our guide told us a sad story: three winters ago a young climber ___ (die) up there." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(die)</span></span> up&nbsp;there.</p></div></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">He <span class="gc"><input class="hw-field vgap m" type="text" data-k="p8" data-label="1.8 He ___ (fall) in thick fog, near the edge of the north face." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(fall)</span></span> in thick fog, near the edge of the north&nbsp;face.</p></div></div>
+
+    <div class="q"><span class="qnum">9.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">In the evening, at the hostel, I <span class="gc"><input class="hw-field vgap xl" type="text" data-k="p9" data-label="1.9 In the evening, at the hostel, I ___ (play / chess / the owner) and lost three games in a row!" aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(play&nbsp;/ chess&nbsp;/ the&nbsp;owner)</span></span> and lost three games in a&nbsp;row!</p></div></div>
+
+    <div class="q"><span class="qnum">10.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">Let's do it together one day! If you <span class="gc"><input class="hw-field vgap s" type="text" data-k="p10a" data-label="1.10a If you ___ (come) to Scotland next summer, I ___ (take) you up Ben Nevis." aria-label="Gap 10, first" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(come)</span></span> to Scotland next summer, <span class="gc">I&nbsp;<input class="hw-field vgap s" type="text" data-k="p10b" data-label="1.10b If you ___ (come) to Scotland next summer, I ___ (take) you up Ben Nevis." aria-label="Gap 10, second" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(take)</span></span> you up Ben&nbsp;Nevis.</p></div></div>
+
+    <div class="q"><span class="qnum">11.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">If the weather <span class="gc"><input class="hw-field vgap s" type="text" data-k="p11a" data-label="1.11a If the weather ___ (be) bad tomorrow, we ___ (stay) at the hostel." aria-label="Gap 11, first" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(be)</span></span> bad tomorrow, <span class="gc">we&nbsp;<input class="hw-field vgap s" type="text" data-k="p11b" data-label="1.11b If the weather ___ (be) bad tomorrow, we ___ (stay) at the hostel." aria-label="Gap 11, second" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(stay)</span></span> at the&nbsp;hostel.</p></div></div>
+
+    <div class="q"><span class="qnum">12.</span>
+      <div class="bub"><span class="who">Ewan</span>
+      <p class="prompt">You <span class="gc"><input class="hw-field vgap s" type="text" data-k="p12a" data-label="1.12a You ___ (love) Fort William if you ___ (go) there in June." aria-label="Gap 12, first" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(love)</span></span> Fort William <span class="gc">if you&nbsp;<input class="hw-field vgap s" type="text" data-k="p12b" data-label="1.12b You ___ (love) Fort William if you ___ (go) there in June." aria-label="Gap 12, second" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(go)</span></span> there in&nbsp;June.</p></div></div>
+  </div>
+
+  <div class="task chat">
+    <h2>2. Ewan's questions</h2>
+    <div class="do">Answer Ewan's questions about you in one or two&nbsp;sentences.</div>
+
+    <div class="q"><span class="qnum">1.</span>
+      <div class="pair">
+        <div class="bub"><span class="who">Ewan</span><p class="prompt">Which country have you visited most often? How many times have you been&nbsp;there?</p></div>
+        <div class="mine"><span class="who">You</span><textarea class="hw-field rep short" rows="2" data-k="y1" data-label="2.1 Which country have you visited most often? How many times have you been there?" aria-label="Your answer to question 1" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea></div>
+      </div></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <div class="pair">
+        <div class="bub"><span class="who">Ewan</span><p class="prompt">What did you use to do in the summer holidays when you were a&nbsp;teenager?</p></div>
+        <div class="mine"><span class="who">You</span><textarea class="hw-field rep short" rows="2" data-k="y2" data-label="2.2 What did you use to do in the summer holidays when you were a teenager?" aria-label="Your answer to question 2" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea></div>
+      </div></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <div class="pair">
+        <div class="bub"><span class="who">Ewan</span><p class="prompt">What games or sports do you play with your&nbsp;sons?</p></div>
+        <div class="mine"><span class="who">You</span><textarea class="hw-field rep short" rows="2" data-k="y3" data-label="2.3 What games or sports do you play with your sons?" aria-label="Your answer to question 3" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea></div>
+      </div></div>
+  </div>
+
+  <div class="task">
+    <h2>3. Words from 18 December</h2>
+    <div class="do">Write the word or phrase in the right form for each&nbsp;gap.</div>
+    <p class="note">All these words are on <a href="https://arsdashok.github.io/vocab/c58f796106fbd6b9/" target="_blank" rel="noopener">your vocabulary page</a>, under 18&nbsp;December.</p>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">The road up to the castle is so <span class="gc"><input class="hw-field vgap s" type="text" data-k="v1" data-label="3.1 The road up to the castle is so ___ (крутая) that most tourists take the little train." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(крутая)</span></span> that most tourists take the little&nbsp;train.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">We couldn't find the restaurant, so we asked <span class="gc"><input class="hw-field vgap m" type="text" data-k="v2" data-label="3.2 We couldn't find the restaurant, so we asked ___ (местный житель) for directions." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(местный житель)</span></span> for&nbsp;directions.</p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">The man at the ticket office was a <span class="gc"><input class="hw-field vgap m" type="text" data-k="v3" data-label="3.3 The man at the ticket office was a ___ (средних лет) Scot with grey hair and a loud voice." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(средних&nbsp;лет)</span></span> Scot with grey hair and a loud&nbsp;voice.</p></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">My neighbour is over seventy, but she is <span class="gc"><input class="hw-field vgap l" type="text" data-k="v4" data-label="3.4 My neighbour is over seventy, but she is ___ (полна энергии): she swims in the sea every morning, even in winter." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(полна энергии):</span></span> she swims in the sea every morning, even in&nbsp;winter.</p></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">After a twelve-hour night shift at the hospital, the young nurse was <span class="gc"><input class="hw-field vgap m" type="text" data-k="v5" data-label="3.5 After a twelve-hour night shift at the hospital, the young nurse was ___ (без сил, измотана)." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(без сил, измотана).</span></span></p></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">These days I often <span class="gc"><input class="hw-field vgap l" type="text" data-k="v6" data-label="3.6 These days I often ___ (с трудом вспоминаю) the names of people I've met only once." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(с трудом вспоминаю)</span></span> the names of people I've met only&nbsp;once.</p></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">Sometimes one old photo can <span class="gc"><input class="hw-field vgap s" type="text" data-k="v7" data-label="3.7 Sometimes one old photo can ___ (пробудить, «отпереть») memories you thought were lost." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(пробудить, «отпереть»)</span></span> memories you thought were&nbsp;lost.</p></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">The doctor's advice <span class="gc"><input class="hw-field vgap m" type="text" data-k="v8" data-label="3.8 The doctor's advice ___ (перекликается с) what I read in a running magazine: sleep matters as much as training." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(перекликается&nbsp;с)</span></span> what I read in a running magazine: sleep matters as much as&nbsp;training.</p></div>
+  </div>
+
+  <div class="task keep">
+    <h2>4. Your volcano story</h2>
+    <div class="do">Ewan wants to climb a volcano too. Write him your story about the volcano in Indonesia (or your trip in the Canaries) and give him one piece of advice. Use if at least&nbsp;once.</div>
+    <p class="note">3 or 4&nbsp;sentences.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">Two years ago in Lisbon, our tram broke down halfway up a hill, and the driver asked everyone to walk the rest of the way. My advice: take tram 28 early in the morning, before the&nbsp;crowds.</span>
+    </div>
+    <textarea class="hw-field rep long" rows="5" data-k="m1" data-label="4. For Ewan: your volcano story (Indonesia or the Canaries) + one piece of advice, with if (3-4 sentences)" aria-label="Your volcano story" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea>
+  </div>
+
+</div>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJwMSI6IHsidCI6ICJ3b3JkcyIsICJhIjogInVzZWQgdG8gZ28iLCAiYWx0ZXJuYXRpdmVzIjogWyJ1c2VkIHRvIGdvIiwgIndvdWxkIGdvIiwgIidkIGdvIiwgIndlbnQiLCAiYWx3YXlzIHdlbnQiLCAid291bGQgYWx3YXlzIGdvIiwgInVzZWQgdG8gYWx3YXlzIGdvIl19LCAicDIiOiB7InQiOiAid29yZHMiLCAiYSI6ICJoYXZlIGJlZW4iLCAiYWx0ZXJuYXRpdmVzIjogWyJoYXZlIGJlZW4iLCAiJ3ZlIGJlZW4iLCAi4oCZdmUgYmVlbiIsICJoYXZlIGFscmVhZHkgYmVlbiIsICIndmUgYWxyZWFkeSBiZWVuIiwgIuKAmXZlIGFscmVhZHkgYmVlbiJdfSwgInAzIjogeyJ0IjogIndvcmRzIiwgImEiOiAid2VudCIsICJhbHRlcm5hdGl2ZXMiOiBbIndlbnQiXX0sICJwNCI6IHsidCI6ICJ3b3JkcyIsICJhIjogImNsaW1iZWQgQmVuIE5ldmlzIiwgImFsdGVybmF0aXZlcyI6IFsiY2xpbWJlZCBCZW4gTmV2aXMiLCAiY2xpbWJlZCB1cCBCZW4gTmV2aXMiLCAiZmluYWxseSBjbGltYmVkIEJlbiBOZXZpcyIsICJjbGltYmVkIHRvIHRoZSB0b3Agb2YgQmVuIE5ldmlzIiwgImNsaW1iZWQgdXAgdG8gdGhlIHRvcCBvZiBCZW4gTmV2aXMiXX0sICJwNSI6IHsidCI6ICJ3b3JkcyIsICJhIjogImNsaW1iZWQgZm9yIGZpdmUgaG91cnMiLCAiYWx0ZXJuYXRpdmVzIjogWyJjbGltYmVkIGZvciBmaXZlIGhvdXJzIiwgIndlcmUgY2xpbWJpbmcgZm9yIGZpdmUgaG91cnMiLCAiaGFkIHRvIGNsaW1iIGZvciBmaXZlIGhvdXJzIiwgInNwZW50IGZpdmUgaG91cnMgY2xpbWJpbmciLCAiY2xpbWJlZCBmb3IgNSBob3VycyIsICJ3ZXJlIGNsaW1iaW5nIGZvciA1IGhvdXJzIiwgInNwZW50IDUgaG91cnMgY2xpbWJpbmciXX0sICJwNiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImNsaW1iIEtpbGltYW5qYXJvIiwgImFsdGVybmF0aXZlcyI6IFsiY2xpbWIgS2lsaW1hbmphcm8iLCAiY2xpbWIgdXAgS2lsaW1hbmphcm8iLCAiY2xpbWIgdG8gdGhlIHRvcCBvZiBLaWxpbWFuamFybyIsICJjbGltYiBNb3VudCBLaWxpbWFuamFybyJdfSwgInA3IjogeyJ0IjogIndvcmRzIiwgImEiOiAiZGllZCIsICJhbHRlcm5hdGl2ZXMiOiBbImRpZWQiLCAiaGFkIGRpZWQiXX0sICJwOCI6IHsidCI6ICJ3b3JkcyIsICJhIjogImZlbGwiLCAiYWx0ZXJuYXRpdmVzIjogWyJmZWxsIiwgImZlbGwgZG93biIsICJoYWQgZmFsbGVuIiwgImhhZCBmYWxsZW4gZG93biJdfSwgInA5IjogeyJ0IjogIndvcmRzIiwgImEiOiAicGxheWVkIGNoZXNzIHdpdGggdGhlIG93bmVyIiwgImFsdGVybmF0aXZlcyI6IFsicGxheWVkIGNoZXNzIHdpdGggdGhlIG93bmVyIiwgInBsYXllZCBjaGVzcyB3aXRoIHRoZSBob3N0ZWwgb3duZXIiLCAicGxheWVkIGNoZXNzIHdpdGggdGhlIG93bmVyIG9mIHRoZSBob3N0ZWwiLCAid2FzIHBsYXlpbmcgY2hlc3Mgd2l0aCB0aGUgb3duZXIiLCAicGxheWVkIGNoZXNzIGFnYWluc3QgdGhlIG93bmVyIiwgInBsYXllZCBhIGZldyBnYW1lcyBvZiBjaGVzcyB3aXRoIHRoZSBvd25lciJdfSwgInAxMGEiOiB7InQiOiAid29yZHMiLCAiYSI6ICJjb21lIiwgImFsdGVybmF0aXZlcyI6IFsiY29tZSIsICJjYW1lIl19LCAicDEwYiI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndpbGwgdGFrZSIsICJhbHRlcm5hdGl2ZXMiOiBbIndpbGwgdGFrZSIsICInbGwgdGFrZSIsICLigJlsbCB0YWtlIiwgIndvdWxkIHRha2UiLCAiJ2QgdGFrZSIsICLigJlkIHRha2UiLCAiY2FuIHRha2UiXX0sICJwMTFhIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaXMiLCAiYWx0ZXJuYXRpdmVzIjogWyJpcyIsICJ3YXMiLCAid2VyZSJdfSwgInAxMWIiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3aWxsIHN0YXkiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3aWxsIHN0YXkiLCAiJ2xsIHN0YXkiLCAi4oCZbGwgc3RheSIsICJ3aWxsIGp1c3Qgc3RheSIsICInbGwganVzdCBzdGF5IiwgIuKAmWxsIGp1c3Qgc3RheSIsICJ3b3VsZCBzdGF5IiwgIidkIHN0YXkiLCAi4oCZZCBzdGF5IiwgImFyZSBnb2luZyB0byBzdGF5IiwgIidyZSBnb2luZyB0byBzdGF5IiwgIuKAmXJlIGdvaW5nIHRvIHN0YXkiXX0sICJwMTJhIjogeyJ0IjogIndvcmRzIiwgImEiOiAid2lsbCBsb3ZlIiwgImFsdGVybmF0aXZlcyI6IFsid2lsbCBsb3ZlIiwgIidsbCBsb3ZlIiwgIuKAmWxsIGxvdmUiLCAid291bGQgbG92ZSIsICInZCBsb3ZlIiwgIuKAmWQgbG92ZSIsICJ3aWxsIHJlYWxseSBsb3ZlIiwgIidsbCByZWFsbHkgbG92ZSIsICLigJlsbCByZWFsbHkgbG92ZSJdfSwgInAxMmIiOiB7InQiOiAid29yZHMiLCAiYSI6ICJnbyIsICJhbHRlcm5hdGl2ZXMiOiBbImdvIiwgIndlbnQiXX0sICJ5MSI6IHsidCI6ICJvcGVuIn0sICJ5MiI6IHsidCI6ICJvcGVuIn0sICJ5MyI6IHsidCI6ICJvcGVuIn0sICJ2MSI6IHsidCI6ICJ3b3JkcyIsICJhIjogInN0ZWVwIiwgImFsdGVybmF0aXZlcyI6IFsic3RlZXAiXX0sICJ2MiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImEgbG9jYWwiLCAiYWx0ZXJuYXRpdmVzIjogWyJhIGxvY2FsIiwgImEgbG9jYWwgbWFuIiwgImEgbG9jYWwgd29tYW4iLCAiYSBsb2NhbCBwZXJzb24iLCAiYSBsb2NhbCByZXNpZGVudCIsICJvbmUgb2YgdGhlIGxvY2FscyIsICJzb21lIGxvY2FscyIsICJhIGNvdXBsZSBvZiBsb2NhbHMiLCAibG9jYWxzIiwgInRoZSBsb2NhbHMiLCAibG9jYWwgcGVvcGxlIiwgInNvbWUgbG9jYWwgcGVvcGxlIiwgImEgbG9jYWwgZ3V5Il19LCAidjMiOiB7InQiOiAid29yZHMiLCAiYSI6ICJtaWRkbGUtYWdlZCIsICJhbHRlcm5hdGl2ZXMiOiBbIm1pZGRsZS1hZ2VkIiwgIm1pZGRsZSBhZ2VkIl19LCAidjQiOiB7InQiOiAid29yZHMiLCAiYSI6ICJmdWxsIG9mIGVuZXJneSIsICJhbHRlcm5hdGl2ZXMiOiBbImZ1bGwgb2YgZW5lcmd5IiwgInN0aWxsIGZ1bGwgb2YgZW5lcmd5IiwgInNvIGZ1bGwgb2YgZW5lcmd5IiwgInJlYWxseSBmdWxsIG9mIGVuZXJneSIsICJhbHdheXMgZnVsbCBvZiBlbmVyZ3kiLCAiZW5lcmdldGljIiwgInZlcnkgZW5lcmdldGljIiwgInNvIGVuZXJnZXRpYyIsICJyZWFsbHkgZW5lcmdldGljIl19LCAidjUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJleGhhdXN0ZWQiLCAiYWx0ZXJuYXRpdmVzIjogWyJleGhhdXN0ZWQiLCAiY29tcGxldGVseSBleGhhdXN0ZWQiLCAiYWJzb2x1dGVseSBleGhhdXN0ZWQiLCAidG90YWxseSBleGhhdXN0ZWQiLCAicmVhbGx5IGV4aGF1c3RlZCIsICJzbyBleGhhdXN0ZWQiLCAid29ybiBvdXQiLCAiY29tcGxldGVseSB3b3JuIG91dCIsICJ0aXJlZCBvdXQiLCAidG90YWxseSB3b3JuIG91dCJdfSwgInY2IjogeyJ0IjogIndvcmRzIiwgImEiOiAic3RydWdnbGUgdG8gcmVtZW1iZXIiLCAiYWx0ZXJuYXRpdmVzIjogWyJzdHJ1Z2dsZSB0byByZW1lbWJlciIsICJzdHJ1Z2dsZSByZW1lbWJlcmluZyIsICJoYXZlIHRyb3VibGUgcmVtZW1iZXJpbmciLCAiZmluZCBpdCBoYXJkIHRvIHJlbWVtYmVyIiwgImZpbmQgaXQgZGlmZmljdWx0IHRvIHJlbWVtYmVyIiwgImhhdmUgZGlmZmljdWx0eSByZW1lbWJlcmluZyIsICJjYW4ndCByZW1lbWJlciIsICJzdHJ1Z2dsZSB3aXRoIHJlbWVtYmVyaW5nIiwgInN0cnVnZ2xlIHdpdGgiLCAiaGF2ZSB0cm91YmxlIHdpdGgiXX0sICJ2NyI6IHsidCI6ICJ3b3JkcyIsICJhIjogInVubG9jayIsICJhbHRlcm5hdGl2ZXMiOiBbInVubG9jayIsICJicmluZyBiYWNrIiwgInRyaWdnZXIiLCAiYXdha2VuIiwgIndha2UgdXAiLCAiZXZva2UiLCAicmV2aXZlIl19LCAidjgiOiB7InQiOiAid29yZHMiLCAiYSI6ICJjaGltZXMgd2l0aCIsICJhbHRlcm5hdGl2ZXMiOiBbImNoaW1lcyB3aXRoIiwgImNoaW1lZCB3aXRoIiwgImNoaW1lcyBpbiB3aXRoIiwgImNoaW1lZCBpbiB3aXRoIiwgIm1hdGNoZXMiLCAibWF0Y2hlZCIsICJmaXRzIHdpdGgiLCAiZml0dGVkIHdpdGgiLCAiZml0cyIsICJmaXR0ZWQiLCAiYWdyZWVzIHdpdGgiLCAiYWdyZWVkIHdpdGgiLCAiaXMgaW4gbGluZSB3aXRoIiwgIndhcyBpbiBsaW5lIHdpdGgiLCAiZWNob2VzIiwgImVjaG9lZCIsICJjb3JyZXNwb25kcyB0byIsICJjb3JyZXNwb25kcyB3aXRoIiwgInJlc29uYXRlcyB3aXRoIiwgInJlc29uYXRlZCB3aXRoIl19LCAibTEiOiB7InQiOiAib3BlbiJ9fQ==</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

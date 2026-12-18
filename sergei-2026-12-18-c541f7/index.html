@@ -1,0 +1,365 @@
+<!doctype html>
+<!-- hw-mode: online. Closed answers are revealed by the shared hw.js after «Check and send to Dasha». Private marking key: Sergei_Homework_2026-12-18.key.json -->
+<!-- Lesson 18 Dec 2026. ONE shelf: clothes. Coursebook page: clothes vocabulary (35 pictures) + wear / carry / dress + «a pair of».
+     Dasha said (in Russian) she would make a small sheet on the clothes words that were less familiar, to practise next lesson.
+     NO TYPING ANYWHERE (he confirmed again he cannot type inside the page on his phone). Tap tiles and menus only.
+     01 p1..p10, label the pictures, tap-to-place (Tools/hw_snippets/tap_place.html, mode A), 13 tiles for 10 pictures:
+        the words he did not know or confused today (coat, suit, shirt, cap, hat, necklace, underwear, skirt, trainers, flip-flops)
+        + 3 spare tiles from his own confusions (a jacket for the coat, a T-shirt for the shirt, slippers for flip-flops).
+        Suit / shirt / necklace SVGs drawn 18 Dec; hat + skirt SVGs from gen_vocab_review. Picture order and bank order never share an index.
+     02 q1..q10, a menu INSIDE the gap. Verb items: wear / carry / dress (inflected), noun items: a / a pair of.
+        Gates v1: pupil-critic FIX FIRST + pedagogy SOUND with item fixes (words he named himself swapped for real stumbles,
+        spare tiles, split menus, second dress item, beach-sunglasses item dropped: carry was defensible). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergei · English · 18 December 2026</title>
+<style>
+:root { color-scheme:light; --ink:#162b37; --muted:#536672; --accent:#006b66; --line:#d9e2e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f5f7; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p, .instruction, .note { text-wrap:pretty; }
+.wrap { max-width:1120px; margin:0 auto; padding:48px 36px 24px; }
+.page-header { padding:0 0 28px; }
+.eyebrow { font-size:12px; font-weight:750; letter-spacing:.16em; color:var(--accent); }
+.heading-row { display:flex; justify-content:space-between; gap:24px; align-items:center; margin:18px 0 22px; }
+h1 { font-size:clamp(30px,4.5vw,44px); line-height:1.14; letter-spacing:-.04em; margin:0; font-weight:700; }
+.edition { font-size:13px; text-align:right; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+.exercise { background:white; border:1px solid var(--line); border-radius:20px; padding:30px 40px; margin-bottom:26px; box-shadow:0 4px 16px #162b3704; }
+/* Section name = small label; the instruction = the one bold, biggest line. */
+.section-heading { display:flex; gap:14px; align-items:baseline; margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
+.section-number { font-size:13px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+h2 { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.instruction { font-size:24px; font-weight:650; line-height:1.3; letter-spacing:-.01em; margin:0 0 14px; break-after:avoid; page-break-after:avoid; }
+.note { font-size:15px; color:var(--muted); margin:-6px 0 14px; }
+.qn { display:inline-block; min-width:32px; font-size:16px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.question { page-break-inside:avoid; break-inside:avoid; }
+.rule { font-size:16px; color:var(--muted); margin:0 0 14px; }
+.rule b { color:var(--ink); font-weight:650; }
+.nw { white-space:nowrap; }
+
+/* ===== TAP-PLACE CSS (from Tools/hw_snippets/tap_place.html, Sergei's palette) ===== */
+.tp-bank { display:flex; flex-wrap:wrap; gap:10px 12px; padding:12px; border:2px dashed #a4b5c0; border-radius:14px; min-height:64px; margin:6px 0 16px; background:#f8fafb; }
+.tp-tile {
+  font:inherit; font-size:18px; font-weight:600; color:var(--ink); background:#fff;
+  border:1.5px solid #8fa3ae; border-radius:999px; padding:8px 18px; min-height:44px;
+  cursor:pointer; text-align:center; line-height:1.35; box-shadow:0 2px 0 #162b3714; white-space:nowrap;
+  touch-action:manipulation;            /* a touch scrolls the page; never "none" */
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+}
+.tp-zone .tp-tile { color:#1d4ed8; border-color:#7d97c9; }
+.tp-tile.picked { background:#e3f3f1; border-color:var(--accent); box-shadow:0 0 0 3px #bfe3df; }
+.tp-tile.dragging { position:fixed; z-index:1000; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.tp-zone { border:2px solid var(--line); border-radius:16px; padding:12px 14px; cursor:pointer; background:#fff; }
+.tp-zone.ready { border-color:#7fb8b3; background:#f6fbfa; }
+.tp-zone.over { border-color:var(--accent); background:#e3f3f1; }
+.tp-slot { display:flex; flex-wrap:wrap; gap:8px; min-height:44px; align-items:center; justify-content:center; }
+.tp-stores { display:none !important; }
+/* ===== end TAP-PLACE CSS ===== */
+
+/* 01: picture cards, each card is one place */
+.labelbox { page-break-inside:avoid; break-inside:avoid; }
+.pics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.pic { position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 8px 10px; }
+.pn { position:absolute; top:8px; left:12px; font-size:15px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.art { width:96px; height:96px; display:flex; align-items:center; justify-content:center; background:#f4f6f9; border-radius:16px; }
+.art svg { width:96px; height:96px; display:block; }
+.emo { font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; font-size:64px; line-height:1; }
+.pic .tp-slot { width:100%; }
+.pic .tp-slot:empty { border-bottom:2px dashed #a4b5c0; border-radius:0; }
+
+/* 02: one sentence per row, the menu sits in the gap */
+.items { display:grid; gap:0; }
+.q { display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 6px; padding:12px 0; border-bottom:1px solid #edf1f3; align-items:baseline; }
+.q:last-child { border-bottom:0; }
+.sent { margin:0; font-size:20px; line-height:1.9; }
+.pgap { display:none; }
+select.pick { font:inherit; font-weight:600; vertical-align:middle; }
+
+/* Local preview only: the shared hw.css styles .hw-field on the live page. */
+input, select { font:inherit; color:#1d4ed8; background:#f8fafb; border:1.5px solid #a4b5c0; border-radius:8px; padding:6px 10px; }
+select { min-height:44px; min-width:130px; }
+.prt { display:none; }
+
+/* Screens: whole width, big type (Dasha, 1 Nov 2026). */
+@media screen and (min-width:900px) {
+  body { font-size:24px; }
+  .wrap { max-width:1640px; padding:44px 48px 36px; }
+  .eyebrow { font-size:16px; }
+  h1 { font-size:52px; }
+  .edition { font-size:17px; }
+  .page-meta { font-size:19px; }
+  .exercise { padding:34px 48px 38px; margin-bottom:30px; }
+  .section-number, h2 { font-size:18px; }
+  .instruction { font-size:38px; margin:4px 0 18px; }
+  .note { font-size:22px; }
+  .rule { font-size:26px; margin-bottom:18px; }
+  .qn { font-size:22px; min-width:44px; }
+  .tp-bank { gap:14px 16px; padding:16px 18px; margin-bottom:22px; }
+  .tp-tile { font-size:27px; padding:10px 24px; min-height:60px; }
+  .pics { grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px; }
+  .pic { padding:16px 10px 14px; gap:12px; }
+  .pn { font-size:20px; }
+  .art, .art svg { width:140px; height:140px; }
+  .emo { font-size:96px; }
+  .pic .tp-slot { min-height:60px; }
+  .q { grid-template-columns:44px minmax(0,1fr); padding:16px 0; align-items:center; }
+  .sent { font-size:30px; line-height:1.8; }
+  select.pick { font-size:26px; height:58px; min-width:200px; padding:2px 12px; }
+}
+@media (max-width:620px) {
+  body { font-size:17px; } .wrap { padding:28px 14px 16px; } .exercise { padding:22px 16px; border-radius:14px; }
+  .instruction { font-size:21px; } .edition { font-size:12px; }
+  .rule { font-size:16px; }
+  .sent { font-size:19px; }
+  .pics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .art, .art svg { width:84px; height:84px; }
+  .emo { font-size:58px; }
+  .tp-tile { font-size:17px; padding:7px 14px; }
+  /* the word bank stays in view while he scrolls through the pictures */
+  .labelbox .tp-bank { position:sticky; top:0; z-index:5; box-shadow:0 6px 12px #162b3712; }
+}
+@page { size:A4; margin:11mm; }
+@media print {
+  .prt { display:block !important; } .scr { display:none !important; }
+  body { background:white; font-size:11pt; line-height:1.35; } .wrap { padding:0; max-width:none; }
+  .page-header { padding-bottom:6px; } .heading-row { margin:2px 0 6px; } .page-meta { padding-top:6px; font-size:12px; }
+  h1 { font-size:26px; }
+  .exercise { box-shadow:none; padding:10px 18px; margin-bottom:8px; border-radius:14px; }
+  .section-heading { margin-bottom:2px; } h2, .section-number { font-size:10px; }
+  .instruction { font-size:15px; margin-bottom:6px; } .note { font-size:11px; margin:-4px 0 5px; }
+  .rule { font-size:12px; margin-bottom:6px; }
+  .qn { font-size:11px; min-width:20px; }
+  .tp-bank { padding:6px 8px; gap:5px 7px; min-height:0; margin:4px 0 8px; border-width:1.2px; }
+  .tp-tile { font-size:11px; padding:2px 10px; min-height:0; box-shadow:none; }
+  .tp-tile.picked { box-shadow:none; }
+  .pics { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+  .pic { padding:6px 4px 6px; gap:4px; border-width:1.2px; }
+  .pn { font-size:10px; top:4px; left:7px; }
+  .art, .art svg { width:60px; height:60px; }
+  .emo { font-size:40px; }
+  .pic .tp-slot { min-height:22px; }
+  .q { grid-template-columns:22px minmax(0,1fr); gap:2px 8px; padding:4px 0; align-items:center; }
+  .sent { font-size:13px; line-height:1.6; }
+  select.pick { display:none !important; }
+  .pgap { display:inline-block; width:90px; border-bottom:1px solid #536672; height:12px; vertical-align:baseline; }
+}
+body.hw-pdf-mode { background:white; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Sergei" data-sheet="English 2026-12-18" data-sheet-id="sergei-2026-12-18-english">
+<div id="sheet">
+
+<main class="wrap">
+<header class="page-header">
+  <div class="eyebrow">ENGLISH / PRACTICE NOTES</div>
+  <div class="heading-row"><h1>Clothes: wear, carry, a&nbsp;pair&nbsp;of</h1><span class="edition">18 DEC 2026</span></div>
+  <div class="page-meta"><span>Sergei</span><span>About 10&nbsp;minutes</span></div>
+</header>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">01</span><h2>Clothes words</h2></div>
+  <p class="instruction">Put each word under its&nbsp;picture.</p>
+  <p class="note scr">Tap a word, then tap its picture. Three words are spare. Tap a placed word to send it&nbsp;back.</p>
+  <p class="note prt">Write the word on the dashed&nbsp;line.</p>
+  <div class="tp labelbox">
+    <div class="tp-bank">
+      <button type="button" class="tp-tile" data-value="a coat">a coat</button>
+      <button type="button" class="tp-tile" data-value="slippers">slippers</button>
+      <button type="button" class="tp-tile" data-value="a shirt">a shirt</button>
+      <button type="button" class="tp-tile" data-value="underwear">underwear</button>
+      <button type="button" class="tp-tile" data-value="a jacket">a jacket</button>
+      <button type="button" class="tp-tile" data-value="a cap">a cap</button>
+      <button type="button" class="tp-tile" data-value="a suit">a suit</button>
+      <button type="button" class="tp-tile" data-value="a skirt">a skirt</button>
+      <button type="button" class="tp-tile" data-value="trainers">trainers</button>
+      <button type="button" class="tp-tile" data-value="a hat">a hat</button>
+      <button type="button" class="tp-tile" data-value="a T-shirt">a T-shirt</button>
+      <button type="button" class="tp-tile" data-value="flip-flops">flip-flops</button>
+      <button type="button" class="tp-tile" data-value="a necklace">a necklace</button>
+    </div>
+    <div class="pics">
+      <div class="pic tp-zone" data-store="p1" data-field="p1"><span class="pn">1</span><div class="art" aria-hidden="true"><span class="emo">🩴</span></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p2" data-field="p2"><span class="pn">2</span><div class="art" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='#f4f6f9'/><path d='M23 36 L41 36 L43 60 L34 60 L32 44 L30 60 L21 60 Z' fill='#2f3a4f' stroke='#1c2433' stroke-width='1.6' stroke-linejoin='round'/><path d='M25 6 L32 10 L39 6 L50 11 L54 34 L48 35 L45 22 L45 40 L19 40 L19 22 L16 35 L10 34 L14 11 Z' fill='#34405a' stroke='#1c2433' stroke-width='1.8' stroke-linejoin='round'/><path d='M27 7 L32 10 L37 7 L35 24 L32 30 L29 24 Z' fill='#ffffff' stroke='#1c2433' stroke-width='1.2' stroke-linejoin='round'/><path d='M32 11 L34 14 L33 26 L32 28 L31 26 L30 14 Z' fill='#b23a3a'/><path d='M25 6 L29 24 L32 30 L24 19 L27 15 Z M39 6 L35 24 L32 30 L40 19 L37 15 Z' fill='#4a5874' stroke='#1c2433' stroke-width='1.2' stroke-linejoin='round'/><circle cx='32' cy='34' r='1.2' fill='#cfd6e2'/></svg></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p3" data-field="p3"><span class="pn">3</span><div class="art" aria-hidden="true"><span class="emo">🧢</span></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p4" data-field="p4"><span class="pn">4</span><div class="art" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='#f4f6f9'/><path d='M12 10 C12 34 22 44 32 44 C42 44 52 34 52 10' fill='none' stroke='#c9a227' stroke-width='1.6'/><g fill='#e8eef7' stroke='#8a96a8' stroke-width='1'><circle cx='12.6' cy='16' r='2.6'/><circle cx='14.2' cy='23' r='2.6'/><circle cx='17' cy='29.6' r='2.6'/><circle cx='21' cy='35.4' r='2.6'/><circle cx='26' cy='40' r='2.6'/><circle cx='38' cy='40' r='2.6'/><circle cx='43' cy='35.4' r='2.6'/><circle cx='47' cy='29.6' r='2.6'/><circle cx='49.8' cy='23' r='2.6'/><circle cx='51.4' cy='16' r='2.6'/></g><path d='M32 44 L37 50 L32 58 L27 50 Z' fill='#4f8fd8' stroke='#2b5f9e' stroke-width='1.4' stroke-linejoin='round'/><circle cx='32' cy='44' r='1.8' fill='#c9a227'/></svg></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p5" data-field="p5"><span class="pn">5</span><div class="art" aria-hidden="true"><span class="emo">🧥</span></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p6" data-field="p6"><span class="pn">6</span><div class="art" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='#f4f6f9'/><ellipse cx='32' cy='42' rx='25' ry='7' fill='#6ba5d7' stroke='#3d6f9c' stroke-width='2'/><path d='M17 42a15 20 0 0 1 30 0z' fill='#8cc0e8' stroke='#3d6f9c' stroke-width='2'/><rect x='17' y='36' width='30' height='6' rx='2' fill='#3d6f9c'/></svg></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p7" data-field="p7"><span class="pn">7</span><div class="art" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='#f4f6f9'/><path d='M24 9 L32 14 L40 9 L52 15 L58 42 L51 44 L46 26 L46 56 L18 56 L18 26 L13 44 L6 42 L12 15 Z' fill='#e9f1fb' stroke='#4a6a8f' stroke-width='2' stroke-linejoin='round'/><path d='M24 9 L32 14 L28 20 L22 12 Z M40 9 L32 14 L36 20 L42 12 Z' fill='#ffffff' stroke='#4a6a8f' stroke-width='1.6' stroke-linejoin='round'/><line x1='32' y1='15' x2='32' y2='56' stroke='#4a6a8f' stroke-width='1.4'/><circle cx='34.5' cy='24' r='1.3' fill='#4a6a8f'/><circle cx='34.5' cy='32' r='1.3' fill='#4a6a8f'/><circle cx='34.5' cy='40' r='1.3' fill='#4a6a8f'/><circle cx='34.5' cy='48' r='1.3' fill='#4a6a8f'/><rect x='38' y='27' width='5' height='5' fill='none' stroke='#4a6a8f' stroke-width='1.2'/></svg></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p8" data-field="p8"><span class="pn">8</span><div class="art" aria-hidden="true"><span class="emo">🩲</span></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p9" data-field="p9"><span class="pn">9</span><div class="art" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='10' fill='#f4f6f9'/><path d='M20 20 L44 20 L54 48 L10 48 Z' fill='#e05a9c'/><rect x='19' y='14' width='26' height='7' rx='2.4' fill='#b83c78'/><path d='M28 21 L24 48' stroke='#c94a89' stroke-width='1.5'/><path d='M36 21 L40 48' stroke='#c94a89' stroke-width='1.5'/><rect x='10' y='45' width='44' height='3.6' rx='1.6' fill='#b83c78'/></svg></div><span class="tp-slot"></span></div>
+      <div class="pic tp-zone" data-store="p10" data-field="p10"><span class="pn">10</span><div class="art" aria-hidden="true"><span class="emo">👟</span></div><span class="tp-slot"></span></div>
+    </div>
+    <div class="tp-stores" hidden>
+      <select data-k="p1" data-label="Picture 1" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p2" data-label="Picture 2" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p3" data-label="Picture 3" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p4" data-label="Picture 4" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p5" data-label="Picture 5" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p6" data-label="Picture 6" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p7" data-label="Picture 7" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p8" data-label="Picture 8" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p9" data-label="Picture 9" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+      <select data-k="p10" data-label="Picture 10" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="a T-shirt">a T-shirt</option><option value="a cap">a cap</option><option value="a coat">a coat</option><option value="a hat">a hat</option><option value="a jacket">a jacket</option><option value="a necklace">a necklace</option><option value="a shirt">a shirt</option><option value="a skirt">a skirt</option><option value="a suit">a suit</option><option value="flip-flops">flip-flops</option><option value="slippers">slippers</option><option value="trainers">trainers</option><option value="underwear">underwear</option></select>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">02</span><h2>Wear, carry, dress, a pair of</h2></div>
+  <p class="instruction scr">Choose the right word for each&nbsp;gap.</p>
+  <p class="instruction prt">Write wear, carry, dress, a or a&nbsp;pair&nbsp;of in each&nbsp;gap.</p>
+  <p class="rule"><span class="nw"><b>wear</b> clothes, jewellery, glasses</span> &nbsp;·&nbsp; <span class="nw"><b>carry</b> bags, cases</span> &nbsp;·&nbsp; <span class="nw"><b>dress</b> well, in black</span> &nbsp;·&nbsp; <span class="nw"><b>a pair of</b> jeans, socks, shorts</span></p>
+  <div class="items">
+    <div class="q question"><span class="qn">1.</span><p class="sent">Our cleaners always <span class="pgap"></span><select class="hw-field pick" data-k="q1" data-label="1. Our cleaners always ___ gloves and an apron at work." aria-label="Gap 1"><option value="">Choose</option><option value="wear">wear</option><option value="carry">carry</option><option value="dress">dress</option></select> gloves and an apron at&nbsp;work.</p></div>
+    <div class="q question"><span class="qn">2.</span><p class="sent">Before my trip to the Maldives, I want to buy <span class="pgap"></span><select class="hw-field pick" data-k="q2" data-label="2. Before my trip to the Maldives, I want to buy ___ new flip-flops." aria-label="Gap 2"><option value="">Choose</option><option value="a">a</option><option value="a pair of">a pair of</option></select> new&nbsp;flip-flops.</p></div>
+    <div class="q question"><span class="qn">3.</span><p class="sent">At the airport, he's <span class="pgap"></span><select class="hw-field pick" data-k="q3" data-label="3. At the airport, he's ___ two big suitcases." aria-label="Gap 3"><option value="">Choose</option><option value="wearing">wearing</option><option value="carrying">carrying</option><option value="dressing">dressing</option></select> two big&nbsp;suitcases.</p></div>
+    <div class="q question"><span class="qn">4.</span><p class="sent">At Wimbledon, every player <span class="pgap"></span><select class="hw-field pick" data-k="q4" data-label="4. At Wimbledon, every player ___ in white." aria-label="Gap 4"><option value="">Choose</option><option value="wears">wears</option><option value="carries">carries</option><option value="dresses">dresses</option></select> in&nbsp;white.</p></div>
+    <div class="q question"><span class="qn">5.</span><p class="sent">It's cold in Russia in January, so I need <span class="pgap"></span><select class="hw-field pick" data-k="q5" data-label="5. It's cold in Russia in January, so I need ___ warm hat." aria-label="Gap 5"><option value="">Choose</option><option value="a">a</option><option value="a pair of">a pair of</option></select> warm&nbsp;hat.</p></div>
+    <div class="q question"><span class="qn">6.</span><p class="sent">At the gym, I <span class="pgap"></span><select class="hw-field pick" data-k="q6" data-label="6. At the gym, I ___ my phone and keys in a small bag." aria-label="Gap 6"><option value="">Choose</option><option value="wear">wear</option><option value="carry">carry</option><option value="dress">dress</option></select> my phone and keys in a small&nbsp;bag.</p></div>
+    <div class="q question"><span class="qn">7.</span><p class="sent">For the party, she <span class="pgap"></span><select class="hw-field pick" data-k="q7" data-label="7. For the party, she ___ a gold necklace and small earrings." aria-label="Gap 7"><option value="">Choose</option><option value="wears">wears</option><option value="carries">carries</option><option value="dresses">dresses</option></select> a gold necklace and small&nbsp;earrings.</p></div>
+    <div class="q question"><span class="qn">8.</span><p class="sent">My old trainers are worn out, so tomorrow I'll buy <span class="pgap"></span><select class="hw-field pick" data-k="q8" data-label="8. My old trainers are worn out, so tomorrow I'll buy ___ new tennis trainers." aria-label="Gap 8"><option value="">Choose</option><option value="a">a</option><option value="a pair of">a pair of</option></select> new tennis&nbsp;trainers.</p></div>
+    <div class="q question"><span class="qn">9.</span><p class="sent">In the office, he usually <span class="pgap"></span><select class="hw-field pick" data-k="q9" data-label="9. In the office, he usually ___ a shirt and trousers, but no tie." aria-label="Gap 9"><option value="">Choose</option><option value="wears">wears</option><option value="carries">carries</option><option value="dresses">dresses</option></select> a shirt and trousers, but no&nbsp;tie.</p></div>
+    <div class="q question"><span class="qn">10.</span><p class="sent">People in business meetings in Abu Dhabi usually <span class="pgap"></span><select class="hw-field pick" data-k="q10" data-label="10. People in business meetings in Abu Dhabi usually ___ very well." aria-label="Gap 10"><option value="">Choose</option><option value="wear">wear</option><option value="carry">carry</option><option value="dress">dress</option></select> very&nbsp;well.</p></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== TAP-PLACE JS (from Tools/hw_snippets/tap_place.html, unchanged) =====
+   On touch a tile never moves under the finger: sliding scrolls, tiles move only by TAP.
+   A mouse or pen can also drag. Answers live in the hidden <select data-k> stores. */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-k="' + k + '"]') || document.querySelector('[data-k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }
+          else { unpick(); home(t); }
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { if (picked) { place(picked, z); unpick(); } });
+    });
+
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== end TAP-PLACE JS ===== */
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJwMSI6IHsidCI6ICJleGFjdCIsICJhIjogImZsaXAtZmxvcHMifSwgInAyIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYSBzdWl0In0sICJwMyI6IHsidCI6ICJleGFjdCIsICJhIjogImEgY2FwIn0sICJwNCI6IHsidCI6ICJleGFjdCIsICJhIjogImEgbmVja2xhY2UifSwgInA1IjogeyJ0IjogImV4YWN0IiwgImEiOiAiYSBjb2F0In0sICJwNiI6IHsidCI6ICJleGFjdCIsICJhIjogImEgaGF0In0sICJwNyI6IHsidCI6ICJleGFjdCIsICJhIjogImEgc2hpcnQifSwgInA4IjogeyJ0IjogImV4YWN0IiwgImEiOiAidW5kZXJ3ZWFyIn0sICJwOSI6IHsidCI6ICJleGFjdCIsICJhIjogImEgc2tpcnQifSwgInAxMCI6IHsidCI6ICJleGFjdCIsICJhIjogInRyYWluZXJzIn0sICJxMSI6IHsidCI6ICJleGFjdCIsICJhIjogIndlYXIifSwgInEyIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYSBwYWlyIG9mIn0sICJxMyI6IHsidCI6ICJleGFjdCIsICJhIjogImNhcnJ5aW5nIn0sICJxNCI6IHsidCI6ICJleGFjdCIsICJhIjogImRyZXNzZXMifSwgInE1IjogeyJ0IjogImV4YWN0IiwgImEiOiAiYSJ9LCAicTYiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJjYXJyeSJ9LCAicTciOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJ3ZWFycyJ9LCAicTgiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJhIHBhaXIgb2YifSwgInE5IjogeyJ0IjogImV4YWN0IiwgImEiOiAid2VhcnMifSwgInExMCI6IHsidCI6ICJleGFjdCIsICJhIjogImRyZXNzIn19</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

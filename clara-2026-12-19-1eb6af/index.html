@@ -997,9 +997,11 @@ body.mint-game{height:100dvh;max-width:1440px;overflow:hidden;padding:12px 18px;
 /* Five blocks: one row of tabs (the shared flow.css lays out three). */
 .mint-game .block-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:600px){.mint-game .block-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-/* Clara 19 Dec 2026: mixed-number screens. Filled in after measuring at 1280x720. Screen only. */
+/* Clara 19 Dec 2026: mixed-number screens fitted to the exercise viewport at 1280x720. Screen only. */
 @media screen and (min-width:801px) {
  body.mint-game:not(.hw-pdf-mode) .exercise-page .strip-row svg{max-height:28vh}
+ body.mint-game:not(.hw-pdf-mode) .exercise-page .yq{zoom:.8}
+ body.mint-game:not(.hw-pdf-mode) .exercise-page .yq .f-steps{gap:clamp(4px,.9cqh,10px)}
 }
 </style>
 </head>

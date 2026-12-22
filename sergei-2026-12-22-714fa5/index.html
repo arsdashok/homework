@@ -1,0 +1,370 @@
+<!doctype html>
+<!-- hw-mode: online. Closed answers are revealed by the shared hw.js after «Check and send to Dasha». Private marking key: Sergei_Homework_2026-12-22.key.json -->
+<!-- Lesson 22 Dec 2026. ONE shelf: clothes, where you wear them. Lesson: a clothes true/false picture game, then the coursebook task
+     «think of items of clothes» (head / feet / legs / hands / around your neck / when you're cold).
+     Shaky, so this sheet: cap / hat and tie (new on 18 and 22 Dec), tights, feet vs legs (he put boots on «legs»),
+     sunglasses / a bracelet offered for «around your neck», jumper (new), cardigan has buttons.
+     He said he has NEVER worn a tie («Никогда не носил»): no item says he wears one.
+     NO TYPING ANYWHERE (he cannot type inside the page on his phone). Tap tiles and menus only.
+     01 s1..s13 tap-to-place SORT (Tools/hw_snippets/tap_place.html, tp-multi zones, one hidden select per tile, data-field on the tile).
+        Boxes: head 2 (cap, hat), neck 3 (tie, scarf, necklace), hands 2 (gloves, rings), legs 3 (tights, trousers, leggings), feet 3 (boots, socks, trainers).
+        Bank order: no two neighbours share a box. Model «sunglasses: on your eyes» answers no tile.
+     02 q1..q8, a two-option menu INSIDE the gap; four pairs, each pair once in each direction, not next to each other.
+        Correct option positions 1,2,2,1,2,2,1,1 (no 1212 / 2121, no run of 3). Model (earrings / a bracelet) answers no item. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergei · English · 22 December 2026</title>
+<style>
+:root { color-scheme:light; --ink:#162b37; --muted:#536672; --accent:#006b66; --line:#d9e2e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f5f7; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p, .instruction, .note { text-wrap:pretty; }
+.wrap { max-width:1120px; margin:0 auto; padding:48px 36px 24px; }
+.page-header { padding:0 0 28px; }
+.eyebrow { font-size:12px; font-weight:750; letter-spacing:.16em; color:var(--accent); }
+.heading-row { display:flex; justify-content:space-between; gap:24px; align-items:center; margin:18px 0 22px; }
+h1 { font-size:clamp(30px,4.5vw,44px); line-height:1.14; letter-spacing:-.04em; margin:0; font-weight:700; }
+.edition { font-size:13px; text-align:right; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+.exercise { background:white; border:1px solid var(--line); border-radius:20px; padding:30px 40px; margin-bottom:26px; box-shadow:0 4px 16px #162b3704; }
+/* Section name = small label; the instruction = the one bold, biggest line. */
+.section-heading { display:flex; gap:14px; align-items:baseline; margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
+.section-number { font-size:13px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+h2 { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.instruction { font-size:24px; font-weight:650; line-height:1.3; letter-spacing:-.01em; margin:0 0 14px; break-after:avoid; page-break-after:avoid; }
+.note { font-size:15px; color:var(--muted); margin:-6px 0 14px; }
+.model-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:10px; }
+.like { font-size:18px; color:var(--muted); margin:0 0 14px; padding:10px 16px; border-radius:12px; background:#f6f9fa; }
+.like b { color:#1d4ed8; font-weight:650; }
+.qn { display:inline-block; min-width:32px; font-size:16px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.question { page-break-inside:avoid; break-inside:avoid; }
+.nw { white-space:nowrap; }
+
+/* ===== TAP-PLACE CSS (from Tools/hw_snippets/tap_place.html, Sergei's palette) ===== */
+.tp-bank { display:flex; flex-wrap:wrap; gap:10px 12px; padding:12px; border:2px dashed #a4b5c0; border-radius:14px; min-height:64px; margin:6px 0 16px; background:#f8fafb; }
+.tp-tile {
+  font:inherit; font-size:18px; font-weight:600; color:var(--ink); background:#fff;
+  border:1.5px solid #8fa3ae; border-radius:999px; padding:8px 18px; min-height:44px;
+  cursor:pointer; text-align:center; line-height:1.35; box-shadow:0 2px 0 #162b3714; white-space:nowrap;
+  touch-action:manipulation;            /* a touch scrolls the page; never "none" */
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+}
+.tp-zone .tp-tile { color:#1d4ed8; border-color:#7d97c9; }
+.tp-tile.picked { background:#e3f3f1; border-color:var(--accent); box-shadow:0 0 0 3px #bfe3df; }
+.tp-tile.dragging { position:fixed; z-index:1000; pointer-events:none; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.tp-zone { border:2px solid var(--line); border-radius:16px; padding:12px 14px; min-height:120px; cursor:pointer; background:#fff; -webkit-tap-highlight-color:transparent; }
+.tp-zone.ready { border-color:#7fb8b3; background:#f6fbfa; }
+.tp-zone.over { border-color:var(--accent); background:#e3f3f1; }
+.tp-slot { display:flex; flex-wrap:wrap; gap:8px; min-height:44px; align-items:flex-start; }
+.tp-multi .tp-slot { flex-direction:column; align-items:flex-start; }
+.tp-says { display:block; font-size:14px; font-weight:400; margin-top:4px; }
+.tp-bank .tp-says { display:none; }
+.tp-stores { display:none !important; }
+/* ===== end TAP-PLACE CSS ===== */
+.sortbox { page-break-inside:avoid; break-inside:avoid; }
+.zones { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; }
+.zhead { display:block; font-size:20px; font-weight:700; color:var(--accent); margin:0 0 8px; line-height:1.25; }
+.zlines { display:none; }
+
+/* 02: one sentence per row, the menu sits in the gap */
+.items { display:grid; gap:0; }
+.q { display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 6px; padding:12px 0; border-bottom:1px solid #edf1f3; align-items:baseline; }
+.q:last-child { border-bottom:0; }
+.sent { margin:0; font-size:20px; line-height:1.9; }
+.pgap, .prti { display:none; }
+.prti { white-space:nowrap; }
+select.pick { font:inherit; font-weight:600; vertical-align:middle; }
+
+/* Local preview only: the shared hw.css styles .hw-field on the live page. */
+input, select { font:inherit; color:#1d4ed8; background:#f8fafb; border:1.5px solid #a4b5c0; border-radius:8px; padding:6px 10px; }
+select { min-height:44px; min-width:130px; }
+.prt { display:none; }
+
+/* Screens: whole width, big type (Dasha, 1 Nov 2026). */
+@media screen and (min-width:900px) {
+  body { font-size:24px; }
+  .wrap { max-width:1640px; padding:44px 48px 36px; }
+  .eyebrow { font-size:16px; }
+  h1 { font-size:52px; }
+  .edition { font-size:17px; }
+  .page-meta { font-size:19px; }
+  .exercise { padding:34px 48px 38px; margin-bottom:30px; }
+  .section-number, h2 { font-size:18px; }
+  .instruction { font-size:38px; margin:4px 0 18px; }
+  .note { font-size:22px; }
+  .like { font-size:26px; padding:14px 22px; margin-bottom:20px; }
+  .model-tag { font-size:16px; }
+  .qn { font-size:22px; min-width:44px; }
+  .tp-bank { gap:14px 16px; padding:16px 18px; margin-bottom:22px; }
+  .tp-tile { font-size:27px; padding:10px 24px; min-height:60px; }
+  .zones { gap:20px; }
+  .tp-zone { min-height:300px; padding:16px 18px; }
+  .zhead { font-size:28px; margin-bottom:12px; }
+  .tp-slot { gap:12px; }
+  .q { grid-template-columns:44px minmax(0,1fr); padding:16px 0; align-items:center; }
+  .sent { font-size:30px; line-height:1.8; }
+  select.pick { font-size:26px; height:58px; min-width:200px; padding:2px 12px; }
+}
+@media screen and (min-width:900px) and (max-width:1549px) {
+  .zones { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tp-zone { min-height:220px; }
+}
+@media (max-width:620px) {
+  body { font-size:17px; } .wrap { padding:28px 14px 16px; } .exercise { padding:22px 16px; border-radius:14px; }
+  .instruction { font-size:21px; } .edition { font-size:12px; }
+  .like { font-size:17px; }
+  .sent { font-size:19px; }
+  .zones { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .zones .tp-zone:last-child { grid-column:1 / -1; }
+  .tp-zone { min-height:110px; padding:10px; }
+  .zhead { font-size:17px; }
+  .tp-tile { font-size:17px; padding:7px 14px; }
+  /* the word bank stays in view while he scrolls to the boxes */
+  .sortbox .tp-bank { position:sticky; top:0; z-index:5; box-shadow:0 6px 12px #162b3712; }
+}
+@media (min-width:621px) and (max-width:899px) {
+  .zones { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@page { size:A4; margin:11mm; }
+@media print {
+  .prt { display:block !important; } .scr { display:none !important; }
+  .prti { display:inline !important; color:var(--muted); margin-left:4px; }
+  body { background:white; font-size:11pt; line-height:1.35; } .wrap { padding:0; max-width:none; }
+  .page-header { padding-bottom:6px; } .heading-row { margin:2px 0 6px; } .page-meta { padding-top:6px; font-size:12px; }
+  h1 { font-size:26px; }
+  .exercise { box-shadow:none; padding:10px 18px; margin-bottom:8px; border-radius:14px; }
+  .section-heading { margin-bottom:2px; } h2, .section-number { font-size:10px; }
+  .instruction { font-size:15px; margin-bottom:6px; } .note { font-size:11px; margin:-4px 0 5px; }
+  .like { font-size:12px; padding:4px 10px; margin-bottom:6px; } .model-tag { font-size:10px; }
+  .qn { font-size:11px; min-width:20px; }
+  .tp-bank { padding:6px 8px; gap:5px 7px; min-height:0; margin:4px 0 8px; border-width:1.2px; }
+  .tp-tile { font-size:11px; padding:2px 10px; min-height:0; box-shadow:none; }
+  .tp-tile.picked { box-shadow:none; }
+  .zones { grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+  .tp-zone { min-height:0; padding:6px 8px; border-width:1.2px; }
+  .zhead { font-size:12px; margin-bottom:2px; }
+  .tp-slot { gap:4px; min-height:0; }
+  .zlines { display:block; }
+  .zlines div { height:20px; border-bottom:1px solid #a4b5c0; }
+  .tp-slot:has(.tp-tile) + .zlines { display:none; }
+  .q { grid-template-columns:22px minmax(0,1fr); gap:2px 8px; padding:4px 0; align-items:center; }
+  .sent { font-size:13px; line-height:1.6; }
+  select.pick { display:none !important; }
+  .pgap { display:inline-block; width:90px; border-bottom:1px solid #536672; height:12px; vertical-align:baseline; }
+}
+body.hw-pdf-mode { background:white; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Sergei" data-sheet="English 2026-12-22" data-sheet-id="sergei-2026-12-22-english">
+<div id="sheet">
+
+<main class="wrap">
+<header class="page-header">
+  <div class="eyebrow">ENGLISH / PRACTICE NOTES</div>
+  <div class="heading-row"><h1>Clothes: where do you wear&nbsp;it?</h1><span class="edition">22 DEC 2026</span></div>
+  <div class="page-meta"><span>Sergei</span><span>About 10&nbsp;minutes</span></div>
+</header>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">01</span><h2>Head, neck, hands, legs, feet</h2></div>
+  <p class="instruction">Where do you wear it? Put each word in the right&nbsp;box.</p>
+  <p class="note scr">Tap a word, then tap its box. Two or three words go in each box. Tap a placed word to send it&nbsp;back.</p>
+  <p class="note prt">Write each word in the right box. Two or three words go in each&nbsp;box.</p>
+  <p class="like"><span class="model-tag">Like this</span><span class="nw">sunglasses &nbsp;→&nbsp; <b>on your eyes</b></span></p>
+  <div class="tp sortbox">
+    <div class="tp-bank">
+      <button type="button" class="tp-tile" data-value="a tie" data-store="s1" data-field="s1">a tie</button>
+      <button type="button" class="tp-tile" data-value="boots" data-store="s2" data-field="s2">boots</button>
+      <button type="button" class="tp-tile" data-value="a cap" data-store="s3" data-field="s3">a cap</button>
+      <button type="button" class="tp-tile" data-value="tights" data-store="s4" data-field="s4">tights</button>
+      <button type="button" class="tp-tile" data-value="gloves" data-store="s5" data-field="s5">gloves</button>
+      <button type="button" class="tp-tile" data-value="a scarf" data-store="s6" data-field="s6">a scarf</button>
+      <button type="button" class="tp-tile" data-value="trousers" data-store="s7" data-field="s7">trousers</button>
+      <button type="button" class="tp-tile" data-value="socks" data-store="s8" data-field="s8">socks</button>
+      <button type="button" class="tp-tile" data-value="a hat" data-store="s9" data-field="s9">a hat</button>
+      <button type="button" class="tp-tile" data-value="rings" data-store="s10" data-field="s10">rings</button>
+      <button type="button" class="tp-tile" data-value="leggings" data-store="s11" data-field="s11">leggings</button>
+      <button type="button" class="tp-tile" data-value="a necklace" data-store="s12" data-field="s12">a necklace</button>
+      <button type="button" class="tp-tile" data-value="trainers" data-store="s13" data-field="s13">trainers</button>
+    </div>
+    <div class="zones">
+      <div class="tp-zone tp-multi" data-value="On your head"><span class="zhead">On your head</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="Around your neck"><span class="zhead">Around your neck</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="On your hands"><span class="zhead">On your hands</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="On your legs"><span class="zhead">On your legs</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div></div></div>
+      <div class="tp-zone tp-multi" data-value="On your feet"><span class="zhead">On your feet</span><div class="tp-slot"></div><div class="zlines"><div></div><div></div><div></div></div></div>
+    </div>
+    <div class="tp-stores" hidden>
+      <select data-k="s1" data-label="01.1 a tie: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s2" data-label="01.2 boots: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s3" data-label="01.3 a cap: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s4" data-label="01.4 tights: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s5" data-label="01.5 gloves: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s6" data-label="01.6 a scarf: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s7" data-label="01.7 trousers: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s8" data-label="01.8 socks: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s9" data-label="01.9 a hat: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s10" data-label="01.10 rings: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s11" data-label="01.11 leggings: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s12" data-label="01.12 a necklace: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+      <select data-k="s13" data-label="01.13 trainers: where?" tabindex="-1" aria-hidden="true" class="hw-field"><option value=""></option><option value="On your head">On your head</option><option value="Around your neck">Around your neck</option><option value="On your hands">On your hands</option><option value="On your legs">On your legs</option><option value="On your feet">On your feet</option></select>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">02</span><h2>Cap or hat, tie or tights</h2></div>
+  <p class="instruction scr">Choose the right word for each&nbsp;gap.</p>
+  <p class="instruction prt">Write the right word in each&nbsp;gap.</p>
+  <p class="like"><span class="model-tag">Like this</span>You wear <b>earrings</b> on your ears. &nbsp;(earrings /&nbsp;a&nbsp;bracelet)</p>
+  <div class="items">
+    <div class="q question"><span class="qn">1.</span><p class="sent">Like baseball players, many tennis players wear a white <span class="pgap"></span><span class="prti">(cap /&nbsp;hat)</span><select class="hw-field pick" data-k="q1" data-label="1. Like baseball players, many tennis players wear a white ___ to keep the sun out of their eyes." aria-label="Gap 1"><option value="">Choose</option><option value="cap">cap</option><option value="hat">hat</option></select> to keep the sun out of their&nbsp;eyes.</p></div>
+    <div class="q question"><span class="qn">2.</span><p class="sent">At business meetings in Abu Dhabi, many men wear a dark suit, a white <span style="white-space:nowrap">shirt and <span class="pgap"></span><span class="prti">(tights /&nbsp;a tie)</span></span><select class="hw-field pick" data-k="q2" data-label="2. At business meetings in Abu Dhabi, many men wear a dark suit, a white shirt and ___." aria-label="Gap 2"><option value="">Choose</option><option value="tights">tights</option><option value="a tie">a tie</option></select>.</p></div>
+    <div class="q question"><span class="qn">3.</span><p class="sent">On a cold Abu Dhabi night, I wear a warm <span class="pgap"></span><span class="prti">(cardigan /&nbsp;jumper)</span><select class="hw-field pick" data-k="q3" data-label="3. On a cold Abu Dhabi night, I wear a warm ___ with no buttons." aria-label="Gap 3"><option value="">Choose</option><option value="cardigan">cardigan</option><option value="jumper">jumper</option></select> with no&nbsp;buttons.</p></div>
+    <div class="q question"><span class="qn">4.</span><p class="sent">In Russia in January, many women wear <span class="pgap"></span><span class="prti">(tights /&nbsp;a tie)</span><select class="hw-field pick" data-k="q4" data-label="4. In Russia in January, many women wear ___ under a skirt to keep their legs warm." aria-label="Gap 4"><option value="">Choose</option><option value="tights">tights</option><option value="a tie">a tie</option></select> under a skirt to keep their legs&nbsp;warm.</p></div>
+    <div class="q question"><span class="qn">5.</span><p class="sent">Trousers are for your legs, and shoes and boots are for your <span class="pgap"></span><span class="prti">(legs /&nbsp;feet)</span><select class="hw-field pick" data-k="q5" data-label="5. Trousers are for your legs, and shoes and boots are for your ___." aria-label="Gap 5"><option value="">Choose</option><option value="legs">legs</option><option value="feet">feet</option></select>.</p></div>
+    <div class="q question"><span class="qn">6.</span><p class="sent">On the beach in the Maldives, many women wear a big <span class="pgap"></span><span class="prti">(cap /&nbsp;hat)</span><select class="hw-field pick" data-k="q6" data-label="6. On the beach in the Maldives, many women wear a big ___ to keep the sun off their face and shoulders." aria-label="Gap 6"><option value="">Choose</option><option value="cap">cap</option><option value="hat">hat</option></select> to keep the sun off their face and&nbsp;shoulders.</p></div>
+    <div class="q question"><span class="qn">7.</span><p class="sent">Before tennis, I put socks and trainers on my <span class="pgap"></span><span class="prti">(feet /&nbsp;legs)</span><select class="hw-field pick" data-k="q7" data-label="7. Before tennis, I put socks and trainers on my ___." aria-label="Gap 7"><option value="">Choose</option><option value="feet">feet</option><option value="legs">legs</option></select>.</p></div>
+    <div class="q question"><span class="qn">8.</span><p class="sent">For the drone show on the embankment, take a <span class="pgap"></span><span class="prti">(cardigan /&nbsp;jumper)</span><select class="hw-field pick" data-k="q8" data-label="8. For the drone show on the embankment, take a ___ with buttons, so you can open it if you&#x27;re warm." aria-label="Gap 8"><option value="">Choose</option><option value="cardigan">cardigan</option><option value="jumper">jumper</option></select> with buttons, so you can open it if you're&nbsp;warm.</p></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== TAP-PLACE JS (from Tools/hw_snippets/tap_place.html, unchanged) =====
+   On touch a tile never moves under the finger: sliding scrolls, tiles move only by TAP.
+   A mouse or pen can also drag. Answers live in the hidden <select data-k> stores. */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-k="' + k + '"]') || document.querySelector('[data-k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }
+          else { unpick(); home(t); }
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { if (picked) { place(picked, z); unpick(); } });
+    });
+
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== end TAP-PLACE JS ===== */
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJzMSI6IHsidCI6ICJleGFjdCIsICJhIjogIkFyb3VuZCB5b3VyIG5lY2sifSwgInMyIjogeyJ0IjogImV4YWN0IiwgImEiOiAiT24geW91ciBmZWV0In0sICJzMyI6IHsidCI6ICJleGFjdCIsICJhIjogIk9uIHlvdXIgaGVhZCJ9LCAiczQiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJPbiB5b3VyIGxlZ3MifSwgInM1IjogeyJ0IjogImV4YWN0IiwgImEiOiAiT24geW91ciBoYW5kcyJ9LCAiczYiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJBcm91bmQgeW91ciBuZWNrIn0sICJzNyI6IHsidCI6ICJleGFjdCIsICJhIjogIk9uIHlvdXIgbGVncyJ9LCAiczgiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJPbiB5b3VyIGZlZXQifSwgInM5IjogeyJ0IjogImV4YWN0IiwgImEiOiAiT24geW91ciBoZWFkIn0sICJzMTAiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJPbiB5b3VyIGhhbmRzIn0sICJzMTEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJPbiB5b3VyIGxlZ3MifSwgInMxMiI6IHsidCI6ICJleGFjdCIsICJhIjogIkFyb3VuZCB5b3VyIG5lY2sifSwgInMxMyI6IHsidCI6ICJleGFjdCIsICJhIjogIk9uIHlvdXIgZmVldCJ9LCAicTEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJjYXAifSwgInEyIjogeyJ0IjogImV4YWN0IiwgImEiOiAiYSB0aWUifSwgInEzIjogeyJ0IjogImV4YWN0IiwgImEiOiAianVtcGVyIn0sICJxNCI6IHsidCI6ICJleGFjdCIsICJhIjogInRpZ2h0cyJ9LCAicTUiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJmZWV0In0sICJxNiI6IHsidCI6ICJleGFjdCIsICJhIjogImhhdCJ9LCAicTciOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJmZWV0In0sICJxOCI6IHsidCI6ICJleGFjdCIsICJhIjogImNhcmRpZ2FuIn19</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

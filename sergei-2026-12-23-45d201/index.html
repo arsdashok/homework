@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- hw-mode: online. Closed answers are revealed by the shared hw.js after «Check and send to Dasha». Private marking key: Sergei_Homework_2026-12-23.key.json -->
+<!-- Lesson 23 Dec 2026. ONE shelf: describing what people are wearing (Dasha's ~12 fashion photos; every sentence starts
+     He's / She's / They're wearing, bags = carrying; be descriptive: size, colour, material; light / dark before the colour).
+     Shaky on the tape: «he's wearing a brown bag» (carrying came after ~10 s, prompted); «a black trousers», «he's wearing watches»;
+     «a classic suitcase» for a suit, «dark blue scarf» for a tie, «sportive costume» for a tracksuit; «blue dark» for dark blue.
+     NO TYPING ANYWHERE (he cannot type inside the page on his phone). Tap tiles and menus only.
+     01 b1..b6, tap-only word order (his familiar mechanic, as 28 Oct and 16 Dec: tiles move only by tap, touch-action:manipulation,
+        answer in a hidden <input data-k>, visible twin = .build[data-field]). EVERY row has exactly ONE extra tile, so each row has one right answer:
+        b1 extra «suitcase» (dark blue order), b2 «wearing» on a bag, b3 «a» on plural trousers, b4 «watches», b5 «a» on plural shoes
+        (light grey order), b6 «wearing» on a bag. «in her hand» glued on b2; b6 has no hand tile (after gates, 23 Dec), so «bag» alone decides; «wide-legged trousers» glued
+        so «black» has one place. Model «she's wearing a khaki jacket», extra «is»: khaki and «is» are in no item.
+     02 q1..q7, a two-option menu INSIDE the gap, today's words: suit / costume (костюм calque), stripy / stripes, tracksuit / sports costume (his calque); q5 wearing / carrying a suitcase (gates: replaced the sportswear item); heading neutral «Clothes words»;
+        tie / scarf, underneath / on top, denim / jeans. Not a repeat of the 18 Dec menus (wear / carry / dress, a / a pair of).
+        Correct option positions 2,2,1,1,2,1,1 (no alternation, no run of 3). No item text shows another item's answer.
+        Model «black high heels (high heels / beanie hat)» answers no item.
+     Kept out: his own clothes, Dasha's trips, leaf blower and bow (rare words). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sergei · English · 23 December 2026</title>
+<style>
+:root { color-scheme:light; --ink:#162b37; --muted:#536672; --accent:#006b66; --line:#d9e2e7; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f1f5f7; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+p, .instruction, .note { text-wrap:pretty; }
+.wrap { max-width:1120px; margin:0 auto; padding:48px 36px 24px; }
+.page-header { padding:0 0 28px; }
+.eyebrow { font-size:12px; font-weight:750; letter-spacing:.16em; color:var(--accent); }
+.heading-row { display:flex; justify-content:space-between; gap:24px; align-items:center; margin:18px 0 22px; }
+h1 { font-size:clamp(30px,4.5vw,44px); line-height:1.14; letter-spacing:-.04em; margin:0; font-weight:700; }
+.edition { font-size:13px; text-align:right; line-height:1.7; white-space:nowrap; color:var(--muted); }
+.page-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:14px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+.exercise { background:white; border:1px solid var(--line); border-radius:20px; padding:30px 40px; margin-bottom:26px; box-shadow:0 4px 16px #162b3704; }
+/* Section name = small label; the instruction = the one bold, biggest line. */
+.section-heading { display:flex; gap:14px; align-items:baseline; margin-bottom:8px; break-after:avoid; page-break-after:avoid; }
+.section-number { font-size:13px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+h2 { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.instruction { font-size:24px; font-weight:650; line-height:1.3; letter-spacing:-.01em; margin:0 0 14px; break-after:avoid; page-break-after:avoid; }
+.note { font-size:15px; color:var(--muted); margin:-6px 0 14px; }
+.qn { display:inline-block; min-width:32px; font-size:16px; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.question { page-break-inside:avoid; break-inside:avoid; }
+.model-tag { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:10px; }
+.like { font-size:18px; color:var(--muted); margin:0 0 14px; padding:10px 16px; border-radius:12px; background:#f6f9fa; }
+.like b { color:#1d4ed8; font-weight:650; }
+.nw { white-space:nowrap; }
+
+/* 01: word order, tap only */
+.bq { padding:12px 0 14px; border-bottom:1px solid #edf1f3; }
+@media print { .bq { border-bottom:0; } }
+.bq:last-of-type { border-bottom:0; }
+.bq-grid { display:grid; grid-template-columns:32px minmax(0,1fr); gap:8px 6px; align-items:start; }
+.bq-line { display:flex; align-items:center; gap:10px; }
+.build { flex:1; display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-height:56px; padding:8px 12px; border:2px dashed #a4b5c0; border-radius:14px; background:#f8fafb; }
+.qmark { font-size:26px; font-weight:700; color:var(--muted); }
+.tiles { display:flex; flex-wrap:wrap; gap:10px 12px; padding:4px 0 2px; min-height:52px; align-content:flex-start; }
+.wchip { font:inherit; font-size:18px; font-weight:600; color:var(--ink); background:white; border:1.5px solid #8fa3ae; border-radius:999px; padding:8px 18px; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; white-space:nowrap; box-shadow:0 2px 0 #162b3714; }
+.build .wchip { color:#1d4ed8; border-color:#7d97c9; }
+.wchip.model { cursor:default; color:var(--muted); background:#eef3f5; border-style:dashed; box-shadow:none; }
+.wchip.model.spare { text-decoration:line-through; }
+.example { background:#f6f9fa; border-radius:14px; padding:10px 14px; margin:0 0 8px; }
+.example .bq-line { flex-wrap:wrap; }
+.example .build { flex:0 1 auto; background:white; }
+.store { display:none; }
+.wline { height:22px; border-bottom:1.2px solid #8fa3ae; margin:2px 0 0; }
+
+/* 02: one sentence per row, the menu sits in the gap */
+.items { display:grid; gap:0; }
+.q { display:grid; grid-template-columns:32px minmax(0,1fr); gap:2px 6px; padding:12px 0; border-bottom:1px solid #edf1f3; align-items:baseline; }
+.q:last-child { border-bottom:0; }
+.sent { margin:0; font-size:20px; line-height:1.9; }
+.pgap, .prti { display:none; }
+.prti { white-space:nowrap; }
+select.pick { font:inherit; font-weight:600; vertical-align:middle; }
+
+/* Local preview only: the shared hw.css styles .hw-field on the live page. */
+input, select { font:inherit; color:#1d4ed8; background:#f8fafb; border:1.5px solid #a4b5c0; border-radius:8px; padding:6px 10px; }
+select { min-height:44px; min-width:130px; }
+.prt { display:none; }
+
+/* Screens: whole width, big type (Dasha, 1 Nov 2026). */
+@media screen and (min-width:900px) {
+  body { font-size:24px; }
+  .wrap { max-width:1640px; padding:44px 48px 36px; }
+  .eyebrow { font-size:16px; }
+  h1 { font-size:52px; }
+  .edition { font-size:17px; }
+  .page-meta { font-size:19px; }
+  .exercise { padding:34px 48px 38px; margin-bottom:30px; }
+  .section-number, h2 { font-size:18px; }
+  .instruction { font-size:38px; margin:4px 0 18px; }
+  .note { font-size:22px; }
+  .like { font-size:26px; padding:14px 22px; margin-bottom:20px; }
+  .model-tag { font-size:16px; }
+  .qn { font-size:22px; min-width:44px; }
+  /* word order: the box on the left, the words on the right */
+  .bq { padding:18px 0 20px; }
+  .bq-grid { grid-template-columns:44px minmax(0,6fr) minmax(0,5fr); gap:10px 40px; align-items:center; }
+  .build { min-height:72px; padding:10px 14px; gap:10px; }
+  .qmark { font-size:34px; }
+  .wchip { font-size:26px; padding:10px 22px; }
+  .tiles { gap:12px 14px; min-height:0; }
+  .example { padding:14px 20px; }
+  .example .tiles { display:inline-flex; vertical-align:middle; margin-left:24px; }
+  .q { grid-template-columns:44px minmax(0,1fr); padding:16px 0; align-items:center; }
+  .sent { font-size:30px; line-height:1.8; }
+  select.pick { font-size:26px; height:58px; min-width:200px; padding:2px 12px; }
+}
+@media screen and (min-width:900px) and (max-width:1399px) {
+  /* laptop: the words sit under their box, so neither is squeezed */
+  .bq-grid { grid-template-columns:44px minmax(0,1fr); gap:12px 10px; }
+  .bq-grid .tiles { grid-column:2; }
+}
+@media (max-width:620px) {
+  body { font-size:17px; } .wrap { padding:28px 14px 16px; } .exercise { padding:22px 16px; border-radius:14px; }
+  .instruction { font-size:21px; } .edition { font-size:12px; }
+  .like { font-size:17px; }
+  .sent { font-size:19px; }
+  .bq-grid { grid-template-columns:28px minmax(0,1fr); }
+  .bq-grid .tiles { grid-column:2; }
+  .wchip { font-size:17px; padding:7px 14px; white-space:normal; }
+  .build { min-height:52px; padding:6px 8px; }
+  .example .qmark { display:none; } .example .model-tag { width:100%; }
+}
+@page { size:A4; margin:11mm; }
+@media print {
+  .prt { display:block !important; } .scr { display:none !important; }
+  .prti { display:inline !important; color:var(--muted); margin-left:4px; }
+  body { background:white; font-size:11pt; line-height:1.35; } .wrap { padding:0; max-width:none; }
+  .page-header { padding-bottom:6px; } .heading-row { margin:2px 0 6px; } .page-meta { padding-top:6px; font-size:12px; }
+  h1 { font-size:26px; }
+  .exercise { box-shadow:none; padding:10px 18px; margin-bottom:8px; border-radius:14px; }
+  .section-heading { margin-bottom:2px; } h2, .section-number { font-size:10px; }
+  .instruction { font-size:15px; margin-bottom:6px; } .note { font-size:11px; margin:-4px 0 5px; }
+  .like { font-size:12px; padding:4px 10px; margin-bottom:6px; } .model-tag { font-size:10px; }
+  .qn { font-size:11px; min-width:20px; }
+  .bq { padding:4px 0 5px; }
+  .bq-grid { grid-template-columns:22px minmax(0,1fr); gap:3px 6px; }
+  .bq-grid .tiles { grid-column:2; }
+  .bq .build, .bq .qmark, .bq .bq-grid > .bq-line { display:none; }
+  .wline { height:26px; margin-left:28px; }
+  .example .build { display:flex; min-height:24px; padding:2px 8px; border-width:1.2px; } .example .qmark { display:inline; font-size:13px; }
+  .example { padding:3px 10px; margin-bottom:5px; }
+  .tiles { padding:0; gap:4px 6px; min-height:0; } .wchip { font-size:11px; padding:1px 9px; box-shadow:none; }
+  .q { grid-template-columns:22px minmax(0,1fr); gap:2px 8px; padding:4px 0; align-items:center; }
+  .sent { font-size:13px; line-height:1.6; }
+  select.pick { display:none !important; }
+  .pgap { display:inline-block; width:90px; border-bottom:1px solid #536672; height:12px; vertical-align:baseline; }
+}
+body.hw-pdf-mode { background:white; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Sergei" data-sheet="English 2026-12-23" data-sheet-id="sergei-2026-12-23-english">
+<div id="sheet">
+
+<main class="wrap">
+<header class="page-header">
+  <div class="eyebrow">ENGLISH / PRACTICE NOTES</div>
+  <div class="heading-row"><h1>What is he&nbsp;wearing?</h1><span class="edition">23 DEC 2026</span></div>
+  <div class="page-meta"><span>Sergei</span><span>About 6&nbsp;minutes</span></div>
+</header>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">01</span><h2>Describe the outfit</h2></div>
+  <p class="instruction scr">Put the words in order to make a&nbsp;sentence.</p>
+  <p class="instruction prt">Write the words in order to make a&nbsp;sentence.</p>
+  <p class="note scr">Tap the words one by one. Tap a word in the box to send it back. One word in each row is&nbsp;extra.</p>
+  <p class="note prt">One word in each row is&nbsp;extra.</p>
+  <div class="example">
+    <div class="bq-line"><span class="model-tag">Like this</span><div class="build" aria-hidden="true"><span class="wchip model">she's</span><span class="wchip model">wearing</span><span class="wchip model">a</span><span class="wchip model">khaki</span><span class="wchip model">jacket</span></div><span class="qmark">.</span><div class="tiles"><span class="model-tag">Extra:</span><span class="wchip model spare">is</span></div></div>
+  </div>
+
+  <div class="question bq"><div class="bq-grid"><span class="qn">1.</span><div class="bq-line"><div class="build" data-b="b1" data-field="b1"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b1"><button type="button" class="wchip" data-i="0">blue</button><button type="button" class="wchip" data-i="1">suitcase</button><button type="button" class="wchip" data-i="2">he's</button><button type="button" class="wchip" data-i="3">a</button><button type="button" class="wchip" data-i="4">suit</button><button type="button" class="wchip" data-i="5">wearing</button><button type="button" class="wchip" data-i="6">dark</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">2.</span><div class="bq-line"><div class="build" data-b="b2" data-field="b2"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b2"><button type="button" class="wchip" data-i="0">in her hand</button><button type="button" class="wchip" data-i="1">black</button><button type="button" class="wchip" data-i="2">carrying</button><button type="button" class="wchip" data-i="3">she's</button><button type="button" class="wchip" data-i="4">small</button><button type="button" class="wchip" data-i="5">wearing</button><button type="button" class="wchip" data-i="6">bag</button><button type="button" class="wchip" data-i="7">a</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">3.</span><div class="bq-line"><div class="build" data-b="b3" data-field="b3"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b3"><button type="button" class="wchip" data-i="0">wide-legged trousers</button><button type="button" class="wchip" data-i="1">a</button><button type="button" class="wchip" data-i="2">they're</button><button type="button" class="wchip" data-i="3">black</button><button type="button" class="wchip" data-i="4">wearing</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">4.</span><div class="bq-line"><div class="build" data-b="b4" data-field="b4"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b4"><button type="button" class="wchip" data-i="0">watch</button><button type="button" class="wchip" data-i="1">he's</button><button type="button" class="wchip" data-i="2">silver</button><button type="button" class="wchip" data-i="3">watches</button><button type="button" class="wchip" data-i="4">wearing</button><button type="button" class="wchip" data-i="5">a</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">5.</span><div class="bq-line"><div class="build" data-b="b5" data-field="b5"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b5"><button type="button" class="wchip" data-i="0">suede</button><button type="button" class="wchip" data-i="1">a</button><button type="button" class="wchip" data-i="2">grey</button><button type="button" class="wchip" data-i="3">she's</button><button type="button" class="wchip" data-i="4">shoes</button><button type="button" class="wchip" data-i="5">light</button><button type="button" class="wchip" data-i="6">wearing</button></div></div><div class="prt wline"></div></div>
+  <div class="question bq"><div class="bq-grid"><span class="qn">6.</span><div class="bq-line"><div class="build" data-b="b6" data-field="b6"></div><span class="qmark">.</span></div>
+    <div class="tiles" data-b="b6"><button type="button" class="wchip" data-i="0">leather</button><button type="button" class="wchip" data-i="1">wearing</button><button type="button" class="wchip" data-i="2">bag</button><button type="button" class="wchip" data-i="4">a</button><button type="button" class="wchip" data-i="5">he's</button><button type="button" class="wchip" data-i="6">brown</button><button type="button" class="wchip" data-i="7">carrying</button></div></div><div class="prt wline"></div></div>
+  <div class="store">
+    <input data-k="b1" data-label="01.1 Word order: a suit" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b2" data-label="01.2 Word order: a bag in her hand" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b3" data-label="01.3 Word order: trousers" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b4" data-label="01.4 Word order: a watch" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b5" data-label="01.5 Word order: shoes" tabindex="-1" aria-hidden="true" class="hw-field">
+    <input data-k="b6" data-label="01.6 Word order: a brown leather bag" tabindex="-1" aria-hidden="true" class="hw-field">
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="section-heading"><span class="section-number">02</span><h2>Clothes words</h2></div>
+  <p class="instruction scr">Choose the right word for each&nbsp;gap.</p>
+  <p class="instruction prt">Write the right word in each&nbsp;gap.</p>
+  <p class="like"><span class="model-tag">Like this</span>For the party, she's wearing black <b>high heels</b>. &nbsp;(high heels /&nbsp;beanie&nbsp;hat)</p>
+  <div class="items">
+    <div class="q question"><span class="qn">1.</span><p class="sent">For a job interview, he's wearing a dark&nbsp;grey <span class="pgap"></span><span class="prti">(costume /&nbsp;suit)</span><select class="hw-field pick" data-k="q1" data-label="1. For a job interview, he's wearing a dark grey ___." aria-label="Gap 1"><option value="">Choose</option><option value="costume">costume</option><option value="suit">suit</option></select>.</p></div>
+    <div class="q question"><span class="qn">2.</span><p class="sent">He's wearing a blue and white <span class="pgap"></span><span class="prti">(stripes /&nbsp;stripy)</span><select class="hw-field pick" data-k="q2" data-label="2. He's wearing a blue and white ___ jumper." aria-label="Gap 2"><option value="">Choose</option><option value="stripes">stripes</option><option value="stripy">stripy</option></select> jumper.</p></div>
+    <div class="q question"><span class="qn">3.</span><p class="sent">For his morning run in the park, he's wearing a&nbsp;grey <span class="pgap"></span><span class="prti">(tracksuit /&nbsp;sports costume)</span><select class="hw-field pick" data-k="q3" data-label="3. For his morning run in the park, he's wearing a grey ___." aria-label="Gap 3"><option value="">Choose</option><option value="tracksuit">tracksuit</option><option value="sports costume">sports costume</option></select>.</p></div>
+    <div class="q question"><span class="qn">4.</span><p class="sent">For his sister's wedding, he's wearing a white shirt and <span style="white-space:nowrap">a&nbsp;<span class="pgap"></span><span class="prti">(tie /&nbsp;scarf)</span><select class="hw-field pick" data-k="q4" data-label="4. For his sister's wedding, he's wearing a white shirt and a ___." aria-label="Gap 4"><option value="">Choose</option><option value="tie">tie</option><option value="scarf">scarf</option></select>.</span></p></div>
+    <div class="q question"><span class="qn">5.</span><p class="sent">At the airport, he's <span class="pgap"></span><span class="prti">(wearing /&nbsp;carrying)</span><select class="hw-field pick" data-k="q5" data-label="5. At the airport, he's ___ a big suitcase." aria-label="Gap 5"><option value="">Choose</option><option value="wearing">wearing</option><option value="carrying">carrying</option></select> a big&nbsp;suitcase.</p></div>
+    <div class="q question"><span class="qn">6.</span><p class="sent">At the airport, she's wearing a leather jacket with a white tank&nbsp;top <span class="pgap"></span><span class="prti">(underneath /&nbsp;on&nbsp;top)</span><select class="hw-field pick" data-k="q6" data-label="6. At the airport, she's wearing a leather jacket with a white tank top ___." aria-label="Gap 6"><option value="">Choose</option><option value="underneath">underneath</option><option value="on top">on top</option></select>.</p></div>
+    <div class="q question"><span class="qn">7.</span><p class="sent">On holiday in the Maldives, she's wearing light&nbsp;blue <span class="pgap"></span><span class="prti">(denim /&nbsp;jeans)</span><select class="hw-field pick" data-k="q7" data-label="7. On holiday in the Maldives, she's wearing light blue ___ shorts." aria-label="Gap 7"><option value="">Choose</option><option value="denim">denim</option><option value="jeans">jeans</option></select> shorts.</p></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* Word order by TAP only (Dasha, 20 Oct 2026: on a phone a tile never moves under the finger).
+   Tap a word in the bank: it goes to the end of the box. Tap a word in the box: it goes back.
+   The answer lives in a hidden <input data-k> (value = the words joined by spaces), so hw.js saving,
+   the key, the marks (shown on the .build twin via data-field) and the emailed PDF work as usual.
+   Nothing on this sheet needs the keyboard (he cannot type inside the link). */
+(function () {
+  function init() {
+    var store = {}; document.querySelectorAll(".store input").forEach(function (s) { store[s.dataset.k] = s; });
+    document.querySelectorAll(".build[data-b]").forEach(function (build) {
+      var k = build.dataset.b, bank = document.querySelector('.tiles[data-b="' + k + '"]'), s = store[k];
+      if (!bank || !s) return;
+      var chips = [].slice.call(bank.querySelectorAll(".wchip"));
+      function sync() {
+        var v = [].map.call(build.querySelectorAll(".wchip"), function (c) { return c.textContent; }).join(" ");
+        if (s.value !== v) { s.value = v; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      }
+      function toBank(chip) {
+        var n = +chip.dataset.i, after = null;
+        [].slice.call(bank.querySelectorAll(".wchip")).some(function (o) { if (+o.dataset.i > n) { after = o; return true; } return false; });
+        bank.insertBefore(chip, after);
+      }
+      if (s.value) {
+        var rest = s.value.trim(), guard = 0;
+        while (rest && guard++ < 20) {
+          var hit = null;
+          chips.forEach(function (c) { if (!hit && c.parentNode !== build && (rest === c.textContent || rest.indexOf(c.textContent + " ") === 0)) hit = c; });
+          if (!hit) break;
+          build.appendChild(hit); rest = rest.slice(hit.textContent.length).trim();
+        }
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (chip.parentNode === build) toBank(chip); else build.appendChild(chip);
+          sync();
+        });
+      });
+    });
+  }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJiMSI6IHsidCI6ICJ3b3JkcyIsICJhIjogImhlJ3Mgd2VhcmluZyBhIGRhcmsgYmx1ZSBzdWl0In0sICJiMiI6IHsidCI6ICJ3b3JkcyIsICJhIjogInNoZSdzIGNhcnJ5aW5nIGEgc21hbGwgYmxhY2sgYmFnIGluIGhlciBoYW5kIn0sICJiMyI6IHsidCI6ICJ3b3JkcyIsICJhIjogInRoZXkncmUgd2VhcmluZyBibGFjayB3aWRlLWxlZ2dlZCB0cm91c2VycyJ9LCAiYjQiOiB7InQiOiAid29yZHMiLCAiYSI6ICJoZSdzIHdlYXJpbmcgYSBzaWx2ZXIgd2F0Y2gifSwgImI1IjogeyJ0IjogIndvcmRzIiwgImEiOiAic2hlJ3Mgd2VhcmluZyBsaWdodCBncmV5IHN1ZWRlIHNob2VzIn0sICJiNiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImhlJ3MgY2FycnlpbmcgYSBicm93biBsZWF0aGVyIGJhZyJ9LCAicTEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJzdWl0In0sICJxMiI6IHsidCI6ICJleGFjdCIsICJhIjogInN0cmlweSJ9LCAicTMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJ0cmFja3N1aXQifSwgInE0IjogeyJ0IjogImV4YWN0IiwgImEiOiAidGllIn0sICJxNSI6IHsidCI6ICJleGFjdCIsICJhIjogImNhcnJ5aW5nIn0sICJxNiI6IHsidCI6ICJleGFjdCIsICJhIjogInVuZGVybmVhdGgifSwgInE3IjogeyJ0IjogImV4YWN0IiwgImEiOiAiZGVuaW0ifX0=</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>

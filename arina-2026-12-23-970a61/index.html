@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arina: Practice 23 December 2026</title>
+<style>
+  :root {
+    --ink: #1f2340; --muted: #6b7088; --violet: #6c63ff; --lilac: #a78bfa;
+    --soft: #f4f2ff; --line: #d9d5f5; --paper: #ffffff;
+  }
+  @page { size: A4; margin: 11mm 13mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.5;
+    color: var(--ink); background: #faf9ff; max-width: 900px; margin: 0 auto; padding: 32px 22px 48px;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  p { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  .prt { display: none; }
+
+  header.top {
+    background: linear-gradient(135deg, #6c63ff 0%, #a78bfa 100%); color: #fff; border-radius: 16px;
+    padding: 26px 30px; margin-bottom: 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+  }
+  header.top .kicker { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 6px; }
+  header.top h1 { font-size: 32px; line-height: 1.1; font-weight: 700; }
+  header.top .meta { font-size: 15px; text-align: right; opacity: .95; }
+  .intro { font-size: 15px; color: var(--muted); margin: -12px 0 26px 4px; }
+
+  .part {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 28px 22px; margin-bottom: 26px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .plabel { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); margin-bottom: 6px; }
+  .instr { font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 4px; text-wrap: balance; }
+  .note { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .subinstr { font-size: 18px; font-weight: 700; margin: 18px 0 2px; padding-top: 14px; border-top: 1px solid var(--line); text-wrap: balance; }
+  .note i, .instr i, .subinstr i { font-style: normal; color: var(--violet); }
+  .model { background: var(--soft); border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 16px; }
+  .model .lt { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); margin-right: 8px; }
+  .model .fill { color: #2546c8; font-weight: 600; border-bottom: 1.5px solid #b3abf0; padding: 0 2px; }
+  .model .gr { color: var(--muted); }
+  .model .arr { color: var(--muted); margin: 0 6px; }
+
+  .q {
+    display: flex; align-items: baseline; gap: 14px; padding: 11px 0; border-bottom: 1px solid #eeecfb;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .ulist .q:last-child { border-bottom: 0; }
+  .qn { flex: none; width: 22px; font-size: 15px; color: var(--muted); }
+
+  /* ===== TAP-PLACE CSS (from Tools/hw_snippets/tap_place.html, recoloured) ===== */
+  .tp-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; padding: 12px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--soft); min-height: 66px; margin: 10px 0 14px; }
+  .tp-tile {
+    font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); background: #fff;
+    border: 1.5px solid var(--violet); border-radius: 999px; padding: 6px 18px; min-height: 44px;
+    cursor: pointer; text-align: left; line-height: 1.35;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  .tp-tile.picked { background: var(--soft); border-color: var(--violet); box-shadow: 0 0 0 3px #d4ccfb; }
+  .tp-tile.dragging { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 6px 18px rgba(108,99,255,.3); }
+  .tp-zone { border: 2px dashed #c9c2f4; border-radius: 12px; cursor: pointer; background: #fff; padding: 3px; -webkit-tap-highlight-color: transparent; }
+  .tp-zone.ready { border-color: var(--violet); background: #fbfaff; }
+  .tp-zone.over { border-color: var(--violet); background: var(--soft); }
+  .tp-slot { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; align-items: center; }
+  .tp-says { display: block; font-size: 14px; font-weight: 400; color: var(--ink); margin-top: 4px; }
+  .tp-bank .tp-says { display: none; }
+  .tp-stores { display: none !important; }
+  @media print { .tp-tile.picked { box-shadow: none; } }
+  /* ===== end TAP-PLACE CSS ===== */
+
+  /* Part 1: one "even" tile per sentence, small boxes between the words */
+  .erow { align-items: center; flex-wrap: wrap; }
+  .ebank { flex: none; margin: 0; padding: 4px; min-height: 0; width: 4.6em; height: 2.3em; align-items: center; }
+  .esent { flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 2.2; }
+  .ez { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center;
+        min-width: 2em; height: 1.7em; padding: 0 2px; margin: 0 1px; border-radius: 8px; touch-action: manipulation; }
+  .ez .tp-slot { min-height: 0; display: inline-flex; }
+  .ez:has(.tp-tile) { border-color: transparent; background: transparent; }
+  .tp-tile.ev { font-size: 1em; padding: 0 .55em; min-height: 0; height: 1.55em; line-height: 1.3; color: #2546c8; }
+  .ebank .tp-tile.ev { height: 1.75em; }
+  .ebank:not(:has(.tp-tile)) { background: transparent; }
+
+  /* Part 2 */
+  .cs { flex: 1; font-size: 18px; line-height: 2.1; }
+  .q input.tgap { display: inline-block; width: 10em; min-width: 0; height: 1.75em; min-height: 0; padding: 0 8px; margin: 0 3px; text-align: left; vertical-align: middle; font: inherit; }
+  .q input.tgap.w1 { width: 8em; }
+
+  /* Part 3: lines of a short text, a gap in each */
+  .text { background: #fcfbff; border: 1px solid #eeecfb; border-radius: 10px; padding: 6px 16px; }
+  .tline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eeecfb; page-break-inside: avoid; break-inside: avoid; }
+  .tline:last-child { border-bottom: 0; }
+  .tline p { flex: 1 1 0; min-width: 0; font-size: 18px; line-height: 2.1; }
+  .gz { display: inline-flex; vertical-align: middle; min-width: 8em; padding: 2px; }
+  .gz .tp-slot { min-height: 40px; }
+  .gz:has(.tp-tile) { border-style: solid; border-color: #e4e0fa; }
+  .gz .tp-slot { justify-content: center; flex: 1 1 auto; }
+  .gz .tp-slot .tp-tile { flex: 1 1 auto; text-align: center; }
+
+  /* Part 4 */
+  .wlab { font-size: 18px; font-weight: 400; }
+  .wnote { font-size: 14px; color: var(--muted); }
+  .wnote i { color: var(--ink); font-style: normal; font-weight: 600; }
+  section div.sent { min-height: 78px !important; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
+
+  @media (max-width: 620px) {
+    body { padding: 14px 10px 24px; }
+    header.top { flex-direction: column; align-items: flex-start; padding: 20px; }
+    header.top h1 { font-size: 26px; }
+    header.top .meta { text-align: left; }
+    .part { padding: 18px 14px; }
+    .instr { font-size: 19px; }
+    .erow { gap: 8px 10px; }
+    .esent { flex: 1 1 100%; font-size: 17px; line-height: 2.4; }
+    .ez { min-width: 2.3em; height: 1.9em; }
+    .cs, .tline p { font-size: 16.5px; }
+  }
+
+  /* Whole screen, big type (Dasha, 1 Nov 2026) */
+  @media screen and (min-width:900px) {
+    body { max-width: 1640px; padding: 36px 48px 56px; font-size: 26px; }
+    header.top { padding: 28px 40px; margin-bottom: 24px; }
+    header.top .kicker { font-size: 18px; }
+    header.top h1 { font-size: 46px; }
+    header.top .meta { font-size: 24px; }
+    .intro { font-size: 23px; margin: 0 0 28px 6px; }
+    .part { padding: 30px 44px 30px; margin-bottom: 32px; border-radius: 18px; }
+    .plabel { font-size: 19px; margin-bottom: 8px; }
+    .instr { font-size: 38px; margin-bottom: 8px; }
+    .note { font-size: 23px; margin-bottom: 14px; }
+    .subinstr { font-size: 31px; margin: 26px 0 4px; padding-top: 22px; }
+    .model { font-size: 27px; padding: 16px 24px; margin: 14px 0 18px; border-radius: 12px; }
+    .model .lt { font-size: 18px; margin-right: 14px; }
+    .qn { font-size: 24px; width: 34px; }
+    .q { gap: 22px; padding: 16px 0; }
+    .tp-bank { gap: 16px 18px; padding: 20px 24px; margin: 14px 0 20px; border-radius: 16px; }
+    .tp-tile { font-size: 27px; min-height: 58px; padding: 6px 26px; }
+    .tp-slot { min-height: 58px; }
+    .ebank { margin: 0; padding: 6px; width: 4.4em; height: 2.3em; border-radius: 12px; }
+    .esent { font-size: 30px; line-height: 2.1; }
+    .ez { min-width: 2em; height: 1.6em; }
+    .tp-tile.ev { font-size: 1em; padding: 0 .5em; min-height: 0; height: 1.45em; }
+    .ebank .tp-tile.ev { font-size: 30px; height: 1.6em; }
+    .ez .tp-slot { min-height: 0; }
+    .cs { font-size: 30px; line-height: 2; }
+    .q input.tgap { font-size: 28px; height: 1.8em; }
+    .text { padding: 10px 28px; border-radius: 14px; }
+    .tline { gap: 22px; padding: 12px 0; }
+    .tline p { font-size: 30px; line-height: 2; }
+    .gz { min-width: 9em; }
+    .gz .tp-slot { min-height: 54px; }
+    .wlab { font-size: 30px; }
+    .wnote { font-size: 23px; }
+    section div.sent { min-height: 130px !important; font-size: 28px; }
+  }
+
+  @media print {
+    .scr { display: none !important; }
+    .prt { display: inline !important; }
+    body { background: #fff; font-size: 12px; padding: 0; max-width: none; }
+    header.top { padding: 10px 18px; margin-bottom: 8px; border-radius: 10px; }
+    header.top h1 { font-size: 21px; }
+    header.top .kicker { font-size: 9.5px; margin-bottom: 2px; }
+    header.top .meta { font-size: 11px; }
+    .intro { font-size: 10.5px; margin: 0 0 7px 2px; }
+    .part { padding: 8px 16px 7px; margin-bottom: 7px; border-radius: 10px; }
+    .plabel { font-size: 9.5px; margin-bottom: 1px; }
+    .instr { font-size: 15px; margin-bottom: 1px; }
+    .note { font-size: 10.5px; margin-bottom: 2px; }
+    .subinstr { font-size: 12.5px; margin: 5px 0 0; padding-top: 4px; }
+    .model { font-size: 11.5px; padding: 5px 10px; margin: 4px 0; }
+    .model .lt { font-size: 9px; }
+    .q { padding: 3px 0; gap: 8px; }
+    .qn { font-size: 11px; width: 14px; }
+    .tp-bank { margin: 4px 0 5px; padding: 5px; min-height: 0; gap: 5px 7px; }
+    .tp-tile { font-size: 11.5px; padding: 1px 11px; min-height: 0; border-width: 1.2px; }
+    .tp-slot { min-height: 0; }
+    .ebank { width: 46px; height: 22px; padding: 2px; margin: 0; }
+    .ebank .tp-tile.ev, .tp-tile.ev { font-size: 11.5px; height: 16px; padding: 0 6px; }
+    .esent { font-size: 12px; line-height: 1.9; }
+    .ez { min-width: 32px; height: 15px; border-width: 1.2px; border-radius: 4px; }
+    .cs { font-size: 12px; line-height: 1.8; }
+    .q input.tgap { width: 120px; height: 18px; }
+    .q input.tgap.w1 { width: 96px; }
+    .text { padding: 2px 10px; }
+    .tline { padding: 2px 0; gap: 8px; }
+    .tline p { font-size: 12px; line-height: 1.8; }
+    .gz { min-width: 110px; height: 18px; padding: 0; border-width: 1.2px; border-radius: 6px; }
+    .wlab { font-size: 12.5px; }
+    .wnote { font-size: 10.5px; }
+    section div.sent { min-height: 56px !important; margin-top: 2px; }
+  }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<!-- Arina 23 Dec 2026 (conversation lesson: her end-of-term exams).
+  Part 1: even after the auxiliary. Items 1-4 tap (can't, don't, wasn't, doesn't): one tile per sentence, tap the box.
+          Every tap item has the before-the-auxiliary box (her slip «I even didn't»); the other wrong boxes sit inside noun phrases or at the end.
+          Correct box per tap item 4,2,2,4. Items 5-7 typed: order (even / not / verb) with didn't.
+  Part 2: third conditional, two typed gaps per item, base-form cues. Model on an alarm, not exam content.
+  Part 3: tap-place text (gate wording 23 Dec), bank encouragement, penalty mode (extra), feel bad about, the examiner, miscalculated, similar to;
+          correct bank position per gap 6,4,1,5,3.
+  Part 4: one own regret sentence (open). -->
+<body data-student="Arina" data-sheet="Exam week 2026-12-23" data-sheet-id="arina-2026-12-23-exam-week">
+<div id="sheet">
+<header class="top"><div><div class="kicker">Arina · English practice</div><h1>Exam&nbsp;week</h1></div><div class="meta">23 December 2026</div></header>
+<p class="intro">Four short tasks about your exams. About 10&nbsp;minutes.</p>
+
+<section class="part">
+  <div class="plabel">1 · Where does <i>even</i> go?</div>
+  <p class="instr"><span class="scr">Tap the box where <i>even</i> goes in each <span class="nw">sentence.</span></span><span class="prt">Write <i>even</i> in the right box in each <span class="nw">sentence.</span></span></p>
+  <p class="note">Each sentence has one right box.<span class="scr"> Tap <i>even</i> again to take it&nbsp;out.</span></p>
+  <div class="model"><span class="lt">Like this</span>I couldn&rsquo;t <span class="fill">even</span> find my seat in the exam&nbsp;room.</div>
+  <div class="ulist">
+    <div class="tp erow q" data-auto data-field="e1"><span class="qn">1</span><div class="tp-bank ebank" aria-label="Tile"><button type="button" class="tp-tile ev" data-value="even" data-store="e1">even</button></div><p class="esent">My <span class="tp-zone tp-multi ez" data-value="My even old laptop can&#x27;t open the test website." aria-label="Place 1"><span class="tp-slot"></span></span> old <span class="tp-zone tp-multi ez" data-value="My old even laptop can&#x27;t open the test website." aria-label="Place 2"><span class="tp-slot"></span></span> laptop <span class="tp-zone tp-multi ez" data-value="My old laptop even can&#x27;t open the test website." aria-label="Place 3"><span class="tp-slot"></span></span> can&#x27;t <span class="nw"><span class="tp-zone tp-multi ez" data-value="My old laptop can&#x27;t even open the test website." aria-label="Place 4"><span class="tp-slot"></span></span> open the test&nbsp;website.</span></p></div>
+    <div class="tp erow q" data-auto data-field="e2"><span class="qn">2</span><div class="tp-bank ebank" aria-label="Tile"><button type="button" class="tp-tile ev" data-value="even" data-store="e2">even</button></div><p class="esent">I <span class="tp-zone tp-multi ez" data-value="I even don&#x27;t remember the exact time of Saturday&#x27;s exam." aria-label="Place 1"><span class="tp-slot"></span></span> don&#x27;t <span class="tp-zone tp-multi ez" data-value="I don&#x27;t even remember the exact time of Saturday&#x27;s exam." aria-label="Place 2"><span class="tp-slot"></span></span> remember the <span class="tp-zone tp-multi ez" data-value="I don&#x27;t remember the even exact time of Saturday&#x27;s exam." aria-label="Place 3"><span class="tp-slot"></span></span> exact <span class="nw"><span class="tp-zone tp-multi ez" data-value="I don&#x27;t remember the exact even time of Saturday&#x27;s exam." aria-label="Place 4"><span class="tp-slot"></span></span> time of Saturday&#x27;s&nbsp;exam.</span></p></div>
+    <div class="tp erow q" data-auto data-field="e3"><span class="qn">3</span><div class="tp-bank ebank" aria-label="Tile"><button type="button" class="tp-tile ev" data-value="even" data-store="e3">even</button></div><p class="esent">The last task was in C#, a language that <span class="tp-zone tp-multi ez" data-value="The last task was in C#, a language that even wasn&#x27;t in our IT lessons this term." aria-label="Place 1"><span class="tp-slot"></span></span> wasn&#x27;t <span class="tp-zone tp-multi ez" data-value="The last task was in C#, a language that wasn&#x27;t even in our IT lessons this term." aria-label="Place 2"><span class="tp-slot"></span></span> in our <span class="tp-zone tp-multi ez" data-value="The last task was in C#, a language that wasn&#x27;t in our even IT lessons this term." aria-label="Place 3"><span class="tp-slot"></span></span> IT lessons this <span class="nw"><span class="tp-zone tp-multi ez" data-value="The last task was in C#, a language that wasn&#x27;t in our IT lessons this even term." aria-label="Place 4"><span class="tp-slot"></span></span> term.</span></p></div>
+    <div class="tp erow q" data-auto data-field="e4"><span class="qn">4</span><div class="tp-bank ebank" aria-label="Tile"><button type="button" class="tp-tile ev" data-value="even" data-store="e4">even</button></div><p class="esent">My <span class="tp-zone tp-multi ez" data-value="My even best friend doesn&#x27;t get nervous before exams." aria-label="Place 1"><span class="tp-slot"></span></span> best <span class="tp-zone tp-multi ez" data-value="My best even friend doesn&#x27;t get nervous before exams." aria-label="Place 2"><span class="tp-slot"></span></span> friend <span class="tp-zone tp-multi ez" data-value="My best friend even doesn&#x27;t get nervous before exams." aria-label="Place 3"><span class="tp-slot"></span></span> doesn&#x27;t <span class="tp-zone tp-multi ez" data-value="My best friend doesn&#x27;t even get nervous before exams." aria-label="Place 4"><span class="tp-slot"></span></span> get nervous before <span class="nw"><span class="tp-zone tp-multi ez" data-value="My best friend doesn&#x27;t get nervous before even exams." aria-label="Place 5"><span class="tp-slot"></span></span> exams.</span></p></div>
+  </div>
+  <div class="tp-stores" hidden><select data-k="e1" data-label="1.1 My old laptop can&#x27;t open the test website.: where does even go?" aria-label="Sentence 1" class="hw-field"><option value=""></option><option value="My even old laptop can&#x27;t open the test website.">My even old laptop can&#x27;t open the test website.</option><option value="My old even laptop can&#x27;t open the test website.">My old even laptop can&#x27;t open the test website.</option><option value="My old laptop even can&#x27;t open the test website.">My old laptop even can&#x27;t open the test website.</option><option value="My old laptop can&#x27;t even open the test website.">My old laptop can&#x27;t even open the test website.</option></select><select data-k="e2" data-label="1.2 I don&#x27;t remember the exact time of Saturday&#x27;s exam.: where does even go?" aria-label="Sentence 2" class="hw-field"><option value=""></option><option value="I even don&#x27;t remember the exact time of Saturday&#x27;s exam.">I even don&#x27;t remember the exact time of Saturday&#x27;s exam.</option><option value="I don&#x27;t even remember the exact time of Saturday&#x27;s exam.">I don&#x27;t even remember the exact time of Saturday&#x27;s exam.</option><option value="I don&#x27;t remember the even exact time of Saturday&#x27;s exam.">I don&#x27;t remember the even exact time of Saturday&#x27;s exam.</option><option value="I don&#x27;t remember the exact even time of Saturday&#x27;s exam.">I don&#x27;t remember the exact even time of Saturday&#x27;s exam.</option></select><select data-k="e3" data-label="1.3 The last task was in C#, a language that wasn&#x27;t in our IT lessons this term.: where does even go?" aria-label="Sentence 3" class="hw-field"><option value=""></option><option value="The last task was in C#, a language that even wasn&#x27;t in our IT lessons this term.">The last task was in C#, a language that even wasn&#x27;t in our IT lessons this term.</option><option value="The last task was in C#, a language that wasn&#x27;t even in our IT lessons this term.">The last task was in C#, a language that wasn&#x27;t even in our IT lessons this term.</option><option value="The last task was in C#, a language that wasn&#x27;t in our even IT lessons this term.">The last task was in C#, a language that wasn&#x27;t in our even IT lessons this term.</option><option value="The last task was in C#, a language that wasn&#x27;t in our IT lessons this even term.">The last task was in C#, a language that wasn&#x27;t in our IT lessons this even term.</option></select><select data-k="e4" data-label="1.4 My best friend doesn&#x27;t get nervous before exams.: where does even go?" aria-label="Sentence 4" class="hw-field"><option value=""></option><option value="My even best friend doesn&#x27;t get nervous before exams.">My even best friend doesn&#x27;t get nervous before exams.</option><option value="My best even friend doesn&#x27;t get nervous before exams.">My best even friend doesn&#x27;t get nervous before exams.</option><option value="My best friend even doesn&#x27;t get nervous before exams.">My best friend even doesn&#x27;t get nervous before exams.</option><option value="My best friend doesn&#x27;t even get nervous before exams.">My best friend doesn&#x27;t even get nervous before exams.</option><option value="My best friend doesn&#x27;t get nervous before even exams.">My best friend doesn&#x27;t get nervous before even exams.</option></select></div>
+  <p class="subinstr">Now type it yourself: put the words in brackets in the right order, with&nbsp;<i>didn&rsquo;t</i>.</p>
+  <div class="ulist">
+    <div class="q"><span class="qn">5</span><p class="cs">The examiner <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="t5" data-label="1.5 The examiner ___ (even / not / look) at my second drawing." aria-label="t5"> (even / not / look)</span> at my second&nbsp;drawing.</p></div>
+    <div class="q"><span class="qn">6</span><p class="cs">Before the oral exam I <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="t6" data-label="1.6 Before the oral exam I ___ (not / have / even) time to do all 67 tasks." aria-label="t6"> (not / have / even)</span> time to do all 67&nbsp;tasks.</p></div>
+    <div class="q"><span class="qn">7</span><p class="cs">Our teacher <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="t7" data-label="1.7 Our teacher ___ (even / not / mention) C# before the test." aria-label="t7"> (even / not / mention)</span> C# before the&nbsp;test.</p></div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="plabel">2 · If I&rsquo;d &hellip;, I would have &hellip;</div>
+  <p class="instr">Put the verbs in brackets in the right&nbsp;form.</p>
+  <p class="note">Short forms are fine: <i>I&rsquo;d</i>, <i>wouldn&rsquo;t</i>.</p>
+  <div class="model"><span class="lt">Like this</span>If my alarm <span class="fill">had rung</span> (ring), I <span class="fill">wouldn&rsquo;t have been</span> (not be)&nbsp;late.</div>
+  <div class="ulist">
+    <div class="q"><span class="qn">1</span><p class="cs">If I <span class="nw"><input type="text" class="hw-field tgap w1" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c1a" data-label="2.1 first gap: If I ___ (draw) the force the right way, I ___ (get) a plus, not a minus." aria-label="c1a"> (draw)</span> the force the right way, I <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c1b" data-label="2.1 second gap: If I ___ (draw) the force the right way, I ___ (get) a plus, not a minus." aria-label="c1b"> (get)</span> a plus, not a&nbsp;minus.</p></div>
+    <div class="q"><span class="qn">2</span><p class="cs">If our teacher <span class="nw"><input type="text" class="hw-field tgap w1" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c2a" data-label="2.2 first gap: If our teacher ___ (teach) us C#, I ___ (not need) more than 20 tries." aria-label="c2a"> (teach)</span> us C#, I <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c2b" data-label="2.2 second gap: If our teacher ___ (teach) us C#, I ___ (not need) more than 20 tries." aria-label="c2b"> (not need)</span> more than 20&nbsp;tries.</p></div>
+    <div class="q"><span class="qn">3</span><p class="cs">If I <span class="nw"><input type="text" class="hw-field tgap w1" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c3a" data-label="2.3 first gap: If I ___ (not rush) the last calculation, I ___ (pass) with a four." aria-label="c3a"> (not rush)</span> the last calculation, I <span class="nw"><input type="text" class="hw-field tgap w2" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-k="c3b" data-label="2.3 second gap: If I ___ (not rush) the last calculation, I ___ (pass) with a four." aria-label="c3b"> (pass)</span> with a&nbsp;four.</p></div>
+  </div>
+</section>
+
+<section class="part tp">
+  <div class="plabel">3 · Words from the lesson</div>
+  <p class="instr"><span class="scr">Tap a phrase, then tap its gap in the&nbsp;text.</span><span class="prt">Write each phrase in its gap in the&nbsp;text.</span></p>
+  <p class="note">One phrase is extra.<span class="scr"> Tap a placed phrase to send it&nbsp;back.</span></p>
+  <div class="tp-bank" aria-label="Phrases"><button type="button" class="tp-tile" data-value="encouragement">encouragement</button><button type="button" class="tp-tile" data-value="penalty mode">penalty mode</button><button type="button" class="tp-tile" data-value="feel bad about">feel bad about</button><button type="button" class="tp-tile" data-value="the examiner">the examiner</button><button type="button" class="tp-tile" data-value="miscalculated">miscalculated</button><button type="button" class="tp-tile" data-value="similar to">similar to</button></div>
+  <div class="text">
+      <div class="tline" data-field="g1"><span class="qn">1</span><p>The first task in the oral exam was quite <span class="tp-zone gz" data-store="g1" aria-label="Gap 1"><span class="tp-slot"></span></span> one we had done in&nbsp;class.</p></div>
+      <div class="tline" data-field="g2"><span class="qn">2</span><p>Then <span class="tp-zone gz" data-store="g2" aria-label="Gap 2"><span class="tp-slot"></span></span> kept coming over to my desk while I was&nbsp;writing.</p></div>
+      <div class="tline" data-field="g3"><span class="qn">3</span><p>An old lady told me to draw the forces, and her words were a little <span class="tp-zone gz" data-store="g3" aria-label="Gap 3"><span class="tp-slot"></span></span>.</p></div>
+      <div class="tline" data-field="g4"><span class="qn">4</span><p>In the extra task I <span class="tp-zone gz" data-store="g4" aria-label="Gap 4"><span class="tp-slot"></span></span> at the end and got the wrong&nbsp;answer.</p></div>
+      <div class="tline" data-field="g5"><span class="qn">5</span><p>My mum paid for a physics tutor, and now I <span class="tp-zone gz" data-store="g5" aria-label="Gap 5"><span class="tp-slot"></span></span> getting a&nbsp;three.</p></div>
+  </div>
+  <div class="tp-stores" hidden><select data-k="g1" data-label="3.1 The first task in the oral exam was quite ___ one we had done in class." aria-label="Gap 1" class="hw-field"><option value=""></option><option value="encouragement">encouragement</option><option value="penalty mode">penalty mode</option><option value="feel bad about">feel bad about</option><option value="the examiner">the examiner</option><option value="miscalculated">miscalculated</option><option value="similar to">similar to</option></select><select data-k="g2" data-label="3.2 Then ___ kept coming over to my desk while I was writing." aria-label="Gap 2" class="hw-field"><option value=""></option><option value="encouragement">encouragement</option><option value="penalty mode">penalty mode</option><option value="feel bad about">feel bad about</option><option value="the examiner">the examiner</option><option value="miscalculated">miscalculated</option><option value="similar to">similar to</option></select><select data-k="g3" data-label="3.3 An old lady told me to draw the forces, and her words were a little ___." aria-label="Gap 3" class="hw-field"><option value=""></option><option value="encouragement">encouragement</option><option value="penalty mode">penalty mode</option><option value="feel bad about">feel bad about</option><option value="the examiner">the examiner</option><option value="miscalculated">miscalculated</option><option value="similar to">similar to</option></select><select data-k="g4" data-label="3.4 In the extra task I ___ at the end and got the wrong answer." aria-label="Gap 4" class="hw-field"><option value=""></option><option value="encouragement">encouragement</option><option value="penalty mode">penalty mode</option><option value="feel bad about">feel bad about</option><option value="the examiner">the examiner</option><option value="miscalculated">miscalculated</option><option value="similar to">similar to</option></select><select data-k="g5" data-label="3.5 My mum paid for a physics tutor, and now I ___ getting a three." aria-label="Gap 5" class="hw-field"><option value=""></option><option value="encouragement">encouragement</option><option value="penalty mode">penalty mode</option><option value="feel bad about">feel bad about</option><option value="the examiner">the examiner</option><option value="miscalculated">miscalculated</option><option value="similar to">similar to</option></select></div>
+</section>
+
+<section class="part">
+  <div class="plabel">4 · Your turn</div>
+  <p class="instr">What do you regret about this term? Write one&nbsp;sentence.</p>
+  <p class="wnote">Start with <i>If I&rsquo;d&nbsp;&hellip;</i></p>
+  <div class="hw-field sent" contenteditable="true" data-k="w1" data-label="4. What do you regret about this term? (If I'd ...)" role="textbox" aria-label="Your sentence" autocorrect="off" autocapitalize="sentences"></div>
+</section>
+
+<script>
+/* ===== TAP-PLACE JS (from Tools/hw_snippets/tap_place.html) ===== */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-k="' + k + '"]') || document.querySelector('[data-k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }
+          else { unpick(); home(t); }
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () {
+        if (picked) { place(picked, z); unpick(); }
+        else if (root.hasAttribute("data-auto") && tiles.length === 1) { place(tiles[0], z); }   /* one-tile rows: tapping the box is enough */
+      });
+    });
+
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== end TAP-PLACE JS ===== */
+</script></div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJlMSI6IHsidCI6ICJleGFjdCIsICJhIjogIk15IG9sZCBsYXB0b3AgY2FuJ3QgZXZlbiBvcGVuIHRoZSB0ZXN0IHdlYnNpdGUuIn0sICJlMiI6IHsidCI6ICJleGFjdCIsICJhIjogIkkgZG9uJ3QgZXZlbiByZW1lbWJlciB0aGUgZXhhY3QgdGltZSBvZiBTYXR1cmRheSdzIGV4YW0uIn0sICJlMyI6IHsidCI6ICJleGFjdCIsICJhIjogIlRoZSBsYXN0IHRhc2sgd2FzIGluIEMjLCBhIGxhbmd1YWdlIHRoYXQgd2Fzbid0IGV2ZW4gaW4gb3VyIElUIGxlc3NvbnMgdGhpcyB0ZXJtLiJ9LCAiZTQiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJNeSBiZXN0IGZyaWVuZCBkb2Vzbid0IGV2ZW4gZ2V0IG5lcnZvdXMgYmVmb3JlIGV4YW1zLiJ9LCAidDUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJkaWRuJ3QgZXZlbiBsb29rIiwgImFsdGVybmF0aXZlcyI6IFsiZGlkbid0IGV2ZW4gbG9vayIsICJkaWRu4oCZdCBldmVuIGxvb2siLCAiZGlkIG5vdCBldmVuIGxvb2siXX0sICJ0NiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImRpZG4ndCBldmVuIGhhdmUiLCAiYWx0ZXJuYXRpdmVzIjogWyJkaWRuJ3QgZXZlbiBoYXZlIiwgImRpZG7igJl0IGV2ZW4gaGF2ZSIsICJkaWQgbm90IGV2ZW4gaGF2ZSJdfSwgInQ3IjogeyJ0IjogIndvcmRzIiwgImEiOiAiZGlkbid0IGV2ZW4gbWVudGlvbiIsICJhbHRlcm5hdGl2ZXMiOiBbImRpZG4ndCBldmVuIG1lbnRpb24iLCAiZGlkbuKAmXQgZXZlbiBtZW50aW9uIiwgImRpZCBub3QgZXZlbiBtZW50aW9uIl19LCAiYzFhIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaGFkIGRyYXduIiwgImFsdGVybmF0aXZlcyI6IFsiaGFkIGRyYXduIiwgIidkIGRyYXduIiwgIuKAmWQgZHJhd24iXX0sICJjMWIiOiB7InQiOiAid29yZHMiLCAiYSI6ICJ3b3VsZCBoYXZlIGdvdCIsICJhbHRlcm5hdGl2ZXMiOiBbIndvdWxkIGhhdmUgZ290IiwgIndvdWxkIGhhdmUgZ290dGVuIiwgIidkIGhhdmUgZ290IiwgIuKAmWQgaGF2ZSBnb3QiLCAiJ2QgaGF2ZSBnb3R0ZW4iLCAi4oCZZCBoYXZlIGdvdHRlbiIsICJ3b3VsZCd2ZSBnb3QiLCAid291bGTigJl2ZSBnb3QiLCAid291bGQndmUgZ290dGVuIiwgIndvdWxk4oCZdmUgZ290dGVuIiwgImNvdWxkIGhhdmUgZ290IiwgImNvdWxkIGhhdmUgZ290dGVuIiwgImNvdWxkJ3ZlIGdvdCIsICJjb3VsZOKAmXZlIGdvdCIsICJjb3VsZCd2ZSBnb3R0ZW4iLCAiY291bGTigJl2ZSBnb3R0ZW4iLCAibWlnaHQgaGF2ZSBnb3QiLCAibWlnaHQgaGF2ZSBnb3R0ZW4iLCAibWlnaHQndmUgZ290IiwgIm1pZ2h04oCZdmUgZ290IiwgIm1pZ2h0J3ZlIGdvdHRlbiIsICJtaWdodOKAmXZlIGdvdHRlbiJdfSwgImMyYSI6IHsidCI6ICJ3b3JkcyIsICJhIjogImhhZCB0YXVnaHQiLCAiYWx0ZXJuYXRpdmVzIjogWyJoYWQgdGF1Z2h0IiwgIidkIHRhdWdodCIsICLigJlkIHRhdWdodCJdfSwgImMyYiI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndvdWxkbid0IGhhdmUgbmVlZGVkIiwgImFsdGVybmF0aXZlcyI6IFsid291bGRuJ3QgaGF2ZSBuZWVkZWQiLCAid291bGRu4oCZdCBoYXZlIG5lZWRlZCIsICJ3b3VsZCBub3QgaGF2ZSBuZWVkZWQiLCAid291bGRuJ3QndmUgbmVlZGVkIiwgIndvdWxkbuKAmXTigJl2ZSBuZWVkZWQiLCAiJ2Qgbm90IGhhdmUgbmVlZGVkIiwgIuKAmWQgbm90IGhhdmUgbmVlZGVkIiwgIm1pZ2h0IG5vdCBoYXZlIG5lZWRlZCIsICJtaWdodG4ndCBoYXZlIG5lZWRlZCIsICJtaWdodG7igJl0IGhhdmUgbmVlZGVkIiwgIm1pZ2h0IG5vdCd2ZSBuZWVkZWQiLCAibWlnaHQgbm904oCZdmUgbmVlZGVkIl19LCAiYzNhIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaGFkbid0IHJ1c2hlZCIsICJhbHRlcm5hdGl2ZXMiOiBbImhhZG4ndCBydXNoZWQiLCAiaGFkbuKAmXQgcnVzaGVkIiwgImhhZCBub3QgcnVzaGVkIiwgImhhZG4ndCBiZWVuIHJ1c2hpbmciLCAiaGFkbuKAmXQgYmVlbiBydXNoaW5nIiwgImhhZCBub3QgYmVlbiBydXNoaW5nIl19LCAiYzNiIjogeyJ0IjogIndvcmRzIiwgImEiOiAid291bGQgaGF2ZSBwYXNzZWQiLCAiYWx0ZXJuYXRpdmVzIjogWyJ3b3VsZCBoYXZlIHBhc3NlZCIsICInZCBoYXZlIHBhc3NlZCIsICLigJlkIGhhdmUgcGFzc2VkIiwgIndvdWxkJ3ZlIHBhc3NlZCIsICJ3b3VsZOKAmXZlIHBhc3NlZCIsICJjb3VsZCBoYXZlIHBhc3NlZCIsICJjb3VsZCd2ZSBwYXNzZWQiLCAiY291bGTigJl2ZSBwYXNzZWQiLCAibWlnaHQgaGF2ZSBwYXNzZWQiLCAibWlnaHQndmUgcGFzc2VkIiwgIm1pZ2h04oCZdmUgcGFzc2VkIl19LCAiZzEiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJzaW1pbGFyIHRvIn0sICJnMiI6IHsidCI6ICJleGFjdCIsICJhIjogInRoZSBleGFtaW5lciJ9LCAiZzMiOiB7InQiOiAiZXhhY3QiLCAiYSI6ICJlbmNvdXJhZ2VtZW50In0sICJnNCI6IHsidCI6ICJleGFjdCIsICJhIjogIm1pc2NhbGN1bGF0ZWQifSwgImc1IjogeyJ0IjogImV4YWN0IiwgImEiOiAiZmVlbCBiYWQgYWJvdXQifSwgIncxIjogeyJ0IjogIm9wZW4ifX0=</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body></html>

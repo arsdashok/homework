@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman - Homework 24 December 2026</title>
+<!--
+  Lesson 22, 24 Dec 2026: the TED talk «Try something new for 30 days» (Matt Cutts), Dasha's phrases at the
+  end («I will include them in the homework too»), Christmas food and gifts in the chat.
+  Format change on purpose: the last four sheets used cued TYPED gaps for the grammar part.
+  Part 1: tap-to-place phrase tiles INTO the gap of six short situations (stuck in a rut / is or are more
+          likely to stick / give it a shot / give it a go / sustainable). One tile per gap, one spare (are more likely to stick); item 4 is is LESS likely;
+          the is / are pair makes the last choices real. Shot and go are both accepted in items 2 and 5.
+          Contexts: a dev team, a friend's son, a runner, a friend's January plans, a neighbour and the piano,
+          a short English lesson. No facts about his own family.
+  Part 2: three dropdowns IN the gap, «have / has never + past participle» against his slip
+          («He never do it before» → «He's never done it before»). Distractors: never + base, have never + base.
+  Part 3: ten words from 24 Dec, Russian cues, typed, form fitted. Spain: ONE item (mantecados / pork fat).
+          more likely to stick left out here (Part 1 has it twice).
+  Part 4: three sentences, something he would like to try for 30 days. Model (juggling) is not running,
+          Spanish, his company or yoga.
+-->
+<style>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f2ec;
+    color: #253a34;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { max-width: 900px; margin: auto; }
+  p, .do, .note, .prompt { text-wrap: pretty; }
+  @media screen { body { padding: 28px 20px 36px; } }
+
+  header {
+    border-top: 4px solid #31594b;
+    border-bottom: 1px solid #d8ddd3;
+    padding: 12px 0 10px;
+    margin-bottom: 16px;
+  }
+  .masthead {
+    font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #626a62; display: flex; justify-content: space-between;
+  }
+  .masthead strong { color: #31594b; font-weight: 600; }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 20px; letter-spacing: -0.2px;
+    margin: 6px 0 2px;
+  }
+
+  .task {
+    background: #fffefa;
+    border: 1px solid #d8ddd3;
+    border-radius: 5px;
+    padding: 16px 24px 20px;
+    margin-bottom: 16px;
+  }
+  .task.keep { page-break-inside: avoid; break-inside: avoid; }
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400; font-size: 15px; color: #31594b;
+    margin-bottom: 4px;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .do { font-size: 21px; line-height: 1.35; font-weight: 700; color: #1f2a24; margin: 2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note { font-size: 14px; color: #626a62; margin: -2px 0 10px; page-break-after: avoid; break-after: avoid; }
+  .note a { color: #31594b; }
+
+  .model {
+    border-left: 3px solid #31594b;
+    background: #eff2eb;
+    padding: 8px 14px;
+    margin: 4px 0 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    page-break-inside: avoid; break-inside: avoid;
+    page-break-after: avoid; break-after: avoid;
+  }
+  .model .lab { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 12.5px; color: #626a62; margin-bottom: 2px; }
+  .model .ln { display: block; }
+  .model .placed { display: inline-block; font-weight: 600; border: 1.5px solid #8fa898; border-radius: 6px; padding: 0 8px; background: #fffefa; }
+
+  .q {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e6e9e2;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .q:last-child { border-bottom: 0; padding-bottom: 0; }
+  .qnum { font-size: 13px; color: #797c72; padding-top: 7px; }
+  .prompt { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 2.1; margin-bottom: 0; }
+  .ctx { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.45; color: #3d4c45; margin-bottom: 2px; }
+
+  /* Typed gaps inside the sentence */
+  .gc { white-space: nowrap; }
+  .cue { color: #626a62; white-space: nowrap; }
+  input.vgap { display: inline-block; font: inherit; font-size: 16px; margin: 0 4px; padding: 2px 8px; vertical-align: baseline;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa; }
+  input.vgap.s { width: 8em; }
+  input.vgap.m { width: 10.5em; }
+  input.vgap.l { width: 13em; }
+
+  /* Dropdown inside the gap */
+  select.pick { display: inline-block; width: auto; min-width: 150px; height: 36px; padding: 2px 8px; margin: 0 4px; font-size: 15.5px; vertical-align: baseline; }
+  .pgap { display: none; }
+  .print-opts { display: none; }
+  .ddw { white-space: nowrap; }
+
+  textarea.rep {
+    display: block; width: 100%; resize: vertical;
+    font: inherit; font-size: 16px; line-height: 1.45;
+    padding: 8px 12px; margin-top: 6px;
+    border: 1.5px solid #b9c6bb; border-radius: 5px; background: #fffefa;
+  }
+
+  /* ===== TAP-PLACE CSS (from Tools/hw_snippets/tap_place.html, Roman's palette) ===== */
+  .tp-bank { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; border: 2px dashed #b9c6bb; border-radius: 8px; min-height: 64px; margin: 6px 0 12px; background: #fbfaf5; }
+  .tp-tile {
+    font: inherit; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 600; color: #253a34; background: #fffefa;
+    border: 1.5px solid #8fa898; border-radius: 6px; padding: 7px 13px; min-height: 44px;
+    cursor: pointer; text-align: left; line-height: 1.35;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  .tp-tile.picked { background: #e3ece4; border-color: #31594b; box-shadow: 0 0 0 3px #c9dacd; }
+  .tp-tile.dragging { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .tp-zone { border: 1.5px solid #b9c6bb; border-radius: 6px; padding: 4px 6px; min-height: 52px; cursor: pointer; background: #fffefa; }
+  .tp-zone.ready { border-color: #8fa898; background: #f4f8f3; }
+  .tp-zone.over { border-color: #31594b; background: #e3ece4; }
+  .tp-slot { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; align-items: center; }
+  .tp-stores { display: none !important; }
+  @media print { .tp-tile.picked { box-shadow: none; } }
+  /* ===== TAP-PLACE CSS end ===== */
+
+  /* The place for a tile sits INSIDE the sentence */
+  .tp-zone.inl { display: inline-flex; vertical-align: middle; min-width: 11em; margin: 2px 4px; }
+  .tp-zone.inl .tp-slot { min-width: 100%; }
+  .prompt.tpq { line-height: 2.4; }
+
+  @media (max-width: 620px) {
+    .task { padding: 14px 16px 16px; }
+    .do { font-size: 19px; }
+    .gc, .ddw { white-space: normal; }
+    input.vgap.l { max-width: 100%; }
+    select.pick { max-width: 100%; }
+    .tp-zone.inl { min-width: 9em; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 12px; line-height: 1.3; }
+    .sheet { max-width: none; }
+    header { padding: 7px 0 6px; margin-bottom: 8px; }
+    .masthead { font-size: 9.5px; }
+    h1 { font-size: 14px; margin: 3px 0 0; }
+    .task { padding: 7px 16px 8px; margin-bottom: 7px; }
+    h2 { font-size: 11px; margin-bottom: 1px; }
+    .do { font-size: 14.5px; margin-bottom: 5px; }
+    .note { font-size: 10.5px; margin-bottom: 4px; }
+    .model { font-size: 12px; padding: 4px 11px; margin-bottom: 4px; }
+    .model .lab { font-size: 10px; margin-bottom: 0; }
+    .model .placed { border-width: 1px; padding: 0 5px; }
+    .q { padding: 3px 0; gap: 8px; grid-template-columns: 18px minmax(0, 1fr); }
+    .qnum { font-size: 10.5px; padding-top: 2px; }
+    .prompt { font-size: 12.5px; line-height: 1.75; }
+    .prompt.tpq { line-height: 1.9; }
+    .ctx { font-size: 12px; margin-bottom: 0; }
+    .tp-bank { gap: 6px; padding: 6px; min-height: 30px; margin: 3px 0 6px; }
+    .tp-tile { font-size: 11px; padding: 3px 8px; min-height: 0; border-width: 1px; }
+    .tp-zone { min-height: 20px; padding: 1px 4px; border-width: 1px; }
+    .tp-zone.inl { min-width: 10em; margin: 0 3px; }
+    .tp-slot { min-height: 16px; gap: 4px; }
+    input.vgap { font-size: 11.5px; height: 19px; padding: 0 4px; border-width: 1px; }
+    input.vgap::placeholder, textarea.rep::placeholder { color: transparent; }
+    input.vgap.s { width: 6em; }
+    input.vgap.m { width: 9em; }
+    input.vgap.l { width: 11em; }
+    select.pick { display: none !important; }
+    .pgap { display: inline-block; width: 90px; border-bottom: 1px solid #626a62; height: 11px; margin: 0 3px; vertical-align: baseline; }
+    .print-opts { display: inline; margin-left: 6px; font-size: 10.5px; color: #626a62; white-space: normal; }
+    textarea.rep { font-size: 11.5px; padding: 3px 8px; border-width: 1px; margin-top: 3px; resize: none; }
+    textarea.rep.long { min-height: 34mm; height: 34mm; }
+  }
+
+/* Full page width and bigger type on a screen (Dasha, 1 Nov 2026). The PDF and phones keep their own sizes. */
+@media screen and (min-width:900px) {
+  body { font-size:22px; padding:36px 48px 48px; }
+  .sheet { max-width:1640px; }
+  header { padding:16px 0 14px; margin-bottom:26px; }
+  .masthead { font-size:15px; }
+  h1 { font-size:34px; margin:8px 0 2px; }
+  .task { padding:28px 44px 34px; margin-bottom:28px; }
+  h2 { font-size:24px; margin-bottom:8px; }
+  .do { font-size:36px; margin:4px 0 20px; }
+  .note { font-size:20px; margin:-6px 0 18px; }
+  .model { font-size:27px; padding:14px 24px; margin:6px 0 18px; }
+  .model .lab { font-size:17px; margin-bottom:4px; }
+  .model .placed { padding:2px 14px; border-width:2px; }
+  .q { grid-template-columns:42px minmax(0,1fr); gap:14px; padding:18px 0; }
+  .qnum { font-size:22px; padding-top:14px; }
+  .prompt { font-size:29px; line-height:2.1; }
+  .prompt.tpq { line-height:2.5; }
+  .ctx { font-size:28px; margin-bottom:4px; }
+  .tp-bank { gap:14px; padding:18px; margin:8px 0 18px; }
+  .tp-tile { font-size:27px; padding:10px 20px; min-height:64px; }
+  .tp-zone { min-height:76px; padding:5px 8px; border-width:2px; }
+  .tp-zone.inl { min-width:330px; }
+  .tp-slot { min-height:64px; }
+  select.pick { height:58px; min-width:300px; font-size:26px; padding:2px 12px; }
+  .sheet input.vgap { font-size:26px; min-height:54px; padding:4px 12px; border-width:2px; text-align:left; }
+  textarea.rep { font-size:26px; padding:12px 18px; border-width:2px; margin-top:10px; }
+}
+/* hw.css sets field heights; keep the box the right size on the live page. */
+@media screen { .task textarea.rep.long.hw-field { min-height:150px !important; } }
+@media screen and (min-width:900px) { .task textarea.rep.long.hw-field { min-height:230px !important; } }
+.print-opts{white-space:nowrap;}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/hw.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-student="Roman" data-sheet="English 2026-12-24" data-sheet-id="roman-2026-12-24-english">
+<div id="sheet">
+
+<div class="sheet">
+
+  <header>
+    <div class="masthead"><strong>English</strong><span>About 20&nbsp;minutes</span></div>
+    <h1>Phrases from the talk, new words and something new for 30&nbsp;days</h1>
+  </header>
+
+  <div class="task">
+    <h2>1. Phrases from the talk</h2>
+    <div class="do">Tap a phrase, then tap the gap where it&nbsp;fits.</div>
+    <p class="note">One phrase is&nbsp;extra.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">I want to go to the gym more often, but work always seems to <span class="placed">get in the way</span>.</span>
+    </div>
+
+    <div class="tp" id="tp1">
+      <div class="tp-bank" aria-label="Phrases">
+        <button type="button" class="tp-tile" data-value="give it a go">give it a go</button>
+        <button type="button" class="tp-tile" data-value="is more likely to stick">is more likely to stick</button>
+        <button type="button" class="tp-tile" data-value="stuck in a rut">stuck in a rut</button>
+        <button type="button" class="tp-tile" data-value="sustainable">sustainable</button>
+        <button type="button" class="tp-tile" data-value="is less likely to stick">is less likely to stick</button>
+        <button type="button" class="tp-tile" data-value="are more likely to stick">are more likely to stick</button>
+        <button type="button" class="tp-tile" data-value="give it a shot">give it a shot</button>
+      </div>
+
+      <div class="q"><span class="qnum">1.</span>
+        <div>
+          <p class="ctx">In Pavel's company the developers have worked twelve hours a day, seven days a week, since&nbsp;October.</p>
+          <p class="prompt tpq">Nobody can keep that up for long. That pace isn't <span class="tp-zone inl" data-store="t1" data-field="t1" aria-label="Gap 1"><span class="tp-slot"></span></span>.</p>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">2.</span>
+        <div>
+          <p class="ctx">Your friend's son has never been to a climbing wall, and he's a bit&nbsp;nervous.</p>
+          <p class="prompt tpq">You tell him: “Why not <span class="tp-zone inl" data-store="t2" data-field="t2" aria-label="Gap 2"><span class="tp-slot"></span></span>? If you don't like it, you can&nbsp;stop.”</p>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">3.</span>
+        <div>
+          <p class="ctx">For three years Marta has run the same 5&nbsp;km route at the same speed every morning. She isn't getting any&nbsp;faster.</p>
+          <p class="prompt tpq">She's bored, and she feels <span class="tp-zone inl" data-store="t3" data-field="t3" aria-label="Gap 3"><span class="tp-slot"></span></span>.</p>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">4.</span>
+        <div>
+          <p class="ctx">In January Igor wants to change everything at once: a new diet, the gym every day and no phone in the&nbsp;evening.</p>
+          <p class="prompt tpq">I think changing everything at once <span class="tp-zone inl" data-store="t4" data-field="t4" aria-label="Gap 4"><span class="tp-slot"></span></span>.</p>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">5.</span>
+        <div>
+          <p class="ctx">Your neighbour has always wanted to play the piano, but he says he's too old to start at&nbsp;55.</p>
+          <p class="prompt tpq">You tell him: “You'll never know if you don't <span class="tp-zone inl" data-store="t5" data-field="t5" aria-label="Gap 5"><span class="tp-slot"></span></span>.”</p>
+        </div>
+      </div>
+
+      <div class="q"><span class="qnum">6.</span>
+        <div>
+          <p class="ctx">Kate wants to improve her English, but she's very busy at&nbsp;work.</p>
+          <p class="prompt tpq">A short lesson every day <span class="tp-zone inl" data-store="t6" data-field="t6" aria-label="Gap 6"><span class="tp-slot"></span></span> than a long one once a&nbsp;month.</p>
+        </div>
+      </div>
+
+      <div class="tp-stores" hidden>
+        <select data-k="t1" data-label="1.1 Twelve hours a day, seven days a week: that pace isn't ___." class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+        <select data-k="t2" data-label="1.2 A nervous boy and a climbing wall: Why not ___?" class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+        <select data-k="t3" data-label="1.3 Marta, the same route for three years: she feels ___." class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+        <select data-k="t4" data-label="1.4 Igor's January plans: changing everything at once ___." class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+        <select data-k="t5" data-label="1.5 The neighbour and the piano: You'll never know if you don't ___." class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+        <select data-k="t6" data-label="1.6 A short lesson every day ___ than a long one once a month." class="hw-field"><option value=""></option><option>give it a go</option><option>is more likely to stick</option><option>stuck in a rut</option><option>sustainable</option><option>are more likely to stick</option><option>is less likely to stick</option><option>give it a shot</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="task keep">
+    <h2>2. Never before</h2>
+    <div class="do">Choose the right form for each&nbsp;gap.</div>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">Lucas is so excited about tomorrow. It'll be his first day in the mountains, and he <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="n1" data-label="2.1 It'll be his first day in the mountains, and he ___ before." aria-label="Gap 1"><option value="">Choose</option><option value="never ski">never ski</option><option value="has never skied">has never skied</option><option value="has never ski">has never ski</option></select><span class="print-opts">(never ski / has never skied / has never ski)</span></span>&nbsp;before.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">Anna looks at the menu in the sushi bar and laughs: “I <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="n2" data-label="2.2 Anna in the sushi bar: I ___ raw fish before." aria-label="Gap 2"><option value="">Choose</option><option value="have never eat">have never eat</option><option value="never eat">never eat</option><option value="have never eaten">have never eaten</option></select><span class="print-opts">(have never eat / never eat / have never eaten)</span></span> raw fish&nbsp;before.”</p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">Our new designer is nervous about the meeting, because she <span class="ddw"><span class="pgap"></span><select class="hw-field pick" data-k="n3" data-label="2.3 Our new designer is nervous, because she ___ a presentation to a client before." aria-label="Gap 3"><option value="">Choose</option><option value="has never given">has never given</option><option value="never give">never give</option><option value="has never gave">has never gave</option></select><span class="print-opts">(has never given / never give / has never gave)</span></span> a presentation to a client&nbsp;before.</p></div>
+  </div>
+
+  <div class="task">
+    <h2>3. Words from 24 December</h2>
+    <div class="do">Write the word or phrase in the right form for each&nbsp;gap.</div>
+    <p class="note">All these words are on <a href="https://arsdashok.github.io/vocab/c58f796106fbd6b9/" target="_blank" rel="noopener">your vocabulary page</a>, under 24&nbsp;December.</p>
+
+    <div class="q"><span class="qnum">1.</span>
+      <p class="prompt">The new app team is small: it <span class="gc"><input class="hw-field vgap m" type="text" data-k="v1" data-label="3.1 The new app team is small: it ___ (состоит из) four developers and one designer." aria-label="Gap 1" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(состоит&nbsp;из)</span></span> four developers and one&nbsp;designer.</p></div>
+
+    <div class="q"><span class="qnum">2.</span>
+      <p class="prompt">Mantecados, the Spanish Christmas biscuits, are made with flour, sugar and <span class="gc"><input class="hw-field vgap m" type="text" data-k="v2" data-label="3.2 Mantecados are made with flour, sugar and ___ (свиной жир)." aria-label="Gap 2" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(свиной&nbsp;жир).</span></span></p></div>
+
+    <div class="q"><span class="qnum">3.</span>
+      <p class="prompt">For Christmas dinner Elena baked a whole <span class="gc"><input class="hw-field vgap m" type="text" data-k="v3" data-label="3.3 For Christmas dinner Elena baked a whole ___ (хек) with lemon and potatoes." aria-label="Gap 3" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(хек)</span></span> with lemon and&nbsp;potatoes.</p></div>
+
+    <div class="q"><span class="qnum">4.</span>
+      <p class="prompt">The most expensive dish on the menu was <span class="gc"><input class="hw-field vgap m" type="text" data-k="v4" data-label="3.4 The most expensive dish on the menu was ___ (морской чёрт) with saffron rice." aria-label="Gap 4" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(морской&nbsp;чёрт)</span></span> with saffron&nbsp;rice.</p></div>
+
+    <div class="q"><span class="qnum">5.</span>
+      <p class="prompt">On rainy evenings the whole family plays <span class="gc"><input class="hw-field vgap m" type="text" data-k="v5" data-label="3.5 On rainy evenings the whole family plays ___ (настольные игры) like Monopoly." aria-label="Gap 5" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(настольные&nbsp;игры)</span></span> like&nbsp;Monopoly.</p></div>
+
+    <div class="q"><span class="qnum">6.</span>
+      <p class="prompt">At the campsite the two boys talked to each other on <span class="gc"><input class="hw-field vgap m" type="text" data-k="v6" data-label="3.6 At the campsite the two boys talked to each other on ___ (рации) from one end of the field to the other." aria-label="Gap 6" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(рации)</span></span> from one end of the field to the&nbsp;other.</p></div>
+
+    <div class="q"><span class="qnum">7.</span>
+      <p class="prompt">After the course, Sofia changed <span class="gc"><input class="hw-field vgap l" type="text" data-k="v7" data-label="3.7 After the course, Sofia changed ___ (то, как она пишет) emails to clients: they're much shorter now." aria-label="Gap 7" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(то, как она&nbsp;пишет)</span></span> emails to clients: they're much shorter&nbsp;now.</p></div>
+
+    <div class="q"><span class="qnum">8.</span>
+      <p class="prompt">The report looked huge, so Oleg <span class="gc"><input class="hw-field vgap l" type="text" data-k="v8" data-label="3.8 The report looked huge, so Oleg ___ (превратил его в) ten small tasks, one a day." aria-label="Gap 8" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(превратил его&nbsp;в)</span></span> ten small tasks, one a&nbsp;day.</p></div>
+
+    <div class="q"><span class="qnum">9.</span>
+      <p class="prompt">The client was very <span class="gc"><input class="hw-field vgap m" type="text" data-k="v9" data-label="3.9 The client was very ___ (доволен) with the demo and asked for a quote." aria-label="Gap 9" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(доволен)</span></span> with the demo and asked for a&nbsp;quote.</p></div>
+
+    <div class="q"><span class="qnum">10.</span>
+      <p class="prompt">At the trade fair the start-up showed its app to <span class="gc">about&nbsp;forty <input class="hw-field vgap l" type="text" data-k="v10" data-label="3.10 At the trade fair the start-up showed its app to about forty ___ (потенциальных клиентов)." aria-label="Gap 10" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="cue">(потенциальных&nbsp;клиентов).</span></span></p></div>
+  </div>
+
+  <div class="task keep">
+    <h2>4. Your 30 days</h2>
+    <div class="do">What would you like to try for 30 days? Write 3&nbsp;sentences.</div>
+    <p class="note">Use I've never … before, give it a shot or give it a go, and stuck in a rut or more likely to&nbsp;stick.</p>
+    <div class="model">
+      <span class="lab">Example</span>
+      <span class="ln">I've been stuck in a rut with my evenings, so I'd like to learn to juggle. I'll give it a go in&nbsp;January.</span>
+    </div>
+    <textarea class="hw-field rep long" rows="5" data-k="w1" data-label="4. What would you like to try for 30 days? (3 sentences: I've never … before; give it a shot / go; stuck in a rut or more likely to stick)" aria-label="Something you would like to try for 30 days" autocomplete="off" autocapitalize="sentences" placeholder="Type your answer here"></textarea>
+  </div>
+
+</div>
+
+<script>
+/* ===== TAP-PLACE JS (from Tools/hw_snippets/tap_place.html) ===== */
+(function () {
+  function setup(root) {
+    var bank = root.querySelector(".tp-bank");
+    var zones = [].slice.call(root.querySelectorAll(".tp-zone"));
+    var tiles = [].slice.call(root.querySelectorAll(".tp-tile"));
+    if (!bank || !zones.length) return;
+    var picked = null, justDragged = false;
+    function store(k) { return k ? root.querySelector('[data-k="' + k + '"]') || document.querySelector('[data-k="' + k + '"]') : null; }
+    function set(sel, v) { if (sel && sel.value !== v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); } }
+    function zoneOf(tile) { return tile.closest(".tp-zone"); }
+    function says(tile) {
+      var old = tile.querySelector(".tp-says"); if (old) old.remove();
+      var z = zoneOf(tile), tpl = z && z.dataset.says;
+      if (!tpl) return;
+      var s = document.createElement("span"); s.className = "tp-says";
+      s.textContent = tpl.replace("{d}", tile.dataset.d || ""); tile.appendChild(s);
+    }
+    function sync() {
+      zones.forEach(function (z) {
+        if (z.classList.contains("tp-multi")) return;
+        var t = z.querySelector(".tp-tile"); set(store(z.dataset.store), t ? t.dataset.value : "");
+      });
+      tiles.forEach(function (t) {
+        if (!t.dataset.store) return;
+        var z = zoneOf(t); set(store(t.dataset.store), z ? z.dataset.value : "");
+        says(t);
+      });
+    }
+    function unpick() {
+      if (picked) picked.classList.remove("picked");
+      picked = null; zones.forEach(function (z) { z.classList.remove("ready"); });
+    }
+    function pick(t) { unpick(); picked = t; t.classList.add("picked"); zones.forEach(function (z) { z.classList.add("ready"); }); }
+    function place(t, z) {
+      var slot = z.querySelector(".tp-slot");
+      if (!z.classList.contains("tp-multi")) {
+        var old = slot.querySelector(".tp-tile"); if (old && old !== t) bank.appendChild(old);
+      }
+      slot.appendChild(t); sync();
+    }
+    function home(t) { bank.appendChild(t); sync(); }
+
+    zones.forEach(function (z) {
+      if (z.classList.contains("tp-multi")) return;
+      var s = store(z.dataset.store); if (!s || !s.value) return;
+      var t = tiles.filter(function (x) { return x.dataset.value === s.value && !zoneOf(x); })[0];
+      if (t) z.querySelector(".tp-slot").appendChild(t);
+    });
+    tiles.forEach(function (t) {
+      var s = store(t.dataset.store); if (!s || !s.value) return;
+      var z = zones.filter(function (x) { return x.dataset.value === s.value; })[0];
+      if (z) z.querySelector(".tp-slot").appendChild(t);
+    });
+    sync();
+
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (justDragged) { justDragged = false; return; }
+        var z = zoneOf(t);
+        if (z) {
+          if (picked && picked !== t) { place(picked, z); unpick(); }
+          else { unpick(); home(t); }
+          return;
+        }
+        if (picked === t) unpick(); else pick(t);
+      });
+    });
+    zones.forEach(function (z) {
+      z.addEventListener("click", function () { if (picked) { place(picked, z); unpick(); } });
+    });
+
+    function zoneAt(x, y) {
+      for (var i = 0; i < zones.length; i++) {
+        var r = zones[i].getBoundingClientRect();
+        if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) return zones[i];
+      }
+      return null;
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        var r = t.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+        var sx = e.clientX, sy = e.clientY, moved = false, over = null, ph = null;
+        function move(ev) {
+          if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+          if (!moved) {
+            moved = true; unpick();
+            ph = document.createElement("span");
+            ph.style.cssText = "display:inline-block;width:" + r.width + "px;height:" + r.height + "px";
+            t.parentNode.insertBefore(ph, t);
+            t.style.width = r.width + "px"; t.classList.add("dragging");
+          }
+          t.style.left = (ev.clientX - dx) + "px"; t.style.top = (ev.clientY - dy) + "px";
+          var z = zoneAt(ev.clientX, ev.clientY);
+          if (z !== over) { if (over) over.classList.remove("over"); over = z; if (z) z.classList.add("over"); }
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up);
+          if (!moved) return;
+          justDragged = true; setTimeout(function () { justDragged = false; }, 0);
+          if (over) over.classList.remove("over");
+          t.classList.remove("dragging"); t.style.left = t.style.top = t.style.width = "";
+          if (ph) ph.remove();
+          var z = ev.type === "pointerup" ? zoneAt(ev.clientX, ev.clientY) : null;
+          if (z) place(t, z);
+          else if (zoneOf(t) && ev.type === "pointerup" && !root.contains(document.elementFromPoint(ev.clientX, ev.clientY))) home(t);
+        }
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      });
+    });
+  }
+  function init() { document.querySelectorAll(".tp").forEach(setup); }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+/* ===== TAP-PLACE JS end ===== */
+</script>
+</div><!-- /sheet -->
+<div class="hw-bar">
+  <button class="hw-send" id="hwSend" onclick="hwSend()">Check and send to Dasha</button>
+  <div class="hw-msg" id="hwMsg">Press the button when you have finished.</div>
+  <button class="hw-pdf" onclick="window.print()">Save a copy as a PDF</button>
+</div>
+<script type="application/json" id="hw-check">eyJ0MSI6IHsidCI6ICJ3b3JkcyIsICJhIjogInN1c3RhaW5hYmxlIiwgImFsdGVybmF0aXZlcyI6IFsic3VzdGFpbmFibGUiXX0sICJ0MiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImdpdmUgaXQgYSBzaG90IiwgImFsdGVybmF0aXZlcyI6IFsiZ2l2ZSBpdCBhIHNob3QiLCAiZ2l2ZSBpdCBhIGdvIl19LCAidDMiOiB7InQiOiAid29yZHMiLCAiYSI6ICJzdHVjayBpbiBhIHJ1dCIsICJhbHRlcm5hdGl2ZXMiOiBbInN0dWNrIGluIGEgcnV0Il19LCAidDQiOiB7InQiOiAid29yZHMiLCAiYSI6ICJpcyBsZXNzIGxpa2VseSB0byBzdGljayIsICJhbHRlcm5hdGl2ZXMiOiBbImlzIGxlc3MgbGlrZWx5IHRvIHN0aWNrIl19LCAidDUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJnaXZlIGl0IGEgZ28iLCAiYWx0ZXJuYXRpdmVzIjogWyJnaXZlIGl0IGEgc2hvdCIsICJnaXZlIGl0IGEgZ28iXX0sICJ0NiI6IHsidCI6ICJ3b3JkcyIsICJhIjogImlzIG1vcmUgbGlrZWx5IHRvIHN0aWNrIiwgImFsdGVybmF0aXZlcyI6IFsiaXMgbW9yZSBsaWtlbHkgdG8gc3RpY2siXX0sICJuMSI6IHsidCI6ICJ3b3JkcyIsICJhIjogImhhcyBuZXZlciBza2llZCIsICJhbHRlcm5hdGl2ZXMiOiBbImhhcyBuZXZlciBza2llZCJdfSwgIm4yIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaGF2ZSBuZXZlciBlYXRlbiIsICJhbHRlcm5hdGl2ZXMiOiBbImhhdmUgbmV2ZXIgZWF0ZW4iXX0sICJuMyI6IHsidCI6ICJ3b3JkcyIsICJhIjogImhhcyBuZXZlciBnaXZlbiIsICJhbHRlcm5hdGl2ZXMiOiBbImhhcyBuZXZlciBnaXZlbiJdfSwgInYxIjogeyJ0IjogIndvcmRzIiwgImEiOiAiY29uc2lzdHMgb2YiLCAiYWx0ZXJuYXRpdmVzIjogWyJjb25zaXN0cyBvZiIsICJpcyBtYWRlIHVwIG9mIiwgImlzIGNvbXBvc2VkIG9mIiwgImNvbnNpc3RzIG9ubHkgb2YiXX0sICJ2MiI6IHsidCI6ICJ3b3JkcyIsICJhIjogInBvcmsgZmF0IiwgImFsdGVybmF0aXZlcyI6IFsicG9yayBmYXQiLCAibGFyZCJdfSwgInYzIjogeyJ0IjogIndvcmRzIiwgImEiOiAiaGFrZSIsICJhbHRlcm5hdGl2ZXMiOiBbImhha2UiXX0sICJ2NCI6IHsidCI6ICJ3b3JkcyIsICJhIjogIm1vbmtmaXNoIiwgImFsdGVybmF0aXZlcyI6IFsibW9ua2Zpc2giLCAibW9uayBmaXNoIiwgIm1vbmstZmlzaCIsICJhIG1vbmtmaXNoIl19LCAidjUiOiB7InQiOiAid29yZHMiLCAiYSI6ICJib2FyZCBnYW1lcyIsICJhbHRlcm5hdGl2ZXMiOiBbImJvYXJkIGdhbWVzIiwgImJvYXJkZ2FtZXMiLCAiYm9hcmQtZ2FtZXMiXX0sICJ2NiI6IHsidCI6ICJ3b3JkcyIsICJhIjogIndhbGtpZS10YWxraWVzIiwgImFsdGVybmF0aXZlcyI6IFsid2Fsa2llLXRhbGtpZXMiLCAid2Fsa2llIHRhbGtpZXMiLCAid2Fsa2lldGFsa2llcyIsICJ0aGVpciB3YWxraWUtdGFsa2llcyIsICJ0aGVpciB3YWxraWUgdGFsa2llcyIsICJ0aGUgd2Fsa2llLXRhbGtpZXMiLCAidGhlIHdhbGtpZSB0YWxraWVzIiwgInR3byB3YWxraWUtdGFsa2llcyIsICJ0d28gd2Fsa2llIHRhbGtpZXMiXX0sICJ2NyI6IHsidCI6ICJ3b3JkcyIsICJhIjogInRoZSB3YXkgc2hlIHdyaXRlcyIsICJhbHRlcm5hdGl2ZXMiOiBbInRoZSB3YXkgc2hlIHdyaXRlcyIsICJ0aGUgd2F5IHRoYXQgc2hlIHdyaXRlcyIsICJ0aGUgd2F5IHNoZSB3cm90ZSIsICJ0aGUgd2F5IHRoYXQgc2hlIHdyb3RlIiwgImhvdyBzaGUgd3JpdGVzIiwgImhvdyBzaGUgd3JvdGUiLCAidGhlIHdheSBzaGUgd3JpdGVzIGhlciIsICJ0aGUgd2F5IHNoZSB3cm90ZSBoZXIiXX0sICJ2OCI6IHsidCI6ICJ3b3JkcyIsICJhIjogInR1cm5lZCBpdCBpbnRvIiwgImFsdGVybmF0aXZlcyI6IFsidHVybmVkIGl0IGludG8iLCAidHVybmVkIHRoZSByZXBvcnQgaW50byIsICJ0dXJuZWQgdGhlIGpvYiBpbnRvIiwgInNwbGl0IGl0IGludG8iLCAiYnJva2UgaXQgaW50byIsICJicm9rZSBpdCBkb3duIGludG8iLCAiZGl2aWRlZCBpdCBpbnRvIiwgInNwbGl0IGl0IHVwIGludG8iXX0sICJ2OSI6IHsidCI6ICJ3b3JkcyIsICJhIjogInBsZWFzZWQiLCAiYWx0ZXJuYXRpdmVzIjogWyJwbGVhc2VkIiwgImhhcHB5IiwgInNhdGlzZmllZCIsICJwbGVhc2VkIHdpdGgiLCAiaGFwcHkgd2l0aCIsICJzYXRpc2ZpZWQgd2l0aCJdfSwgInYxMCI6IHsidCI6ICJ3b3JkcyIsICJhIjogInBvdGVudGlhbCBjdXN0b21lcnMiLCAiYWx0ZXJuYXRpdmVzIjogWyJwb3RlbnRpYWwgY3VzdG9tZXJzIiwgInBvdGVudGlhbCBjbGllbnRzIiwgInByb3NwZWN0aXZlIGN1c3RvbWVycyIsICJwcm9zcGVjdGl2ZSBjbGllbnRzIiwgInBvc3NpYmxlIGN1c3RvbWVycyIsICJwb3NzaWJsZSBjbGllbnRzIl19LCAidzEiOiB7InQiOiAib3BlbiJ9fQ==</script>
+<script src="../assets/hw.js?v=20261127-open-gap-note"></script>
+</body>
+</html>
